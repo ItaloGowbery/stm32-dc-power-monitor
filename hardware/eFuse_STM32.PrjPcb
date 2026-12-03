@@ -67,7 +67,7 @@ GenerateClassCluster=0
 DocumentUniqueId=IEDQPLCX
 
 [Document2]
-DocumentPath=pcb\eFuse_STM32_Rev04U.PcbDoc
+DocumentPath=pcb\eFuse_STM32_Rev05H.PcbDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
@@ -118,7 +118,7 @@ GenerateClassCluster=0
 DocumentUniqueId=ABMWDYOC
 
 [GeneratedDocument1]
-DocumentPath=validation\Conferencia_Arquivo_Rev04U.txt
+DocumentPath=validation\Conferencia_Arquivo_Rev05H.txt
 DItemRevisionGUID=
 
 [Configuration1]

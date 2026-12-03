@@ -1,6 +1,16 @@
 # Estado do hardware em 03/12/2026
 
-## Rev04X · candidata atual
+## Rev05H · revisão atual
+
+O Altium Designer 26.10.1 registrou **zero violações nas regras executadas** após recalcular os dois polígonos GND. Uma segunda execução, após reabrir outra cópia da placa e recalcular os polígonos, também registrou zero. O relatório detalha as regras elétricas, de furação, máscara e serigrafia executadas. [DRC nativo Rev05H](../validation/DRC_Rev05H.html)
+
+O contorno é de 100 × 80 mm. O empilhamento nominal no CAD totaliza 1,600 mm, com núcleo FR-4 de 1,50856 mm, cobre de 35,56 µm por face e máscara nominal de 10,16 µm por face. A espessura entregue e as tolerâncias dependem do processo escolhido.
+
+A máscara cobre as vias de roteamento nas duas faces. A regra geral de faixa de máscara entre aberturas segue em 10 mil (0,254 mm). A exceção de 7,8 mil (0,198 mm) aplica-se a pares de pads em U2, U3 e U4. As referências RVIN3, RPU1 e CDV foram reposicionadas e continuam vinculadas aos respectivos componentes.
+
+Os Gerbers e a furação exportados pelo Altium foram lidos em ferramenta CAM independente. O contorno fecha em 100 × 80 mm. A furação contém 243 furos metalizados, incluindo 151 vias nominais de Ø0,305 mm e quatro furos de montagem de Ø3,2 mm. A equipe ainda precisa confirmar se a montagem exige furos de fixação sem metalização. [Arquivos e conferência CAM](../validation/cam/Rev05H/)
+
+## Rev04X
 
 A preparação da serigrafia no Altium recortou contornos e reposicionou referências. O DRC nativo registrou **zero conexões pendentes, curtos, violações de folga elétrica e largura**. Permaneceram 54 ocorrências de máscara e 35 de serigrafia, das quais 29 envolvem máscara e 6 envolvem outros elementos da própria serigrafia. [Conferência Rev04X](../validation/Conferencia_Arquivo_Rev04X.txt)
 
@@ -46,8 +56,7 @@ A PCB troca 27 segmentos por 34 e reposiciona uma via de I²C, mantendo as regra
 
 ## Itens de fechamento
 
-1. Concluir a revisão dos 54 casos de máscara e dos 35 conflitos de serigrafia registrados na Rev04X.
-2. Medir a revisão física, a pinagem e o envelope dos módulos e conectores. Conferir a furação e a montagem. [Ficha de medições](Ficha_de_Medicoes_Pendentes_Rev04.md)
-3. Consolidar as regras com o processo de fabricação que a equipe vai usar. O layout atual é de duas camadas. A litografia proposta no projeto requer confirmação de como serão produzidos o cobre dos dois lados e as vias.
-4. Caracterizar a corrente em regime e o pico e a duração da partida do motor de 12 V. Validar o estado seguro, o rearme, a proteção e os transitórios na saída. [Procedimento de bancada](Procedimento_de_Bancada_Rev04.md)
-5. Gerar Gerbers e NC Drill após a revisão mecânica e a aprovação de fabricação. A Rev04X segue como candidata de engenharia.
+1. Medir a revisão física, a pinagem e o envelope dos módulos e conectores. Conferir a furação e a montagem. [Ficha de medições](Ficha_de_Medicoes_Pendentes_Rev04.md)
+2. Confirmar a capacidade do processo de fabricação para duas camadas, vias metalizadas, escapes de 5 mil e faixa local de máscara de 7,8 mil. Para litografia no laboratório, definir como serão feitos os dois lados do cobre e as vias.
+3. Caracterizar a corrente em regime e o pico e a duração da partida do motor de 12 V. Validar o estado seguro, o rearme, a proteção e os transitórios na saída. [Procedimento de bancada](Procedimento_de_Bancada_Rev04.md)
+4. Regenerar os Gerbers e a furação da revisão aprovada após incorporar os resultados das verificações mecânicas, elétricas e de processo.

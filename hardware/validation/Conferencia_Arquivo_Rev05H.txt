@@ -1,0 +1,38 @@
+Rev05H | Altium Designer Professional 26.10.1
+DRC nativo executado após recalcular e salvar os dois polígonos GND.
+Caminhos e atalhos de zoom do relatório foram preparados para publicação.
+A PcbDoc preparada para publicação foi reaberta em uma pasta independente.
+O Altium recalculou os dois polígonos GND, salvou e repetiu o DRC com zero violações.
+
+Filename: |  | ../pcb/eFuse_STM32_Rev05H.PcbDoc
+Total | 0
+Clearance Constraint (Gap=7.5mil) (InComponent('U3')),(InComponent('U3')) | 0
+Clearance Constraint (Gap=7.5mil) (InComponent('U2')),(InComponent('U2')) | 0
+Clearance Constraint (Gap=10mil) (All),(All) | 0
+Clearance Constraint (Gap=7.5mil) (InComponent('U4')),(InComponent('U4')) | 0
+Short-Circuit Constraint (Allowed=No) (All),(All) | 0
+Un-Routed Net Constraint ( (All) ) | 0
+Modified Polygon (Allow modified: No), (Allow shelved: No) | 0
+Width Constraint (Min=6.4mil) (Max=10mil) (Preferred=10mil) (InNet('EFUSE_PG') Or InNet('ILM_NODE') Or InNet('OVLO_NODE')) | 0
+Width Constraint (Min=10mil) (Max=10mil) (Preferred=10mil) (All) | 0
+Width Constraint (Min=10mil) (Max=98.425mil) (Preferred=78.74mil) (InNet('VIN_RAW')) | 0
+Width Constraint (Min=5mil) (Max=6.4mil) (Preferred=5mil) (IsTrack And OnTopLayer And ((InNet('EFUSE_PG','OVLO_NODE') And InRegion(2243,2267,2262,2297)) Or (InNet('ILM_NODE','GND') And InRegion(2345,2271,2357,2296)))) | 0
+Width Constraint (Min=6.4mil) (Max=98.425mil) (Preferred=78.74mil) (InNet('VIN_FUSED') Or InNet('VOUT_EFUSE') Or InNet('VOUT')) | 0
+Width Constraint (Min=6.4mil) (Max=98.425mil) (Preferred=10mil) (InNet('GND')) | 0
+Routing Topology Rule(Topology=Shortest) (All) | 0
+Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All) | 0
+Hole Size Constraint (Min=1mil) (Max=100mil) (All) | 0
+Hole Size Constraint (Min=122mil) (Max=130mil) (IsPad And ((Name = 'Free-MH1') Or (Name = 'Free-MH2') Or (Name = 'Free-MH3') Or (Name = 'Free-MH4'))) | 0
+Hole To Hole Clearance (Gap=10mil) (All),(All) | 0
+Minimum Solder Mask Sliver (Gap=7.8mil) (IsPad And (InComponent('U2') Or InComponent('U3') Or InComponent('U4'))),(IsPad And (InComponent('U2') Or InComponent('U3') Or InComponent('U4'))) | 0
+Minimum Solder Mask Sliver (Gap=10mil) (All),(All) | 0
+Silk To Solder Mask (Clearance=10mil) (IsPad),(All) | 0
+Silk to Silk (Clearance=10mil) (All),(All) | 0
+Net Antennae (Tolerance=0mil) (All) | 0
+Room eFuse_STM32_Rev04 (Bounding Region = (4770mil, 780mil, 22070mil, 2965mil) (Disabled)(InComponentClass('eFuse_STM32_Rev04')) | 0
+Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All) | 0
+Total | 0
+
+SHA-256 dos arquivos publicados
+a9700a0cb15843edb3f7f588cbc144d93c678cefee90f75efac0e91337f791ac  pcb/eFuse_STM32_Rev05H.PcbDoc
+a6a4c3663927db9c2900226743f3c293f067d5789bd71011a156a0eec053e684  validation/DRC_Rev05H.html

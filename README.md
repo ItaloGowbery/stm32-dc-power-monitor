@@ -27,7 +27,7 @@ Validação e documentação: Júlio Cézar Benetti Andrade Ortelan - 12311EAU01
 
 ## Funcionamento
 
-A caraga por uma fonte externa, enquanto o STM32 será alimentado por USB.
+A carga usa uma fonte externa de 12 Vcc. O STM32 é alimentado por USB.
 
 O sensor INA219 medirá a tensão e a corrente consumida pelo motor e enviará os dados ao STM32 por meio do barramento I2C.
 
@@ -39,7 +39,7 @@ O botão permitirá alternar entre as informações apresentadas no display e ze
 
 ## Hardware no Altium Designer
 
-O projeto editável inclui o esquemático, a PCB de duas camadas e as bibliotecas do monitor com proteção TPS259474L. O DRC nativo da Rev04W confirmou zero conexões pendentes, curtos e violações de folga elétrica. A revisão de fabricação segue em andamento. [Arquivos, pinagem e estado da validação](hardware/README.md)
+O projeto editável Rev05H inclui o esquemático, a PCB de duas camadas e as bibliotecas do monitor com proteção TPS259474L. A placa mede 100 × 80 mm e tem espessura nominal de 1,6 mm no CAD. O Altium registrou zero violações nas regras de PCB executadas, inclusive após reabrir a placa e recalcular os polígonos. A liberação de fabricação depende da conferência dos módulos físicos, do motor e do processo de fabricação. [Projeto, pinagem e estado da validação](hardware/README.md)
 
 ## Desenvolvimento
 

@@ -64,10 +64,11 @@ Campos: corrente em vazio ___/___/___ A; carga normal ___/___/___ A; partida má
 3. Meça a área disponível para a PCB e a altura livre sobre os dois lados.
 4. Marque posições obrigatórias de bornes, USB, botões, LEDs e OLED.
 5. Registre vibração, umidade, poeira e proximidade do motor/cabos de potência.
+6. Compare a furação do gabinete com a Rev05H. Tomando o canto inferior esquerdo da PCB como origem, os centros ficam em (5, 5), (95, 5), (5, 75) e (95, 75) mm. Confira o diâmetro de 3,2 mm, o espaço para cabeça do parafuso e arruela e a necessidade de furos sem metalização. [Furação exportada](../validation/cam/Rev05H/)
 
 Campos: temperatura ___ a ___ °C; ventilação __________________; área útil ___ x ___ mm; altura superior/inferior ___/___ mm; observações __________________.
 
-## Entrega mínima para liberar o layout
+## Dados mínimos para fechar a revisão mecânica e elétrica
 
 - tabela completa de pinos da Black Pill;
 - dimensões e pinagem do OLED;
@@ -76,4 +77,4 @@ Campos: temperatura ___ a ___ °C; ventilação __________________; área útil 
 - fabricante e passo dos bornes;
 - área e altura disponíveis no gabinete.
 
-Com esses dados, os footprints restantes podem ser congelados, a ECO pode ser aplicada e o posicionamento/roteamento da PCB pode começar com risco controlado.
+Use os dados para comparar o hardware físico com a PCB roteada, atualizar os footprints e o esquema onde houver divergência, aplicar a ECO e repetir o DRC. [Estado atual da placa](Estado_Atual.md)
