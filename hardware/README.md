@@ -24,4 +24,5 @@ Abra o arquivo PrjPcb da revisão escolhida no Altium Designer. As revisões com
 - [Ficha de medições dos componentes e do motor](docs/Ficha_de_Medicoes_Pendentes_Rev04.md)
 - [Procedimento de bancada](docs/Procedimento_de_Bancada_Rev04.md)
 - [Relatórios do DRC e evidências de validação](validation/README.md)
+- [ERC e conferência de redes entre esquemático e PCB](validation/ERC_e_Redes_Rev05H.md)
 - [Gerbers e furação da Rev05H para conferência](validation/cam/Rev05H/)

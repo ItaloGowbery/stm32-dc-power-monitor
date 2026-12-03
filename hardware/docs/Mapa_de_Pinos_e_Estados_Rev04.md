@@ -1,6 +1,6 @@
 # eFuse STM32 — Mapa de pinos e estados seguros Rev. 0.4
 
-Atualização: 2026-12-02, Rev04N
+Atualização: 2026-12-03, conferência com a Rev05H
 Estado: base de firmware e integração; confirmar a pinagem física dos módulos antes de congelar os footprints.
 
 ## Mapa lógico do STM32F411CEU6 / Black Pill
@@ -25,7 +25,7 @@ Estado: base de firmware e integração; confirmar a pinagem física dos módulo
 | PA13 | SWDIO | SWD | Reservado | Não reutilizar durante o desenvolvimento. |
 | PA14 | SWCLK | SWD | Reservado | Não reutilizar durante o desenvolvimento. |
 | NRST | RESET | Entrada de reset | Ativo em nível baixo | Disponível no conector SWD J6. |
-| PB12 | SPARE_IN | Entrada digital com pull-down | LOW por padrão | Reserva para expansão; não deixar flutuante. |
+| PB12 | Reserva | Pino lógico 20 de U1, pad 1 do footprint | Sem conexão na placa | Sem função exigida no firmware atual. |
 
 ## Sequência mínima de estados do firmware
 
@@ -45,7 +45,7 @@ Os limiares de 10,8 V para desarme e 11,4 V para rearmar vêm da proposta do Pla
 - OLED SSD1306: `GND, VCC, SCL, SDA`.
 - UART J5: `TX, RX, GND`.
 - SWD J6: `VTREF, SWDIO, SWCLK, NRST, GND`.
-- INA219: usar a ordem definida no esquemático e confirmar se o módulo comprado expõe `VIN+`, `VIN-`, `VCC`, `GND`, `SCL` e `SDA` na mesma disposição.
+- INA219B em U3: o CAD usa o CI INA219BIDCNR e liga A0 e A1 a GND. Se a equipe usar um módulo pronto como variante, conferir a ordem dos seus pinos, o endereço e o shunt. [Matriz de footprints](Matriz_de_Footprints_Rev04.md)
 
 ## Regra para congelamento mecânico
 

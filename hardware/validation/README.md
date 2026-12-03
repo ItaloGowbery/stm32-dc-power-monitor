@@ -1,6 +1,7 @@
 # Validação do hardware
 
 - Rev05H com zero violações nas regras executadas, inclusive após reabrir a PCB. [Conferência](Conferencia_Arquivo_Rev05H.txt) · [DRC nativo](DRC_Rev05H.html)
+- Esquemático com 12 avisos de ERC revisados. Comparação das redes atribuídas entre esquemático e PCB sem divergências. [ERC e redes da Rev05H](ERC_e_Redes_Rev05H.md)
 - [Gerbers, furação e conferência CAM da Rev05H](cam/Rev05H/)
 
 - [Resumo do DRC nativo da Rev04U](Conferencia_Arquivo_Rev04U.txt) e [relatório HTML do Altium](DRC_Rev04U.html)

@@ -4,6 +4,8 @@
 
 O Altium Designer 26.10.1 registrou **zero violações nas regras executadas** após recalcular os dois polígonos GND. Uma segunda execução, após reabrir outra cópia da placa e recalcular os polígonos, também registrou zero. O relatório detalha as regras elétricas, de furação, máscara e serigrafia executadas. [DRC nativo Rev05H](../validation/DRC_Rev05H.html)
 
+O ERC do esquemático registrou **zero erros e 12 avisos**, todos de redes sem um pino classificado como fonte ativa. O resultado já inclui a correção dos tipos elétricos de DVDT, ILM e ITIMER de U2. A comparação das redes atribuídas confirmou a correspondência de **189 terminais e 37 redes** entre esquema e PCB, aplicando o mapa dos pads da Black Pill. [ERC e conferência das redes](../validation/ERC_e_Redes_Rev05H.md)
+
 O contorno é de 100 × 80 mm. O empilhamento nominal no CAD totaliza 1,600 mm, com núcleo FR-4 de 1,50856 mm, cobre de 35,56 µm por face e máscara nominal de 10,16 µm por face. A espessura entregue e as tolerâncias dependem do processo escolhido.
 
 A máscara cobre as vias de roteamento nas duas faces. A regra geral de faixa de máscara entre aberturas segue em 10 mil (0,254 mm). A exceção de 7,8 mil (0,198 mm) aplica-se a pares de pads em U2, U3 e U4. As referências RVIN3, RPU1 e CDV foram reposicionadas e continuam vinculadas aos respectivos componentes.
