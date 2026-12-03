@@ -6,6 +6,7 @@ O projeto Altium usa o STM32F411CEU6 no módulo Black Pill, o INA219B com shunt 
 
 | Revisão | Projeto editável | Estado |
 | --- | --- | --- |
+| Rev05N | [eFuse_STM32_Rev05N.PrjPcb](eFuse_STM32_Rev05N.PrjPcb) | Esquemático e biblioteca da nova entrada, com redes conferidas e PCB pendente |
 | Rev05M | [eFuse_STM32.PrjPcb](eFuse_STM32.PrjPcb) | Revisão atual. Corrige os contatos de SW1/SW2 e passa no DRC nativo após reabrir |
 | Rev05J | [eFuse_STM32_Rev05J.PrjPcb](eFuse_STM32_Rev05J.PrjPcb) | Divisor UVLO/OVLO corrigido. Referência anterior à correção de SW1/SW2 |
 | Rev05H | [eFuse_STM32_Rev05H.PrjPcb](eFuse_STM32_Rev05H.PrjPcb) | Referência anterior à alteração dos valores do divisor |
@@ -19,6 +20,7 @@ Abra o arquivo PrjPcb da revisão escolhida no Altium Designer. A revisão atual
 ## Arquivos de engenharia
 
 - [Estado atual, resultados do DRC e pendências de fabricação](docs/Estado_Atual.md)
+- [Proteção contra polaridade invertida, fusível compacto e ensaios da Rev05N](docs/Protecao_de_Entrada_Rev05N.md)
 - [Requisitos e cálculos](docs/Auditoria_Requisitos_e_Calculos_Rev04.md)
 - [BOM de engenharia e correspondência de footprints](docs/BOM_Engenharia_Rev05M.md)
 - [Pinagem e estados do hardware para integração do firmware](docs/Mapa_de_Pinos_e_Estados_Rev04.md)

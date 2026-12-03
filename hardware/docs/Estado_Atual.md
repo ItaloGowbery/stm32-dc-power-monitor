@@ -1,5 +1,9 @@
 # Estado do hardware em 03/12/2026
 
+## Rev05N · revisão de esquemático
+
+A entrada de 12 V da Rev05N acrescenta LM74700-Q1 e MOSFET, adota um TVS bidirecional e substitui o porta-fusível grande por um conjunto SMT com cartucho removível. O Altium exportou as redes da revisão e registrou 0 erros e 13 avisos de redes sem pino classificado como fonte ativa. Os três novos footprints foram conferidos no arquivo salvo. A transferência para a PCB, as verificações de montagem e os ensaios físicos estão pendentes. [Projeto editável](../eFuse_STM32_Rev05N.PrjPcb) · [Decisões e ensaios](Protecao_de_Entrada_Rev05N.md) · [Evidência de validação](../validation/Conferencia_Esquematico_Rev05N.txt)
+
 ## Rev05M · revisão atual
 
 SW1 e SW2 usam o footprint do Alps Alpine SKHHAJA010. Os dois pads da fileira superior de cada botão carregam o sinal. Os dois da fileira inferior estão em GND. O roteamento local foi refeito com uma via adicional. O passo e a furação dos botões foram preservados. [Auditoria de montagem](Auditoria_Montagem_Rev05J.md#botões-menu-e-rearme)
