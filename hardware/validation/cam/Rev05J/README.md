@@ -1,6 +1,6 @@
 # Conferência CAM da Rev05J
 
-Saídas exportadas do projeto Altium Designer 26.10.1 para revisão de engenharia. [Estado do hardware](../../../docs/Estado_Atual.md)
+Saídas exportadas do projeto Altium Designer 26.10.1 para revisão de engenharia. A fabricação depende da correção da pinagem física de SW1/SW2 e da revisão da montagem e proteção da entrada. [Estado do hardware](../../../docs/Estado_Atual.md)
 
 | Arquivo | Conteúdo |
 | --- | --- |

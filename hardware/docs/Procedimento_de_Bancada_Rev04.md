@@ -16,6 +16,8 @@ Aplicação: protótipo acadêmico de 12 V. Não executar ensaio severo sem supe
 
 Não curto-circuitar a saída diretamente. Não travar o rotor do motor antes de validar o corte com carga controlada. A garra de terra de um osciloscópio aterrado não pode ser conectada em VIN+, VOUT+ ou nos terminais do shunt.
 
+O ensaio de polaridade invertida em J1 depende da revisão da proteção de entrada. Na Rev05J, uma fonte invertida pode polarizar D1 diretamente, mesmo com a saída do eFuse desligada. [Coordenação entre D1 e F1](Auditoria_Montagem_Rev05J.md#proteção-na-entrada)
+
 ## Etapa 0 - Dados mecânicos sem fotografia
 
 Para cada módulo, preencher:
@@ -35,6 +37,7 @@ Usar paquímetro. Escolher uma quina como origem e medir centros, não bordas ex
 3. Medir RSH1 com método de quatro fios, se disponível; registrar resistência dos cabos separadamente.
 4. Confirmar continuidade de cada terra e ausência de continuidade entre positivos independentes USB_5V e VIN_RAW.
 5. Confirmar orientação e pino 1 de U2, U3, Q1 e Q2.
+6. Antes de soldar SW1 e SW2, identificar os pares dos botões com o multímetro. Depois de montar o footprint corrigido, ou ao usar botões externos de dois fios em bancada, conferir que cada entrada fica aberta em relação a GND com o botão solto e fecha com o botão pressionado. [Mapa de contatos](Auditoria_Montagem_Rev05J.md#botões-menu-e-rearme)
 
 Critério: nenhuma alimentação é aplicada enquanto existir curto inesperado, polaridade duvidosa ou componente sem orientação confirmada.
 

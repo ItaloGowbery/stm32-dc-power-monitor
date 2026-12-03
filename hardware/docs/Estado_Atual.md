@@ -6,6 +6,8 @@ A tolerância do divisor anterior permitia corte por sobretensão antes de 13,2 
 
 O DRC nativo registrou zero violações nas regras executadas após reabrir a PCB e recalcular ambos os polígonos GND. O ERC manteve zero erros e os 12 avisos já revisados. As redes atribuídas coincidem com a Rev05H. Os Gerbers foram exportados novamente e conferidos com uma ferramenta CAM independente. [Conferência e hashes](../validation/Conferencia_Arquivo_Rev05J.txt) · [Arquivos CAM](../validation/cam/Rev05J/)
 
+A conferência com os desenhos dos fabricantes encontrou dois pontos de montagem que exigem revisão. O footprint atual de SW1/SW2 ligaria as entradas a GND permanentemente com o botão Alps selecionado. O porta-fusível OGN exige furação maior e interfere com o corpo do borne de entrada proposto. A proteção contra polaridade invertida de todo o circuito de entrada também precisa ser fechada. [Auditoria de montagem e componentes](Auditoria_Montagem_Rev05J.md)
+
 ## Rev05H
 
 O Altium Designer 26.10.1 registrou **zero violações nas regras executadas** após recalcular os dois polígonos GND. Uma segunda execução, após reabrir outra cópia da placa e recalcular os polígonos, também registrou zero. O relatório detalha as regras elétricas, de furação, máscara e serigrafia executadas. [DRC nativo Rev05H](../validation/DRC_Rev05H.html)
@@ -64,7 +66,8 @@ A PCB troca 27 segmentos por 34 e reposiciona uma via de I²C, mantendo as regra
 
 ## Itens de fechamento
 
-1. Medir a revisão física, a pinagem e o envelope dos módulos e conectores. Conferir a furação e a montagem. [Ficha de medições](Ficha_de_Medicoes_Pendentes_Rev04.md)
-2. Confirmar a capacidade do processo de fabricação para duas camadas, vias metalizadas, escapes de 5 mil e faixa local de máscara de 7,8 mil. Para litografia no laboratório, definir como serão feitos os dois lados do cobre e as vias.
-3. Caracterizar a corrente em regime e o pico e a duração da partida do motor de 12 V. Validar o estado seguro, o rearme, a proteção e os transitórios na saída. [Procedimento de bancada](Procedimento_de_Bancada_Rev04.md)
-4. Regenerar os Gerbers e a furação da revisão aprovada após incorporar os resultados das verificações mecânicas, elétricas e de processo.
+1. Corrigir SW1/SW2 e definir a montagem conjunta de J1 e F1. Fechar a proteção do circuito de entrada sob inversão de polaridade. [Auditoria de montagem](Auditoria_Montagem_Rev05J.md)
+2. Medir a revisão física, a pinagem e o envelope dos módulos e conectores. Conferir a furação e a montagem. [Ficha de medições](Ficha_de_Medicoes_Pendentes_Rev04.md)
+3. Confirmar a capacidade do processo de fabricação para duas camadas, vias metalizadas, escapes de 5 mil e faixa local de máscara de 7,8 mil. Para litografia no laboratório, definir como serão feitos os dois lados do cobre e as vias.
+4. Caracterizar a corrente em regime e o pico e a duração da partida do motor de 12 V. Validar o estado seguro, o rearme, a proteção e os transitórios na saída. [Procedimento de bancada](Procedimento_de_Bancada_Rev04.md)
+5. Regenerar os Gerbers e a furação da revisão aprovada após incorporar os resultados das verificações mecânicas, elétricas e de processo.
