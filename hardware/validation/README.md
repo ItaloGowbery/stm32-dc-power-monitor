@@ -1,5 +1,7 @@
 # Validação do hardware
 
+- Rev05N com proteção de entrada integrada. A placa reaberta apresentou zero violações nas regras executadas. A comparação de redes e identificadores conferiu 77 componentes. [Conferência da PCB](Conferencia_PCB_Rev05N.txt) · [DRC nativo](DRC_Rev05N.html) · [Conferência do esquemático](Conferencia_Esquematico_Rev05N.txt)
+
 - Rev05M com SW1/SW2 corrigidos, DRC nativo sem violações após reabrir a PCB e ERC com os mesmos 12 avisos da Rev05J. [Conferência](Conferencia_Arquivo_Rev05M.txt) · [DRC nativo](DRC_Rev05M.html) · [Gerbers e furação](cam/Rev05M/)
 
 - Rev05J com valores revisados de R1 a R3, DRC sem violações nas regras executadas e ERC com os mesmos 12 avisos da Rev05H. [Conferência](Conferencia_Arquivo_Rev05J.txt) · [DRC nativo](DRC_Rev05J.html) · [Gerbers e furação](cam/Rev05J/)

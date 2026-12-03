@@ -1,10 +1,12 @@
 # Estado do hardware em 03/12/2026
 
-## Rev05N · revisão de esquemático
+## Rev05N · entrada integrada na PCB
 
-A entrada de 12 V da Rev05N acrescenta LM74700-Q1 e MOSFET, adota um TVS bidirecional e substitui o porta-fusível grande por um conjunto SMT com cartucho removível. O Altium exportou as redes da revisão e registrou 0 erros e 13 avisos de redes sem pino classificado como fonte ativa. Os três novos footprints foram conferidos no arquivo salvo. A transferência para a PCB, as verificações de montagem e os ensaios físicos estão pendentes. [Projeto editável](../eFuse_STM32_Rev05N.PrjPcb) · [Decisões e ensaios](Protecao_de_Entrada_Rev05N.md) · [Evidência de validação](../validation/Conferencia_Esquematico_Rev05N.txt)
+A entrada de 12 V acrescenta LM74700-Q1 e MOSFET, adota um TVS bidirecional e substitui o porta-fusível grande por um conjunto SMT com cartucho removível. Os componentes foram colocados e roteados. A placa reaberta passou pelas regras executadas do DRC com zero violações. Os 77 componentes têm os mesmos identificadores de origem no esquemático e na PCB, e as 40 redes atribuídas coincidem. O ERC do esquemático registrou 0 erros e 13 avisos de redes sem pino classificado como fonte ativa. [Projeto editável](../eFuse_STM32_Rev05N.PrjPcb) · [Conferência da PCB](../validation/Conferencia_PCB_Rev05N.txt) · [Conferência do esquemático](../validation/Conferencia_Esquematico_Rev05N.txt)
 
-## Rev05M · revisão atual
+A confirmação mecânica de J2, a exportação dos Gerbers e da furação da Rev05N e o ensaio físico permanecem pendentes. [Montagem e ensaios](Protecao_de_Entrada_Rev05N.md)
+
+## Rev05M · referência com Gerbers
 
 SW1 e SW2 usam o footprint do Alps Alpine SKHHAJA010. Os dois pads da fileira superior de cada botão carregam o sinal. Os dois da fileira inferior estão em GND. O roteamento local foi refeito com uma via adicional. O passo e a furação dos botões foram preservados. [Auditoria de montagem](Auditoria_Montagem_Rev05J.md#botões-menu-e-rearme)
 

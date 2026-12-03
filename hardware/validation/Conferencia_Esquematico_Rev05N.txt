@@ -64,9 +64,9 @@ DIODES_POWERDI3333_8_DMT6007
   8  -0.975, 1.5, 0.42, 0.7
   1  -0.975, -1.5, 0.42, 0.7
 
-A Rev05N ainda requer PCB, DRC, CAM e ensaios fisicos.
+A PCB integrada e a segunda conferencia estao em Conferencia_PCB_Rev05N.txt.
 
 SHA-256 dos arquivos da Rev05N no Git (PrjPcb com finais de linha LF)
-4e7ec0c5d401ebf898fc9b1e3703351ef416c17e0e79e7d7e6bab5d3b91905fc  eFuse_STM32_Rev05N.PrjPcb
+4605f4d96b1cdec2af9c5972a76890a8dbca65e2bd4a483f23271804cdbe7201  eFuse_STM32_Rev05N.PrjPcb
 bc79bfc7d4345b57f0dd29caa61df124fa81980eb2cfa853043778a7de4c0c72  schematic/eFuse_STM32_Rev05N.SchDoc
 22ddcc8e92fe11a313e45c5961c98bd9173661631c14b7cc528b927c89da4c6f  libraries/eFuse_STM32_Entrada_Rev05N.PcbLib

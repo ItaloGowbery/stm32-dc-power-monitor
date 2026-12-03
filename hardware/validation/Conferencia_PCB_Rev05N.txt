@@ -1,0 +1,19 @@
+Rev05N | Altium Designer Professional 26.10.1
+DRC do PcbDoc reaberto depois de recalcular os dois planos de GND: 0 violacoes.
+77 designadores com os mesmos identificadores de origem no esquema e na PCB.
+40 redes atribuidas, 208 pinos conectados no esquema e 212 pads conectados na PCB.
+As atribuicoes coincidem apos aplicar o mapa da Black Pill e os pads duplicados de SW1/SW2.
+O terminal PB12 de reserva permanece sem ligacao na PCB.
+F1 e D1 foram substituidos na placa. U5, Q4, C8 e C9 foram incorporados e roteados.
+VIN_RAW chega a F1 e VIN_F1 a Q4. VIN_FUSED e o lado protegido.
+Foram adicionadas 7 vias ao trecho de entrada.
+A regra de folga de cobre de 8 mil entre pads e a faixa de mascara de 7,8 mil
+se aplicam somente ao Q4. A regra geral de cobre de 10 mil continua em vigor.
+A verificacao mecanica de J2 e o ensaio fisico seguem pendentes.
+Arquivo de desenvolvimento para revisao no Altium.
+
+SHA-256 (PrjPcb com finais de linha LF)
+4a7276a53b4c04ba4e87f32cb56e44ceb802277fbe21b52d1c7f4a4c62cefc43  pcb/eFuse_STM32_Rev05N.PcbDoc
+bc79bfc7d4345b57f0dd29caa61df124fa81980eb2cfa853043778a7de4c0c72  schematic/eFuse_STM32_Rev05N.SchDoc
+4605f4d96b1cdec2af9c5972a76890a8dbca65e2bd4a483f23271804cdbe7201  eFuse_STM32_Rev05N.PrjPcb
+ffe665c23ca3eff295357a2b616610155cba9de52e87f0e8cd5a2d136a235b61  validation/DRC_Rev05N.html
