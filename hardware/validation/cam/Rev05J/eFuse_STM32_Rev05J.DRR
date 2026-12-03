@@ -1,0 +1,21 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: eFuse_STM32_Rev05J.PcbDoc   03/12/2026  11:39:35
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII Plated RoundHoles File : eFuse_STM32_Rev05J-Plated.TXT
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      12mil (0.305mm)                                           Round             151       PTH        35.56inch (903.22mm)
+T2      32mil (0.8mm)                                             Round             48        PTH        11.09inch (281.68mm)
+T3      35mil (0.9mm)                                             Round             2         PTH        0.30inch (7.60mm)
+T4      39mil (1mm)                                               Round             22        PTH        3.66inch (92.89mm)
+T5      47mil (1.2mm)                                             Round             2         PTH        0.89inch (22.50mm)
+T6      51mil (1.3mm)                                             Round             4         PTH        2.11inch (53.66mm)
+T7      63mil (1.6mm)                                             Round             10        PTH        2.48inch (63.00mm)
+T8      126mil (3.2mm)                                            Round             4         PTH        11.58inch (294.02mm)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              243
+
+Total Processing Time (hh:mm:ss) : 00:00:00

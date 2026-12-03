@@ -1,6 +1,12 @@
 # Estado do hardware em 03/12/2026
 
-## Rev05H · revisão atual
+## Rev05J · revisão atual
+
+A tolerância do divisor anterior permitia corte por sobretensão antes de 13,2 V. A Rev05J corrige R1, R2 e R3 no esquemático, na PCB e na lista de materiais. O cálculo prevê corte por OVLO de **13,644 a 14,352 V** e habilitação por UVLO abaixo de 10,8 V. O firmware mantém o desarme por subtensão em 10,8 V e o rearme a partir de 11,4 V. [Cálculo e hipóteses](Auditoria_Requisitos_e_Calculos_Rev04.md#limiar-de-entrada) · [BOM da Rev05J](BOM_Engenharia_Rev05J.md)
+
+O DRC nativo registrou zero violações nas regras executadas após reabrir a PCB e recalcular ambos os polígonos GND. O ERC manteve zero erros e os 12 avisos já revisados. As redes atribuídas coincidem com a Rev05H. Os Gerbers foram exportados novamente e conferidos com uma ferramenta CAM independente. [Conferência e hashes](../validation/Conferencia_Arquivo_Rev05J.txt) · [Arquivos CAM](../validation/cam/Rev05J/)
+
+## Rev05H
 
 O Altium Designer 26.10.1 registrou **zero violações nas regras executadas** após recalcular os dois polígonos GND. Uma segunda execução, após reabrir outra cópia da placa e recalcular os polígonos, também registrou zero. O relatório detalha as regras elétricas, de furação, máscara e serigrafia executadas. [DRC nativo Rev05H](../validation/DRC_Rev05H.html)
 

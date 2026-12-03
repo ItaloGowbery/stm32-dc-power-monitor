@@ -103,11 +103,12 @@ Registrar pico, duração, tempo entre degrau e queda de VOUT e estado de EFUSE_
 
 ## Etapa F - UVLO, OVLO e Power Good
 
-1. Usar carga leve de 120 Ω.
+1. Usar carga resistiva de 120 Ω com potência de pelo menos 5 W. Manter o motor desconectado nesta etapa e limitar a corrente da fonte de entrada a 0,25 A.
 2. Com a carga desabilitada, subir VIN de 10,8 V até 11,4 V. Registrar VIN no multímetro, VIN_ADC calibrado e o estado de PG. Testar o comando de rearme abaixo e no limiar de 11,4 V.
 3. Com VIN válido e carga leve, comandar o rearme. Capturar LOAD_EN, VOUT_EFUSE (TP9) e EFUSE_PG (TP8) no osciloscópio. Registrar a tensão de TP9 quando PG for a HIGH e o atraso após a habilitação. Na Rev04P, a faixa calculada de asserção é 9,37 a 10,06 V em TP9. Registrar depois a tensão de entrada do desarme em 10,8 V e o comportamento de PG na queda da saída.
-4. Subir acima de 13,2 V lentamente, sem ultrapassar 14 V neste ensaio inicial, e confirmar o OVLO.
-5. Não testar 23 V ou 28 V com os módulos conectados.
+4. Na Rev05J, verificar que a carga leve permanece ligada até 13,2 V em TP1. Para isolar o OVLO de hardware, usar firmware de bancada com comando deliberado para manter LOAD_EN alto durante a rampa. Elevar TP1 lentamente até o desligamento ou até 14,6 V, o que ocorrer primeiro, e registrar o limiar. A faixa calculada de desligamento é 13,644 a 14,352 V. Retornar a 12 V e registrar a transição antes de comandar LOAD_EN baixo.
+5. Com o firmware de operação, repetir a falha e confirmar que LOAD_EN fica baixo e a carga só volta após comando manual. Antes do rearme, verificar VIN válido e autoteste.
+6. Não testar 23 V ou 28 V com os módulos conectados.
 
 Comparar com os valores nominais da auditoria e registrar tolerâncias reais.
 

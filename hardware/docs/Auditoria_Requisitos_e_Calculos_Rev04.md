@@ -16,7 +16,7 @@ Estado: revisão elétrica documental; ainda não é liberação para fabricaç�
 | Requisito consolidado | Implementação Rev. 0.4 | Situação e evidência faltante |
 |---|---|---|
 | STM32F411CEU6 / Black Pill | U1, módulo alimentado por USB | Arquitetura definida; footprint e capacidade do regulador dependem do exemplar físico. |
-| Entrada 12 V, faixa de trabalho 10,8 a 13,2 V | J1, F1, SMBJ14A e TPS259474L | Circuito definido; ensaio de limiares e transientes pendente. |
+| Entrada 12 V, faixa de trabalho 10,8 a 13,2 V | J1, F1, SMBJ14A e TPS259474L | Divisor corrigido na Rev05J para acomodar a faixa em cálculo. Ensaio de limiares e transientes pendente. |
 | Limites de software 0,5 A e 1,5 A | CURRENT_SEL em PB1 e medição INA219 | Hardware de seleção definido; firmware e calibração ainda precisam ser demonstrados. |
 | Proteção rápida independente | Circuit breaker e latch-off do TPS259474L | Função independente do MCU; tempo de corte e energia ainda não foram medidos. |
 | Rearme manual e saída segura | LOAD_EN fail-safe, botão BTN_REARM e variante latch-off | Topologia coerente; ensaios de reset, perda de USB e falha persistente pendentes. |
@@ -32,16 +32,23 @@ O símbolo usa a pinagem funcional correta do encapsulamento RPW de 10 pinos: EN
 
 ### Limiar de entrada
 
-Valores: R1 = 470 kΩ, R2 = 10,7 kΩ e R3 = 48,1 kΩ, todos 1%.
+O divisor da Rev05H permitia o corte por sobretensão em 12,68 V no extremo inferior calculado. A Rev05J usa R1 = 45,3 kΩ, R2 = 1,62 kΩ e R3 = 4,42 kΩ. Os três resistores são 0603, com tolerância inicial de 0,1% e coeficiente térmico máximo de 25 ppm/°C. A faixa de trabalho vem do Plano Técnico e o ajuste dos componentes é decisão de engenharia para preservar essa faixa. [BOM da Rev05J](BOM_Engenharia_Rev05J.md)
 
-| Função | Resultado nominal | Faixa calculada com resistores 1% e limiar interno do datasheet |
+| Função | Nominal em TP1 | Faixa de cálculo da Rev05J em TP1 |
 |---|---:|---:|
-| UVLO, subida | 10,79 V | 10,45 a 11,20 V |
-| UVLO, descida típica | 9,80 V | Caracterizar em bancada |
-| OVLO, subida | 13,19 V | 12,77 a 13,69 V |
-| OVLO, descida típica | 11,98 V | Caracterizar em bancada |
+| UVLO, subida | 10,200 V | 9,986 a 10,513 V |
+| UVLO, descida | 9,265 V | 9,082 a 9,598 V |
+| OVLO, subida | 13,938 V | 13,644 a 14,352 V |
+| OVLO, descida | 12,661 V | 12,409 a 13,101 V |
 
-O UVLO de hardware é uma barreira de retaguarda. Em uma rampa descendente, o firmware deve comandar o desarme em 10,8 V. O rearme depende de VIN válido, autoteste e comando manual. Após a habilitação, PG confirma o estado da saída.
+O cálculo combina os extremos de cada resistor (±0,35%, incluindo 0,1% inicial e 0,25% para uma variação térmica de 100 °C), os limites de subida e descida dos comparadores e fugas de ±0,1 µA em cada pino do eFuse. No nó EN_UVLO foi incluída uma margem adicional de 0 a 1 µA para Q1 desligado. Essa margem foi adotada para o cálculo e precisa de confirmação na faixa térmica do conjunto. O valor nominal despreza as fugas. [TPS25947, seção 6.5](https://www.ti.com/lit/ds/symlink/tps25947.pdf#page=9) · [MMBT3904](https://www.diodes.com/datasheet/download/MMBT3904.pdf)
+
+Com `E` igual ao limiar interno de EN/UVLO, `O` ao de OVLO e as fugas positivas saindo dos nós, os limiares em TP1 são calculados assim.
+
+- UVLO: `VIN = E × (1 + R1/(R2+R3)) + R1 × (IEN + IOV×R3/(R2+R3))`.
+- OVLO: `VIN = O + (R1+R2) × (O/R3 + IOV) + R1 × IEN`.
+
+O UVLO de hardware continua como retaguarda. O firmware deve desarmar em 10,8 V durante a queda e exigir 11,4 V no rearme, usando a medição calibrada em TP1. O limite superior para armar a carga permanece em 13,2 V. Ao entrar em falha, o firmware deve manter LOAD_EN baixo até o comando manual. A medição em TP1 ocorre após F1, portanto registre a diferença entre J1 e TP1 sob carga. Após habilitar, PG confirma o estado da saída. [Etapa F da bancada](Procedimento_de_Bancada_Rev04.md#etapa-f---uvlo-ovlo-e-power-good)
 
 **Canal de entrada na Rev04N.** O Documento Mestre pede verificar tensão e sensor com a saída desligada antes da tentativa controlada. O Plano Técnico propõe desarme abaixo de 10,8 V e rearme a partir de 11,4 V. O novo canal lê `VIN_FUSED` sem habilitar a carga. `EFUSE_PG` continua sendo informação de saída.
 
@@ -116,11 +123,10 @@ D4 foi fixado como SS34-E3/57T, 3 A, 40 V, encapsulamento SMC/DO-214AB. A seleç
 1. Medidas e pinagem física da Black Pill, OLED e eventual módulo INA219.
 2. Corrente em vazio, sob carga, de partida e de rotor bloqueado do motor.
 3. Escolha dos bornes, fusível, botões, LEDs e conectores reais.
-4. Substituição dos símbolos-caixa gerados por símbolos de biblioteca com tipos elétricos corretos e footprints atribuídos. Na versão atual, os pinos foram criados como passivos; portanto, um ERC sem mensagens não provaria integridade elétrica.
-5. Posicionamento, roteamento, DRC, Gerbers e inspeção 3D.
-6. Ensaios progressivos e registro das formas de onda.
+4. Conferência mecânica dos módulos e aprovação das tolerâncias com o processo de fabricação.
+5. Ensaios progressivos e registro das formas de onda, incluindo o novo divisor de entrada e a proteção.
 
-Uma análise estática do gerador encontrou 66 referências únicas, sem designadores duplicados. Todas as redes têm pelo menos dois terminais, exceto `SPARE_PB12`, que é uma reserva intencional. Essa verificação confirma a coerência básica dos nomes de rede, mas não substitui ERC com símbolos reais nem DRC da PCB.
+O esquemático e a PCB têm 73 componentes coincidentes por designador. As verificações de ERC, DRC e Gerber estão disponíveis na pasta de validação. [Resultados e arquivos conferidos](../validation/README.md)
 
 ## Fontes primárias
 

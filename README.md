@@ -39,7 +39,7 @@ O botão permitirá alternar entre as informações apresentadas no display e ze
 
 ## Hardware no Altium Designer
 
-O projeto editável Rev05H inclui o esquemático, a PCB de duas camadas e as bibliotecas do monitor com proteção TPS259474L. A placa mede 100 × 80 mm e tem espessura nominal de 1,6 mm no CAD. O Altium registrou zero violações nas regras de PCB executadas, inclusive após reabrir a placa e recalcular os polígonos. A liberação de fabricação depende da conferência dos módulos físicos, do motor e do processo de fabricação. [Projeto, pinagem e estado da validação](hardware/README.md)
+O projeto editável Rev05J inclui o esquemático, a PCB de duas camadas e as bibliotecas do monitor com proteção TPS259474L. A placa mede 100 × 80 mm e tem espessura nominal de 1,6 mm no CAD. O Altium registrou zero violações nas regras de PCB executadas. O novo divisor de entrada foi dimensionado para acomodar a faixa de 10,8 a 13,2 V. A liberação de fabricação depende dos ensaios de bancada e da conferência dos módulos físicos e do processo. [Projeto, pinagem e estado da validação](hardware/README.md)
 
 ## Desenvolvimento
 
