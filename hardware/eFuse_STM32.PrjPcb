@@ -50,7 +50,7 @@ PrefsVaultGUID=
 PrefsRevisionGUID=
 
 [Document1]
-DocumentPath=schematic\eFuse_STM32_Rev05J.SchDoc
+DocumentPath=schematic\eFuse_STM32_Rev05M.SchDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
@@ -67,7 +67,7 @@ GenerateClassCluster=0
 DocumentUniqueId=IEDQPLCX
 
 [Document2]
-DocumentPath=pcb\eFuse_STM32_Rev05J.PcbDoc
+DocumentPath=pcb\eFuse_STM32_Rev05M.PcbDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
@@ -118,7 +118,7 @@ GenerateClassCluster=0
 DocumentUniqueId=ABMWDYOC
 
 [GeneratedDocument1]
-DocumentPath=validation\Conferencia_Arquivo_Rev05J.txt
+DocumentPath=validation\Conferencia_Arquivo_Rev05M.txt
 DItemRevisionGUID=
 
 [Configuration1]

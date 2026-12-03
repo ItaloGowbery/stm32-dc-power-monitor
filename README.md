@@ -39,7 +39,7 @@ O botão permitirá alternar entre as informações apresentadas no display e ze
 
 ## Hardware no Altium Designer
 
-O projeto editável Rev05J inclui o esquemático, a PCB de duas camadas e as bibliotecas do monitor com proteção TPS259474L. A placa mede 100 × 80 mm e tem espessura nominal de 1,6 mm no CAD. O Altium registrou zero violações nas regras de PCB executadas. O novo divisor de entrada foi dimensionado para acomodar a faixa de 10,8 a 13,2 V. A liberação de fabricação depende dos ensaios de bancada e da conferência dos módulos físicos e do processo. [Projeto, pinagem e estado da validação](hardware/README.md)
+O projeto editável Rev05M inclui o esquemático, a PCB de duas camadas e as bibliotecas do monitor com proteção TPS259474L. A placa mede 100 × 80 mm e tem espessura nominal de 1,6 mm no CAD. A revisão corrige os contatos de MENU e REARME para o botão Alps selecionado. O Altium registrou zero violações nas regras de PCB executadas. O divisor de entrada foi dimensionado para a faixa de 10,8 a 13,2 V. A liberação depende da montagem e proteção da entrada, das conferências físicas e dos ensaios. [Projeto, pinagem e estado da validação](hardware/README.md)
 
 ## Desenvolvimento
 

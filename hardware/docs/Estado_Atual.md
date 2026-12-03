@@ -1,6 +1,12 @@
 # Estado do hardware em 03/12/2026
 
-## Rev05J · revisão atual
+## Rev05M · revisão atual
+
+SW1 e SW2 usam o footprint do Alps Alpine SKHHAJA010. Os dois pads da fileira superior de cada botão carregam o sinal. Os dois da fileira inferior estão em GND. O roteamento local foi refeito com uma via adicional. O passo e a furação dos botões foram preservados. [Auditoria de montagem](Auditoria_Montagem_Rev05J.md#botões-menu-e-rearme)
+
+O DRC da PCB reaberta registrou zero violações nas regras executadas. O ERC manteve zero erros e 12 avisos já revisados. As listas de redes do esquemático e da PCB foram conferidas, assim como a furação exportada. [Conferência e hashes](../validation/Conferencia_Arquivo_Rev05M.txt) · [Arquivos CAM](../validation/cam/Rev05M/)
+
+## Rev05J
 
 A tolerância do divisor anterior permitia corte por sobretensão antes de 13,2 V. A Rev05J corrige R1, R2 e R3 no esquemático, na PCB e na lista de materiais. O cálculo prevê corte por OVLO de **13,644 a 14,352 V** e habilitação por UVLO abaixo de 10,8 V. O firmware mantém o desarme por subtensão em 10,8 V e o rearme a partir de 11,4 V. [Cálculo e hipóteses](Auditoria_Requisitos_e_Calculos_Rev04.md#limiar-de-entrada) · [BOM da Rev05J](BOM_Engenharia_Rev05J.md)
 
@@ -66,7 +72,7 @@ A PCB troca 27 segmentos por 34 e reposiciona uma via de I²C, mantendo as regra
 
 ## Itens de fechamento
 
-1. Corrigir SW1/SW2 e definir a montagem conjunta de J1 e F1. Fechar a proteção do circuito de entrada sob inversão de polaridade. [Auditoria de montagem](Auditoria_Montagem_Rev05J.md)
+1. Definir a montagem conjunta de J1 e F1 e fechar a proteção do circuito de entrada sob inversão de polaridade. [Auditoria de montagem](Auditoria_Montagem_Rev05J.md#proteção-na-entrada)
 2. Medir a revisão física, a pinagem e o envelope dos módulos e conectores. Conferir a furação e a montagem. [Ficha de medições](Ficha_de_Medicoes_Pendentes_Rev04.md)
 3. Confirmar a capacidade do processo de fabricação para duas camadas, vias metalizadas, escapes de 5 mil e faixa local de máscara de 7,8 mil. Para litografia no laboratório, definir como serão feitos os dois lados do cobre e as vias.
 4. Caracterizar a corrente em regime e o pico e a duração da partida do motor de 12 V. Validar o estado seguro, o rearme, a proteção e os transitórios na saída. [Procedimento de bancada](Procedimento_de_Bancada_Rev04.md)

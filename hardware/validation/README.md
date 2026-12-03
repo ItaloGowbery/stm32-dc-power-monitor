@@ -1,5 +1,7 @@
 # Validação do hardware
 
+- Rev05M com SW1/SW2 corrigidos, DRC nativo sem violações após reabrir a PCB e ERC com os mesmos 12 avisos da Rev05J. [Conferência](Conferencia_Arquivo_Rev05M.txt) · [DRC nativo](DRC_Rev05M.html) · [Gerbers e furação](cam/Rev05M/)
+
 - Rev05J com valores revisados de R1 a R3, DRC sem violações nas regras executadas e ERC com os mesmos 12 avisos da Rev05H. [Conferência](Conferencia_Arquivo_Rev05J.txt) · [DRC nativo](DRC_Rev05J.html) · [Gerbers e furação](cam/Rev05J/)
 
 - Rev05H com zero violações nas regras executadas, inclusive após reabrir a PCB. [Conferência](Conferencia_Arquivo_Rev05H.txt) · [DRC nativo](DRC_Rev05H.html)

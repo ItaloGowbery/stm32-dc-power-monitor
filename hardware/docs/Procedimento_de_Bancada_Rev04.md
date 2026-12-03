@@ -37,7 +37,7 @@ Usar paquímetro. Escolher uma quina como origem e medir centros, não bordas ex
 3. Medir RSH1 com método de quatro fios, se disponível; registrar resistência dos cabos separadamente.
 4. Confirmar continuidade de cada terra e ausência de continuidade entre positivos independentes USB_5V e VIN_RAW.
 5. Confirmar orientação e pino 1 de U2, U3, Q1 e Q2.
-6. Antes de soldar SW1 e SW2, identificar os pares dos botões com o multímetro. Depois de montar o footprint corrigido, ou ao usar botões externos de dois fios em bancada, conferir que cada entrada fica aberta em relação a GND com o botão solto e fecha com o botão pressionado. [Mapa de contatos](Auditoria_Montagem_Rev05J.md#botões-menu-e-rearme)
+6. Antes de soldar SW1 e SW2, identificar os pares dos botões com o multímetro. Na Rev05M, os pares de 6,5 mm devem ficar alinhados às fileiras do footprint. Após a montagem, verificar ausência de curto direto a GND com o botão solto e continuidade ao pressionar. Depois de ligar a lógica, medir nível alto em repouso e baixo ao pressionar. Para um protótipo Rev05J com botões externos, aplicar os mesmos testes. [Mapa de contatos](Auditoria_Montagem_Rev05J.md#botões-menu-e-rearme)
 
 Critério: nenhuma alimentação é aplicada enquanto existir curto inesperado, polaridade duvidosa ou componente sem orientação confirmada.
 

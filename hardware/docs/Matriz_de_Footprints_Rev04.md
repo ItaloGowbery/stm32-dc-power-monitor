@@ -32,7 +32,7 @@ Objetivo: orientar a substituição dos símbolos-caixa do protótipo por compon
 | C2, C5 | Usam `CAP_RADIAL_D6.3_P2.5_PROVISIONAL`; 47 µF/25 V pode ser eletrolítico, polímero ou MLCC | Confirmar tecnologia, MPN, diâmetro/altura ou case SMD e ESR |
 | F1 | Usa `FUSE_5X20_P22.5_PROVISIONAL`; a curva tempo-corrente precisa ser coordenada com motor e eFuse | Corrente de partida, corrente de rotor bloqueado, tipo de montagem e capacidade de interrupção DC |
 | J1, J2 | Usam `TB_2P_P5.08_PROVISIONAL`; o borne final depende de cabo, corrente e mecânica | Bitola do cabo, passo, orientação e fabricante |
-| SW1, SW2 | Usam `SW_TACT_6X6_4P_PROVISIONAL` | Tipo THT/SMD, altura do atuador e acesso no gabinete |
+| SW1, SW2 | Na Rev05M usam `SW_SKHHAJA010_P6.5X4.5`, THT, atuador a 4,3 mm da placa | Conferir acesso do atuador no gabinete e testar os dois estados na montagem |
 | SW3 | Usa `HDR_1X2_P2.54_PROVISIONAL` | Confirmar o conector e o acesso ao jumper de seleção |
 | LED1, LED2 | Usam `LED_0603_A1_K2_PROVISIONAL`; podem ser LEDs de placa ou painel | Confirmar THT/SMD, cor, intensidade, altura e interface mecânica |
 | BZ1 | Usa `BUZZER_D12_P7.6_PROVISIONAL`; função opcional | Confirmar necessidade, tensão, corrente, diâmetro e passo |

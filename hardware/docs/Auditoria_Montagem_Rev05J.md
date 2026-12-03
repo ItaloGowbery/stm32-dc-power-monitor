@@ -17,7 +17,9 @@ O Alps Alpine SKHHAJA010 tem corpo de 6 × 6 mm, altura de 4,3 mm, quatro pinos 
 | SW1 | X 93,75 e 100,25 em Y 49,75. Mesmo par em X na altura Y 54,25 | BTN_MENU e GND |
 | SW2 | X 93,75 e 100,25 em Y 41,75. Mesmo par em X na altura Y 46,25 | BTN_REARM e GND |
 
-Com a peça soldada nos furos atuais, as duas redes de cada par ficam unidas mesmo com o botão solto. A revisão da PCB deve colocar o sinal nos dois pads de uma fileira e o GND nos dois da outra, ajustar as trilhas locais e recalcular o plano GND. O teste de aceitação é entrada alta em repouso e baixa só durante o acionamento. Para um protótipo Rev05J já feito, deixar o botão de quatro terminais fora dos furos e usar um pulsador normalmente aberto de dois fios entre o pad de sinal e um pad GND, com os fios isolados e presos mecanicamente. [Procedimento de bancada](Procedimento_de_Bancada_Rev04.md#etapa-a---inspeção-sem-alimentação)
+Com a peça soldada na Rev05J, as duas redes de cada par ficam unidas mesmo com o botão solto. Na Rev05M, SW1 tem BTN_MENU em Y 54,25 mm e GND em Y 49,75 mm. SW2 tem BTN_REARM em Y 46,25 mm e GND em Y 41,75 mm. Cada fileira usa um par entre X 93,75 e X 100,25 mm. O teste de aceitação em bancada é entrada alta em repouso e baixa só durante o acionamento. [Conferência da Rev05M](../validation/Conferencia_Arquivo_Rev05M.txt)
+
+Para um protótipo Rev05J já feito, deixar o botão de quatro terminais fora dos furos e usar um pulsador normalmente aberto de dois fios entre o pad de sinal e um pad GND, com os fios isolados e presos mecanicamente. [Procedimento de bancada](Procedimento_de_Bancada_Rev04.md#etapa-a---inspeção-sem-alimentação)
 
 ## Proteção na entrada
 
