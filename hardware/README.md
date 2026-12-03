@@ -7,9 +7,10 @@ O projeto Altium usa o STM32F411CEU6 no módulo Black Pill, o INA219B com shunt 
 | Revisão | Projeto editável | Estado |
 | --- | --- | --- |
 | Rev04U | [eFuse_STM32.PrjPcb](eFuse_STM32.PrjPcb) | Referência com DRC do Altium após recálculo dos dois planos GND |
-| Rev04V | [eFuse_STM32_Rev04V.PrjPcb](eFuse_STM32_Rev04V.PrjPcb) | Ajustes de folga em U1 e U2. Repour e DRC nativos pendentes |
+| Rev04V | [eFuse_STM32_Rev04V.PrjPcb](eFuse_STM32_Rev04V.PrjPcb) | Corrige as folgas nos escapes de U1. O DRC registra quatro folgas em U2 |
+| Rev04W | [eFuse_STM32_Rev04W.PrjPcb](eFuse_STM32_Rev04W.PrjPcb) | Candidata atual. DRC com zero curtos, conexões pendentes e folgas elétricas |
 
-Abra o arquivo PrjPcb da revisão escolhida no Altium Designer. As duas revisões compartilham o [esquemático](schematic/eFuse_STM32_Rev04.SchDoc) e as [bibliotecas do projeto](libraries/). O footprint de U2 está incorporado nas PCBs. Para inserir ou atualizar esse footprint pelo esquemático, siga a [importação da biblioteca oficial da TI](libraries/README.md).
+Abra o arquivo PrjPcb da revisão escolhida no Altium Designer. As revisões compartilham o [esquemático](schematic/eFuse_STM32_Rev04.SchDoc) e as [bibliotecas do projeto](libraries/). O footprint de U2 está incorporado nas PCBs. Para inserir ou atualizar esse footprint pelo esquemático, siga a [importação da biblioteca oficial da TI](libraries/README.md).
 
 ## Arquivos de engenharia
 

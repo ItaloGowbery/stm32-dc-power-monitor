@@ -39,7 +39,7 @@ O botão permitirá alternar entre as informações apresentadas no display e ze
 
 ## Hardware no Altium Designer
 
-O projeto editável inclui o esquemático, a PCB de duas camadas e as bibliotecas do monitor com proteção TPS259474L. A Rev04U tem DRC nativo com zero conexões pendentes e zero curtos. A Rev04V contém ajustes de folga em verificação. [Arquivos, pinagem e estado da validação](hardware/README.md)
+O projeto editável inclui o esquemático, a PCB de duas camadas e as bibliotecas do monitor com proteção TPS259474L. O DRC nativo da Rev04W confirmou zero conexões pendentes, curtos e violações de folga elétrica. A revisão de fabricação segue em andamento. [Arquivos, pinagem e estado da validação](hardware/README.md)
 
 ## Desenvolvimento
 

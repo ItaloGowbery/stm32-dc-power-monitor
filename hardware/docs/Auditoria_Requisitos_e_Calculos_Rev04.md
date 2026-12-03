@@ -23,7 +23,7 @@ Estado: revisão elétrica documental; ainda não é liberação para fabricaç�
 | Medição de corrente e tensão | INA219B + shunt 50 mΩ; ADC VOUT | Circuito definido; precisão, offset e calibração pendentes. |
 | OLED, LEDs e botão de navegação | SSD1306 I2C, LED_OK, LED_FAULT e BTN_MENU | Interfaces definidas; módulo e mecânica pendentes. |
 | I2C e UART reais | PB6/PB7 e PA9/PA10 | Conectores e sinais definidos; comunicação ainda não demonstrada. |
-| PCB de duas camadas | Esqueleto 100 x 80 mm | Sem componentes, roteamento, DRC, Gerbers ou revisão 3D. Não fabricar. |
+| PCB de duas camadas | PCB roteada de 100 × 80 mm, com planos GND superior e inferior | A Rev04W passou nas verificações elétricas executadas no Altium. Revisão mecânica, máscara, serigrafia e arquivos de fabricação pendentes. [Estado atual](Estado_Atual.md) |
 | Buzzer | Circuito Q3/BZ1 marcado DNP | Mantido como opção documental; não consta na lista mínima atual fornecida pelo usuário. |
 
 ## Auditoria do TPS259474L
