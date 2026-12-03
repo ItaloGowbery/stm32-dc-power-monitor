@@ -1,0 +1,35 @@
+Rev04X | Altium Designer Professional 26.10.1
+DRC nativo executado após recalcular e salvar os dois polígonos GND.
+Caminhos e atalhos de zoom do relatório foram preparados para publicação.
+
+Filename: |  | ../pcb/eFuse_STM32_Rev04X.PcbDoc
+Total | 0
+Clearance Constraint (Gap=7.5mil) (InComponent('U3')),(InComponent('U3')) | 0
+Clearance Constraint (Gap=7.5mil) (InComponent('U2')),(InComponent('U2')) | 0
+Clearance Constraint (Gap=10mil) (All),(All) | 0
+Clearance Constraint (Gap=7.5mil) (InComponent('U4')),(InComponent('U4')) | 0
+Short-Circuit Constraint (Allowed=No) (All),(All) | 0
+Un-Routed Net Constraint ( (All) ) | 0
+Modified Polygon (Allow modified: No), (Allow shelved: No) | 0
+Width Constraint (Min=10mil) (Max=10mil) (Preferred=10mil) (All) | 0
+Width Constraint (Min=6.4mil) (Max=10mil) (Preferred=10mil) (InNet('EFUSE_PG') Or InNet('ILM_NODE') Or InNet('OVLO_NODE')) | 0
+Width Constraint (Min=5mil) (Max=6.4mil) (Preferred=5mil) (IsTrack And OnTopLayer And ((InNet('EFUSE_PG','OVLO_NODE') And InRegion(2243,2267,2262,2297)) Or (InNet('ILM_NODE','GND') And InRegion(2345,2271,2357,2296)))) | 0
+Width Constraint (Min=10mil) (Max=98.425mil) (Preferred=78.74mil) (InNet('VIN_RAW')) | 0
+Width Constraint (Min=6.4mil) (Max=98.425mil) (Preferred=78.74mil) (InNet('VIN_FUSED') Or InNet('VOUT_EFUSE') Or InNet('VOUT')) | 0
+Width Constraint (Min=6.4mil) (Max=98.425mil) (Preferred=10mil) (InNet('GND')) | 0
+Routing Topology Rule(Topology=Shortest) (All) | 0
+Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All) | 0
+Hole Size Constraint (Min=122mil) (Max=130mil) (IsPad And ((Name = 'Free-MH1') Or (Name = 'Free-MH2') Or (Name = 'Free-MH3') Or (Name = 'Free-MH4'))) | 0
+Hole Size Constraint (Min=1mil) (Max=100mil) (All) | 0
+Hole To Hole Clearance (Gap=10mil) (All),(All) | 0
+Minimum Solder Mask Sliver (Gap=10mil) (All),(All) | 54
+Silk To Solder Mask (Clearance=10mil) (IsPad),(All) | 29
+Silk to Silk (Clearance=10mil) (All),(All) | 6
+Net Antennae (Tolerance=0mil) (All) | 1
+Room eFuse_STM32_Rev04 (Bounding Region = (4770mil, 780mil, 22070mil, 2965mil) (Disabled)(InComponentClass('eFuse_STM32_Rev04')) | 0
+Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All) | 0
+Total | 90
+
+SHA-256 dos arquivos publicados
+8e63c66066d56bc86d371c269be8dd96cc24c39723c58904f2a2acd61441cb43  pcb/eFuse_STM32_Rev04X.PcbDoc
+047663b5bd466b4b5f5c8a409d02b94fc9881fa981703fef4580e706e7b17492  validation/DRC_Rev04X.html

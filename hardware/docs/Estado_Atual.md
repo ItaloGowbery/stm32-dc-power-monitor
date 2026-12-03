@@ -1,6 +1,12 @@
 # Estado do hardware em 03/12/2026
 
-## Rev04W · candidata atual
+## Rev04X · candidata atual
+
+A preparação da serigrafia no Altium recortou contornos e reposicionou referências. O DRC nativo registrou **zero conexões pendentes, curtos, violações de folga elétrica e largura**. Permaneceram 54 ocorrências de máscara e 35 de serigrafia, das quais 29 envolvem máscara e 6 envolvem outros elementos da própria serigrafia. [Conferência Rev04X](../validation/Conferencia_Arquivo_Rev04X.txt)
+
+A BOM foi conferida contra os 73 designadores e footprints reais do projeto Rev04W. O esquema é comum às duas revisões. [BOM de engenharia](BOM_Engenharia_Rev04W.md)
+
+## Rev04W
 
 O Altium recalculou os dois polígonos GND, salvou a PCB e executou o DRC. Foram registradas **zero conexões pendentes, zero curtos e zero violações de folga elétrica, largura de trilha, tamanho de furo e espaçamento entre furos**. A revisão mantém 10 mil para a regra geral de folga entre redes. [DRC nativo](../validation/DRC_Rev04W.html)
 
@@ -40,8 +46,8 @@ A PCB troca 27 segmentos por 34 e reposiciona uma via de I²C, mantendo as regra
 
 ## Itens de fechamento
 
-1. Revisar os 54 casos de máscara e as 588 ocorrências de serigrafia na Rev04W.
+1. Concluir a revisão dos 54 casos de máscara e dos 35 conflitos de serigrafia registrados na Rev04X.
 2. Medir a revisão física, a pinagem e o envelope dos módulos e conectores. Conferir a furação e a montagem. [Ficha de medições](Ficha_de_Medicoes_Pendentes_Rev04.md)
 3. Consolidar as regras com o processo de fabricação que a equipe vai usar. O layout atual é de duas camadas. A litografia proposta no projeto requer confirmação de como serão produzidos o cobre dos dois lados e as vias.
 4. Caracterizar a corrente em regime e o pico e a duração da partida do motor de 12 V. Validar o estado seguro, o rearme, a proteção e os transitórios na saída. [Procedimento de bancada](Procedimento_de_Bancada_Rev04.md)
-5. Gerar Gerbers e NC Drill após a revisão mecânica e a aprovação de fabricação. A Rev04W segue como candidata de engenharia.
+5. Gerar Gerbers e NC Drill após a revisão mecânica e a aprovação de fabricação. A Rev04X segue como candidata de engenharia.
