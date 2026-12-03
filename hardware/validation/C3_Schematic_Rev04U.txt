@@ -1,0 +1,1 @@
+C3 | 4.7 uF X7R 50 V | VOUT_EFUSE / GND

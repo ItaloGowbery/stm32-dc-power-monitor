@@ -1,0 +1,8 @@
+*.PcbDoc binary
+*.SchDoc binary
+*.PcbLib binary
+*.SchLib binary
+*.PrjPcb text eol=crlf
+validation/DRC_Rev04U.html text eol=lf
+*.md text eol=lf
+*.txt text eol=lf

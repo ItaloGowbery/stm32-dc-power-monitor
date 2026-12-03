@@ -37,6 +37,10 @@ O LED verde indicará funcionamento normal, enquanto o vermelho será acionado c
 
 O botão permitirá alternar entre as informações apresentadas no display e zerar a energia acumulada por meio de um pressionamento longo.
 
+## Hardware no Altium Designer
+
+O projeto editável inclui o esquemático, a PCB de duas camadas e as bibliotecas do monitor com proteção TPS259474L. A Rev04U tem DRC nativo com zero conexões pendentes e zero curtos. A Rev04V contém ajustes de folga em verificação. [Arquivos, pinagem e estado da validação](hardware/README.md)
+
 ## Desenvolvimento
 
 O projeto envolverá:

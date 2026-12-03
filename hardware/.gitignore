@@ -1,0 +1,12 @@
+# Arquivos locais e derivados do Altium
+History/
+.History/
+__Previews/
+Project Logs for */
+Project Outputs for */
+*.PcbDocPreview
+*.SchDocPreview
+*.PrjPcbStructure
+*.DsnWrk
+*.$$$
+/libraries/TI_RPW0010A_Official.PcbLib
