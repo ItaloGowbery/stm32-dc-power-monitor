@@ -1,8 +1,8 @@
 # Lista de materiais do eFuse STM32 de uma camada
 
-A primeira revisão de uma camada parte do esquemático Rev05N e mantém os seus 77 itens de CAD. A contagem inclui 10 pontos de teste previstos na PCB. BZ1, Q3 e RBZ são opcionais e ficam sem montagem na primeira versão. A montagem de RPU1 e RPU2 depende do OLED utilizado. As referências de componentes e as medidas dos encapsulamentos devem ser confirmadas antes do pedido definitivo. [Base Rev05M](BOM_Engenharia_Rev05M.md) · [Alterações Rev05N](Protecao_de_Entrada_Rev05N.md) · [Conferência do esquemático](../validation/Conferencia_Esquematico_Rev05N.txt)
+A primeira revisão de uma camada parte do esquemático Rev05N e mantém os seus 77 itens de CAD. A contagem inclui 10 pontos de teste previstos na PCB. BZ1, Q3 e RBZ são opcionais e ficam sem montagem na primeira versão. A montagem de RPU1 e RPU2 depende do OLED utilizado. As referências de componentes e as medidas dos encapsulamentos devem ser confirmadas antes do pedido definitivo. [Estado da placa e critérios do circuito](PCB_Uma_Camada.md)
 
-Os footprints abaixo são os da base Rev05N. A posição e a face dos componentes serão definidas no layout de uma camada. Os resistores de sinal usam 0603. R1 a R3 exigem ±0,1%, 0,1 W e até ±25 ppm/°C. O código de C3 é TDK C2012X7R1H475K125AE. [Cálculos e requisitos](Auditoria_Requisitos_e_Calculos_Rev04.md) · [Conferência dos exemplares](Ficha_de_Medicoes_Pendentes_Rev04.md)
+Os footprints abaixo são os da base Rev05N. A posição e a face dos componentes serão definidas no layout de uma camada. Os resistores de sinal usam 0603. R1 a R3 exigem ±0,1%, 0,1 W e até ±25 ppm/°C. O código de C3 é TDK C2012X7R1H475K125AE. [Conferência dos exemplares](Validacao_de_Bancada.md)
 
 ## Circuitos integrados e módulos
 

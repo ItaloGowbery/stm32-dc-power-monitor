@@ -7,7 +7,14 @@ A revisão de uma camada atende à alteração solicitada para o projeto. O cobr
 - O empilhamento foi configurado e salvo no Altium Designer 26.10.1 com **Bottom Layer** como a única camada de sinal. A base retém o contorno de 100 × 80 mm, o substrato FR-4 e cobre nominal de 1 oz. Espessura e tolerâncias devem ser combinadas com quem fabricará a placa.
 - A PCB mantém 77 referências, 40 redes elétricas atribuídas, 212 pontos de solda ligados a essas redes no CAD e quatro furos mecânicos. As linhas finas de conexão indicam as ligações a desenhar durante o roteamento.
 - Componentes de montagem em superfície ficam na face inferior. Os componentes de terminais passantes ficam na face superior, com solda no cobre inferior. A face superior também pode ter identificação das peças.
-- O roteamento e os planos de cobre da Rev05N foram retirados desta variante para que o novo posicionamento e traçado possam ser feitos juntos. A Rev05N de duas camadas continua disponível como referência. [Conferência da Rev05N](../validation/Conferencia_PCB_Rev05N.txt)
+- O posicionamento definitivo e o roteamento estão em desenvolvimento. A fabricação depende do DRC e das conferências físicas.
+
+## Caminho de potência e referências de teste
+
+- A fonte de 12 Vcc entra em J1. O positivo passa pelo fusível de 2 A F1, pelo MOSFET Q4 controlado por U5, pelo eFuse U2 e pelo resistor de medição RSH1 antes de chegar ao borne J2. D1 limita surtos na entrada. D4 recebe a corrente indutiva do motor no desligamento.
+- O STM32 recebe alimentação por USB. O módulo deve manter LOAD_EN em nível baixo até concluir as verificações. Os limiares de alimentação propostos são 10,8 V para desarme e 11,4 V para rearme, com checagem no nó VIN_FUSED e calibração em bancada. Registre também a queda entre J1 e TP1. [Pinagem e estados](Pinagem_e_Estados.md)
+- O shunt de 50 mΩ produz 25 mV a 0,5 A e 75 mV a 1,5 A. O valor inicial do registrador de calibração do INA219 é 8192 para uma escala de corrente de 100 µA por contagem. Use pares de trilhas de medição independentes das trilhas largas do motor. [Datasheet INA219](https://www.ti.com/lit/ds/symlink/ina219.pdf)
+- No estágio de entrada, mantenha C8 e C9 próximos a U5. O fabricante especifica capacitância efetiva mínima de 22 nF para C8 e 100 nF para C9 nas condições de uso. [Datasheet LM74700-Q1](https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf)
 
 ## Sequência para finalizar
 
@@ -16,4 +23,4 @@ A revisão de uma camada atende à alteração solicitada para o projeto. O cobr
 3. Roteie primeiro a entrada, as proteções, o resistor de medição e a saída para o motor. Mantenha as duas ligações de medição curtas e conectadas diretamente aos terminais de RSH1. Depois faça as ligações de controle, comunicação, alimentação de 3,3 V e terra.
 4. Onde duas ligações precisarem cruzar, use um jumper de fio isolado na face superior com os dois pontos soldados na face inferior. Registre cada jumper no esquemático, na PCB e na lista de materiais para que as verificações do Altium incluam essa conexão. A quantidade depende do roteamento.
 5. Execute a verificação de regras do Altium após o roteamento. Confira a continuidade elétrica, o retorno do motor, os furos, as aberturas da máscara de solda e a orientação da montagem. Gere o arquivo de cobre inferior, o contorno e a furação da revisão de uma camada. [Pilha de uma camada no Altium](https://www.altium.com/documentation/altium-designer/pcb/defining-layer-stack#defining-a-single-layer-pcb)
-6. Meça a corrente do motor durante a partida e em funcionamento. Após a montagem, teste a placa com fonte limitada em corrente e carga de teste antes de conectar o motor. [Ficha de medições](Ficha_de_Medicoes_Pendentes_Rev04.md) · [Procedimento de bancada](Procedimento_de_Bancada_Rev04.md)
+6. Meça a corrente do motor durante a partida e em funcionamento. Após a montagem, teste a placa com fonte limitada em corrente e carga de teste antes de conectar o motor. [Conferências físicas e validação de bancada](Validacao_de_Bancada.md)

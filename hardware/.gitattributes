@@ -3,13 +3,5 @@
 *.PcbLib binary
 *.SchLib binary
 *.PrjPcb text eol=crlf
-validation/DRC_Rev04U.html text eol=lf
 *.md text eol=lf
 *.txt text eol=lf
-validation/DRC_Rev04V.html text eol=lf
-validation/DRC_Rev04W.html text eol=lf
-validation/DRC_Rev04X.html text eol=lf
-validation/DRC_Rev05H.html text eol=lf
-validation/DRC_Rev05J.html text eol=lf
-validation/DRC_Rev05M.html text eol=lf
-validation/cam/**/eFuse_STM32_* -text whitespace=cr-at-eol
