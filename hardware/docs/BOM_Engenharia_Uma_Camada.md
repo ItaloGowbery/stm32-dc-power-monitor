@@ -1,0 +1,106 @@
+# Lista de materiais do eFuse STM32 de uma camada
+
+A primeira revisão de uma camada parte do esquemático Rev05N e mantém os seus 77 itens de CAD. A contagem inclui 10 pontos de teste previstos na PCB. BZ1, Q3 e RBZ são opcionais e ficam sem montagem na primeira versão. A montagem de RPU1 e RPU2 depende do OLED utilizado. As referências de componentes e as medidas dos encapsulamentos devem ser confirmadas antes do pedido definitivo. [Base Rev05M](BOM_Engenharia_Rev05M.md) · [Alterações Rev05N](Protecao_de_Entrada_Rev05N.md) · [Conferência do esquemático](../validation/Conferencia_Esquematico_Rev05N.txt)
+
+Os footprints abaixo são os da base Rev05N. A posição e a face dos componentes serão definidas no layout de uma camada. Os resistores de sinal usam 0603. R1 a R3 exigem ±0,1%, 0,1 W e até ±25 ppm/°C. O código de C3 é TDK C2012X7R1H475K125AE. [Cálculos e requisitos](Auditoria_Requisitos_e_Calculos_Rev04.md) · [Conferência dos exemplares](Ficha_de_Medicoes_Pendentes_Rev04.md)
+
+## Circuitos integrados e módulos
+
+| Referências | Qtd. no CAD | Valor ou função | Footprint de referência | Seleção ou condição de montagem |
+| --- | ---: | --- | --- | --- |
+| U1 | 1 | Módulo Black Pill com STM32F411CEU6 | `WEACT_BLACKPILL_V3_DIP40_SWD_REF` | Conferir pinagem, dimensões, o par de barras e o acesso ao USB no exemplar |
+| U2 | 1 | TI TPS259474LRPWR, fusível eletrônico da carga | `RPW0010A-MFG` | Confirmar capacidade de montagem do encapsulamento QFN |
+| U3 | 1 | TI INA219BIDCNR, sensor I²C de corrente e tensão | `DCN_8_TI` | Circuito integrado na placa com RSH1 externo |
+| U4 | 1 | TI TMUX1511PWR, chave analógica da leitura da tensão de entrada | `TI_PW0014A_TSSOP14` | Candidato |
+| U5 | 1 | TI LM74700QDBVRQ1, controle da proteção contra inversão | `TI_DBV0006A_LM74700` | SOT-23-6 |
+| DS1 | 1 | Módulo OLED SSD1306 I²C | `HDR_1X4_P2.54_PROVISIONAL` | Conferir tensão, ordem de GND, VCC, SCL e SDA e passo de 2,54 mm no exemplar |
+
+## Fusível, diodos e transistores
+
+| Referências | Qtd. no CAD | Valor ou função | Footprint de referência | Seleção ou condição de montagem |
+| --- | ---: | --- | --- | --- |
+| F1 | 1 | Fusível de entrada, 2 A lento com especificação DC | `FUSE_UMZ250_11.1X4.2` | Schurter UMZ 250 3404.2419.11, cartucho e clipes. Garantir acesso para troca |
+| D1 | 1 | TVS bidirecional SMBJ14CA | `SMB_DO214AA` | Littelfuse SMBJ14CA |
+| D2, D3 | 2 | Diodo Schottky para proteção de medição | `SOD323` | Diodes BAT54WS-7-F |
+| D4 | 1 | Diodo de retorno do motor | `SMC_DO214AB` | Vishay SS34-E3/57T em SMC. Confirmar encapsulamento se houver substituição. [Vishay](https://www.vishay.com/docs/88751/ss32.pdf) |
+| Q1 | 1 | Transistor de bloqueio da carga | `SOT23_3` | Diodes MMBT3904-7-F candidato |
+| Q2 | 1 | MOSFET de comando do rearme | `SOT23_3` | Diodes 2N7002K-7 candidato |
+| Q3 | 1 | Transistor para o buzzer | `SOT23_3` | MMBT3904-7-F. Opcional junto com BZ1 e RBZ |
+| Q4 | 1 | Diodes DMT6007LFG-7, MOSFET de bloqueio da inversão | `DIODES_POWERDI3333_8_DMT6007` | PowerDI3333-8 com pad exposto |
+
+## Interface, conectores e sinalização
+
+| Referências | Qtd. no CAD | Valor ou função | Footprint de referência | Seleção ou condição de montagem |
+| --- | ---: | --- | --- | --- |
+| J1 | 1 | Borne de entrada de 12 V, 2 polos, passo 5,08 mm | `TB_2P_P5.08_PROVISIONAL` | Phoenix Contact 1715721 candidato. Conferir exemplar, cabos e acesso a F1 |
+| J2 | 1 | Borne de saída do motor, 2 polos, passo 5,08 mm | `TB_2P_P5.08_PROVISIONAL` | Phoenix Contact 1715721 candidato. Conferir o espaço de montagem e a saída do cabo |
+| J5 | 1 | UART 3V3 | `HDR_1X3_P2.54` | Candidato |
+| J6 | 1 | SWD | `HDR_1X5_P2.54` | Candidato |
+| LED1 | 1 | GREEN LED A-K | `LED_0603_A1_K2_PROVISIONAL` | Kingbright APT1608LZGCK. Conferir brilho com 680 Ω e orientar pelo cátodo |
+| LED2 | 1 | RED LED A-K | `LED_0603_A1_K2_PROVISIONAL` | Kingbright APT1608SURCK. Orientar pelo cátodo |
+| SW1 | 1 | Botão momentâneo do menu do display | `SW_SKHHAJA010_P6.5X4.5` | Alps Alpine SKHHAJA010 |
+| SW2 | 1 | Botão momentâneo de rearme da proteção | `SW_SKHHAJA010_P6.5X4.5` | Alps Alpine SKHHAJA010 |
+| SW3 | 1 | Seletor de 0,5 A / 1,5 A | `HDR_1X2_P2.54_PROVISIONAL` | Barra de 2 pinos com um jumper removível. Confirmar a posição correspondente no firmware |
+| BZ1 | 1 | ACTIVE BUZZER 3V3 DNP | `BUZZER_D12_P7.6_PROVISIONAL` | Opcional · DNP |
+
+## Capacitores
+
+| Referências | Qtd. no CAD | Valor ou função | Footprint de referência | Seleção ou condição de montagem |
+| --- | ---: | --- | --- | --- |
+| C1 | 1 | 1 uF X7R 25 V | `C_0805_2012` | Candidato |
+| C2 | 1 | 47 uF 25 V LOW ESR | `CAP_RADIAL_D6.3_P2.5_PROVISIONAL` | Panasonic EEUFR1J470, 47 µF / 63 V |
+| C3 | 1 | 4.7 uF X7R 50 V | `C_0805_2012` | Candidato |
+| C4 | 1 | 100 nF 25 V | `C_0603_1608` | Candidato |
+| C5 | 1 | 47 uF 25 V | `CAP_RADIAL_D6.3_P2.5_PROVISIONAL` | Panasonic EEUFR1J470, 47 µF / 63 V |
+| C6, CADC, CVIN1, CVIN2 | 4 | 100 nF X7R | `C_0603_1608` | Candidato |
+| C7 | 1 | 10 uF 6.3 V | `C_0805_2012` | Candidato |
+| C8 | 1 | 100 nF, X7R, 50 V | `C_0805_2012` | Capacitância efetiva mínima de 22 nF em operação |
+| C9 | 1 | 220 nF, X7R, 50 V | `C_0805_2012` | Capacitância efetiva mínima de 100 nF em operação |
+| CBTN1, CBTN2 | 2 | 100 nF | `C_0603_1608` | Candidato |
+| CDV | 1 | 3.3 nF C0G | `C_0603_1608` | Candidato |
+| CIT | 1 | 2.2 nF C0G | `C_0603_1608` | Candidato |
+
+## Resistores
+
+| Referências | Qtd. no CAD | Valor ou função | Footprint de referência | Seleção ou condição de montagem |
+| --- | ---: | --- | --- | --- |
+| R1 | 1 | 45,3 kΩ ±0,1% | `R_0603_1608` | Yageo RT0603BRD0745K3L |
+| R2 | 1 | 1,62 kΩ ±0,1% | `R_0603_1608` | Yageo RT0603BRD071K62L |
+| R3 | 1 | 4,42 kΩ ±0,1% | `R_0603_1608` | Yageo RT0603BRD074K42L |
+| R4 | 1 | 47 k 1% | `R_0603_1608` | Candidato |
+| R5 | 1 | 6.65 k 1% | `R_0603_1608` | Candidato |
+| RADC1 | 1 | 68 k 1% | `R_0603_1608` | Candidato |
+| RADC2, RBTN1, RBTN2, RPG, RSEL | 5 | 10 k 1% | `R_0603_1608` | Candidato |
+| RADC3 | 1 | 1 k 1% | `R_0603_1608` | Candidato |
+| RB1, RG1, RVIN4 | 3 | 100 k 1% | `R_0603_1608` | Candidato |
+| RBE1 | 1 | 1 M 1% | `R_0603_1608` | Candidato |
+| RBZ | 1 | 4.7 k 1% DNP | `R_0603_1608` | Opcional · DNP |
+| RILM | 1 | 1.65 k 1% | `R_0603_1608` | Candidato |
+| RLED1, RLED2 | 2 | 680 R 1% | `R_0603_1608` | Candidato |
+| RPU1, RPU2 | 2 | 4,7 kΩ ±1%, resistores do barramento I²C | `R_0603_1608` | Montar conforme a resistência total do barramento com o OLED conectado |
+| RSH1 | 1 | Resistor de medição de 50 mΩ, ±1%, 1 W | `R_2512_6432` | Vishay WSL2512R0500FEA candidato. Preservar as conexões de medição separadas |
+| RVIN1 | 1 | 49.9 k 0.1% | `R_0603_1608` | Candidato |
+| RVIN2 | 1 | 4.99 k 0.1% | `R_0603_1608` | Candidato |
+| RVIN3 | 1 | 10.0 k 0.1% | `R_0603_1608` | Candidato |
+
+## Pontos de teste
+
+| Referências | Qtd. no CAD | Valor ou função | Footprint de referência | Seleção ou condição de montagem |
+| --- | ---: | --- | --- | --- |
+| TP1 | 1 | VIN_FUSED | `TESTPOINT_P1.6` | Candidato |
+| TP2 | 1 | VOUT | `TESTPOINT_P1.6` | Candidato |
+| TP3 | 1 | 3V3 | `TESTPOINT_P1.6` | Candidato |
+| TP4 | 1 | GND | `TESTPOINT_P1.6` | Candidato |
+| TP5 | 1 | I2C_SCL | `TESTPOINT_P1.6` | Candidato |
+| TP6 | 1 | I2C_SDA | `TESTPOINT_P1.6` | Candidato |
+| TP7 | 1 | LOAD_EN | `TESTPOINT_P1.6` | Candidato |
+| TP8 | 1 | EFUSE_PG | `TESTPOINT_P1.6` | Candidato |
+| TP9 | 1 | Lado de entrada do shunt, rede VOUT_EFUSE | `TESTPOINT_P1.6` | Candidato |
+| TP10 | 1 | Lado de saída do shunt, rede VOUT | `TESTPOINT_P1.6` | Candidato |
+
+## Itens externos e de montagem
+
+- Uma fonte de 12 Vcc, um motor de 12 Vcc e um cabo USB adequado à Black Pill. Registrar corrente nominal da fonte e as correntes de partida e de operação do motor.
+- Cabos de alimentação e do motor, conectores de encaixe do OLED e da Black Pill conforme os exemplares, e espaçadores se necessários para acesso à face inferior.
+- Pontos de teste podem ser simples áreas de cobre. A lista de compra só precisa incluir terminais de teste se forem escolhidos para a montagem.
+- Prever fio isolado para ligações de cruzamento. As referências, a quantidade e o comprimento serão determinados pelo roteamento.

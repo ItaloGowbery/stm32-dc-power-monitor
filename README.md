@@ -39,6 +39,8 @@ O botão permitirá alternar entre as informações apresentadas no display e ze
 
 ## Hardware no Altium Designer
 
+A variante atual usa uma única camada de cobre na face inferior, com o esquemático e os componentes da Rev05N. O arquivo editável já está configurado para receber o novo posicionamento e roteamento. [Projeto de uma camada](hardware/eFuse_STM32_Uma_Camada.PrjPcb) · [Lista completa de materiais](hardware/docs/BOM_Engenharia_Uma_Camada.md) · [Estado e próximos passos](hardware/docs/PCB_Uma_Camada.md)
+
 O projeto editável Rev05M inclui o esquemático, a PCB de duas camadas e as bibliotecas do monitor com proteção TPS259474L. A placa mede 100 × 80 mm e tem espessura nominal de 1,6 mm no CAD. A revisão corrige os contatos de MENU e REARME para o botão Alps selecionado. O Altium registrou zero violações nas regras de PCB executadas. O divisor de entrada foi dimensionado para a faixa de 10,8 a 13,2 V. A liberação depende da montagem e proteção da entrada, das conferências físicas e dos ensaios. [Projeto, pinagem e estado da validação](hardware/README.md)
 
 A Rev05N incorpora proteção contra polaridade invertida e um fusível compacto ao esquemático e à PCB. O Altium registrou zero violações nas regras executadas após reabrir a placa. A revisão é destinada à conferência de engenharia. A montagem do borne de saída J2, os arquivos de fabricação da Rev05N e os ensaios físicos seguem pendentes. [Projeto Rev05N](hardware/eFuse_STM32_Rev05N.PrjPcb) · [Detalhes da entrada](hardware/docs/Protecao_de_Entrada_Rev05N.md)
