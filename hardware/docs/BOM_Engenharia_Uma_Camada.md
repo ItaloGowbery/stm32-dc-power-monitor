@@ -1,6 +1,6 @@
 # Lista de materiais do eFuse STM32 de uma camada
 
-A revisão de uma camada parte dos 77 itens da Rev05N e usa 21 jumpers, totalizando 98 referências no CAD. A contagem inclui 10 pontos de teste previstos na PCB. BZ1, Q3 e RBZ são opcionais e ficam sem montagem na primeira versão. A montagem de RPU1 e RPU2 depende do OLED utilizado. As referências de componentes e as medidas dos encapsulamentos devem ser confirmadas antes do pedido definitivo. [Estado da placa e critérios do circuito](PCB_Uma_Camada.md)
+A revisão de uma camada parte dos 77 itens da Rev05N e usa 23 jumpers, totalizando 100 referências no CAD. A contagem inclui 10 pontos de teste previstos na PCB. BZ1, Q3 e RBZ são opcionais e ficam sem montagem na primeira versão. A montagem de RPU1 e RPU2 depende do OLED utilizado. As referências de componentes e as medidas dos encapsulamentos devem ser confirmadas antes do pedido definitivo. [Estado da placa e critérios do circuito](PCB_Uma_Camada.md)
 
 Os footprints abaixo são os da base Rev05N. A posição e a face dos componentes serão definidas no layout de uma camada. Os resistores de sinal usam 0603. R1 a R3 exigem ±0,1%, 0,1 W e até ±25 ppm/°C. O código de C3 é TDK C2012X7R1H475K125AE. [Conferência dos exemplares](Validacao_de_Bancada.md)
 
@@ -102,7 +102,7 @@ Os footprints abaixo são os da base Rev05N. A posição e a face dos componente
 
 | Referência | Rede | Distância entre centros dos furos |
 | --- | --- | ---: |
-| JP2 | PGTH_NODE | 14,5 mm |
+| JP2 | PGTH_NODE | 12,1 mm |
 | JP3 | 3V3 | 7,7 mm |
 | JP4 | 3V3 | 5,1 mm |
 | JP5 | 3V3 | 12,2 mm |
@@ -123,10 +123,12 @@ Os footprints abaixo são os da base Rev05N. A posição e a face dos componente
 | JP20 | I2C_SDA | 26,0 mm |
 | JP21 | GND | 4,3 mm |
 | JP22 | GND | 4,1 mm |
+| JP23 | EFUSE_PG | 39,3 mm |
+| JP24 | VOUT, entre TP2 e TP10 | 46,1 mm |
 
-Preveja 21 trechos de fio isolado na face superior, com terminais que entrem nos furos de 0,8 mm. Some ao percurso o comprimento das dobras e dos terminais de solda. Solde pela face inferior. Passe JP22 sobre JP18 com a isolação íntegra na região do cruzamento. Os desenhos dos furos estão na biblioteca de jumpers do projeto. [Biblioteca de jumpers](../libraries/eFuse_STM32_Jumpers.PcbLib)
+Preveja 23 trechos de fio isolado na face superior, com terminais que entrem nos furos de 0,8 mm. Some ao percurso o comprimento das dobras e dos terminais de solda. Solde pela face inferior. Passe JP22 sobre JP18 e JP23 sobre JP8, com a isolação íntegra nos cruzamentos. Os desenhos dos furos estão na biblioteca de jumpers do projeto. [Biblioteca de jumpers](../libraries/eFuse_STM32_Jumpers.PcbLib)
 
-Em JP2 e JP20, siga os guias da camada **Mechanical 16**. O percurso de JP2 mede cerca de 15,3 mm e contorna JP16. O percurso de JP20 mede cerca de 27,8 mm e contorna os conectores. Essas medidas se referem ao percurso antes das dobras dos terminais. Confira a passagem dos fios com as peças físicas.
+Siga os guias da camada **Mechanical 16**. O percurso de JP2 mede cerca de 13,8 mm e contorna JP16. O de JP20 mede cerca de 27,8 mm e contorna os conectores. O de JP23 mede cerca de 45,5 mm e passa pelo cruzamento com JP8. Essas medidas se referem ao percurso antes das dobras dos terminais. Confira a passagem dos fios com as peças físicas.
 
 | Ponto de JP20 | X no Altium | Y no Altium |
 | --- | ---: | ---: |
