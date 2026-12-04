@@ -1,6 +1,6 @@
 # Lista de materiais do eFuse STM32 de uma camada
 
-A primeira revisão de uma camada parte do esquemático Rev05N e mantém os seus 77 itens de CAD. A contagem inclui 10 pontos de teste previstos na PCB. BZ1, Q3 e RBZ são opcionais e ficam sem montagem na primeira versão. A montagem de RPU1 e RPU2 depende do OLED utilizado. As referências de componentes e as medidas dos encapsulamentos devem ser confirmadas antes do pedido definitivo. [Estado da placa e critérios do circuito](PCB_Uma_Camada.md)
+A revisão de uma camada parte dos 77 itens da Rev05N e acrescenta oito jumpers, totalizando 85 referências no CAD. A contagem inclui 10 pontos de teste previstos na PCB. BZ1, Q3 e RBZ são opcionais e ficam sem montagem na primeira versão. A montagem de RPU1 e RPU2 depende do OLED utilizado. As referências de componentes e as medidas dos encapsulamentos devem ser confirmadas antes do pedido definitivo. [Estado da placa e critérios do circuito](PCB_Uma_Camada.md)
 
 Os footprints abaixo são os da base Rev05N. A posição e a face dos componentes serão definidas no layout de uma camada. Os resistores de sinal usam 0603. R1 a R3 exigem ±0,1%, 0,1 W e até ±25 ppm/°C. O código de C3 é TDK C2012X7R1H475K125AE. [Conferência dos exemplares](Validacao_de_Bancada.md)
 
@@ -98,9 +98,23 @@ Os footprints abaixo são os da base Rev05N. A posição e a face dos componente
 | TP9 | 1 | Lado de entrada do shunt, rede VOUT_EFUSE | `TESTPOINT_P1.6` | Candidato |
 | TP10 | 1 | Lado de saída do shunt, rede VOUT | `TESTPOINT_P1.6` | Candidato |
 
+## Jumpers de fio
+
+| Referência | Rede | Distância entre centros dos furos |
+| --- | --- | ---: |
+| JP1 | OVLO_NODE | 14,1 mm |
+| JP2 | PGTH_NODE | 14,1 mm |
+| JP3 | 3V3 | 7,7 mm |
+| JP4 | 3V3 | 5,1 mm |
+| JP5 | 3V3 | 12,2 mm |
+| JP6 | 3V3 | 6,0 mm |
+| JP7 | I2C_SCL | 11,8 mm |
+| JP8 | VOUT_EFUSE, derivação de teste para TP9 | 38,3 mm |
+
+Preveja oito trechos de fio isolado na face superior, com terminais que entrem nos furos de 0,8 mm. Ao cortar o fio, some à distância da tabela o comprimento das duas dobras e dos terminais de solda. Solde pela face inferior. Os desenhos dos furos estão na biblioteca de jumpers do projeto. [Biblioteca de jumpers](../libraries/eFuse_STM32_Jumpers.PcbLib)
+
 ## Itens externos e de montagem
 
 - Uma fonte de 12 Vcc, um motor de 12 Vcc e um cabo USB adequado à Black Pill. Registrar corrente nominal da fonte e as correntes de partida e de operação do motor.
 - Cabos de alimentação e do motor, conectores de encaixe do OLED e da Black Pill conforme os exemplares, e espaçadores se necessários para acesso à face inferior.
 - Pontos de teste podem ser simples áreas de cobre. A lista de compra só precisa incluir terminais de teste se forem escolhidos para a montagem.
-- Prever fio isolado para ligações de cruzamento. As referências, a quantidade e o comprimento serão determinados pelo roteamento.
