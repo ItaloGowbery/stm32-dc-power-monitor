@@ -1,6 +1,6 @@
 # Lista de materiais do eFuse STM32 de uma camada
 
-A revisão de uma camada parte dos 77 itens da Rev05N e acrescenta 15 jumpers, totalizando 92 referências no CAD. A contagem inclui 10 pontos de teste previstos na PCB. BZ1, Q3 e RBZ são opcionais e ficam sem montagem na primeira versão. A montagem de RPU1 e RPU2 depende do OLED utilizado. As referências de componentes e as medidas dos encapsulamentos devem ser confirmadas antes do pedido definitivo. [Estado da placa e critérios do circuito](PCB_Uma_Camada.md)
+A revisão de uma camada parte dos 77 itens da Rev05N e acrescenta 17 jumpers, totalizando 94 referências no CAD. A contagem inclui 10 pontos de teste previstos na PCB. BZ1, Q3 e RBZ são opcionais e ficam sem montagem na primeira versão. A montagem de RPU1 e RPU2 depende do OLED utilizado. As referências de componentes e as medidas dos encapsulamentos devem ser confirmadas antes do pedido definitivo. [Estado da placa e critérios do circuito](PCB_Uma_Camada.md)
 
 Os footprints abaixo são os da base Rev05N. A posição e a face dos componentes serão definidas no layout de uma camada. Os resistores de sinal usam 0603. R1 a R3 exigem ±0,1%, 0,1 W e até ±25 ppm/°C. O código de C3 é TDK C2012X7R1H475K125AE. [Conferência dos exemplares](Validacao_de_Bancada.md)
 
@@ -117,8 +117,10 @@ Os footprints abaixo são os da base Rev05N. A posição e a face dos componente
 | JP13 | GND | 4,2 mm |
 | JP14 | GND | 18,8 mm |
 | JP15 | EN_UVLO | 10,4 mm |
+| JP16 | I2C_SDA | 20,1 mm |
+| JP17 | I2C_SCL | 10,2 mm |
 
-Preveja 15 trechos de fio isolado na face superior, com terminais que entrem nos furos de 0,8 mm. Ao cortar o fio, some à distância da tabela o comprimento das duas dobras e dos terminais de solda. Solde pela face inferior. Os desenhos dos furos estão na biblioteca de jumpers do projeto. [Biblioteca de jumpers](../libraries/eFuse_STM32_Jumpers.PcbLib)
+Preveja 17 trechos de fio isolado na face superior, com terminais que entrem nos furos de 0,8 mm. Ao cortar o fio, some à distância da tabela o comprimento das duas dobras e dos terminais de solda. Solde pela face inferior. Os desenhos dos furos estão na biblioteca de jumpers do projeto. [Biblioteca de jumpers](../libraries/eFuse_STM32_Jumpers.PcbLib)
 
 ## Itens externos e de montagem
 
