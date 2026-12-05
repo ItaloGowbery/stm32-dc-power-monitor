@@ -2,10 +2,10 @@
 
 ## Conferências antes de fabricar
 
-1. Na Black Pill, registre a ordem impressa dos pinos, o passo, a distância entre fileiras e o contorno. Na vista superior com o USB à direita, confira PB12 na fileira superior e 5 V na inferior, junto ao conector, conforme a referência WeAct V3. Compare a ordem da fileira SWD com o footprint corrigido e confira o acesso do cabo. [Orientação de U1](PCB_Uma_Camada.md#orientação-da-black-pill)
+1. Na Black Pill, registre a ordem impressa dos pinos, o passo, a distância entre fileiras e o contorno. Na vista superior com o USB à direita, confira PB12 na fileira superior e 5 V na inferior, junto ao conector, conforme a referência WeAct V3. Compare a ordem da fileira SWD com o footprint corrigido. Teste os três encaixes a seco e confira o acesso ao USB e a folga sob o módulo para os fios. [Orientação de U1](PCB_Uma_Camada.md#orientação-da-black-pill) · [Barras e soquetes selecionados](BOM_Engenharia_Uma_Camada.md#encaixe-da-black-pill)
 2. No OLED, registre a ordem dos pinos, o passo do conector, o contorno, os furos e a altura. Confirme alimentação de 3,3 V e identifique os pull-ups. [Como conferir o barramento do OLED](#como-conferir-o-barramento-do-oled)
 3. Confirme o passo e a orientação dos bornes, a continuidade dos terminais dos botões e a visibilidade dos LEDs. Confira o espaço para cabos, troca de F1 e acesso à face inferior. Confira no gabinete os quatro centros de furação, a folga dos parafusos, a ventilação e a altura disponível.
-4. Confirme com o laboratório o método de fabricação, a menor largura de trilha e a menor folga reproduzíveis, os diâmetros disponíveis e o processo de solda para U2 e Q4. [PCB de uma camada](PCB_Uma_Camada.md)
+4. Confirme com o laboratório o método de fabricação, a menor largura de trilha e a menor folga reproduzíveis, os diâmetros acabados dos furos metalizados e o processo de solda para U2 e Q4. Confira os furos nominais de 0,8 mm de U1 e de 1,0 mm dos conectores J5, J6 e SW3 com os terminais escolhidos. [PCB de uma camada](PCB_Uma_Camada.md)
 5. Prenda o motor, meça o pico e a duração da partida com captura temporal e registre a corrente em vazio e sob carga normal. Use uma fonte limitada em corrente e registre seu limite para identificar medições afetadas pela fonte. Registre o modelo do motor, o tipo de acionamento e o comprimento dos cabos.
 
 ## Ensaios após montar
