@@ -2,14 +2,12 @@
 
 A revisão de uma camada atende à alteração solicitada para o projeto. O cobre está na face inferior. A base editável reaproveita a Rev05N e contém os jumpers previstos no roteamento atual. Abra o arquivo de projeto principal pelo menu **File → Open Project** do Altium Designer. [Projeto de uma camada](../eFuse_STM32_Uma_Camada.PrjPcb) · [Lista completa de materiais](BOM_Engenharia_Uma_Camada.md)
 
-**Estado desta ramificação.** O Altium registrou cinco ligações abertas (`BTN_MENU`, `LED_OK`, `LED_FAULT`, `I2C_SCL` e `I2C_SDA`) e duas pontas de trilha a remover. Aguarde a revisão de fabricação correspondente a esta PCB.
-
 ## Estado do arquivo
 
 - O empilhamento foi configurado e salvo no Altium Designer 26.10.1 com **Bottom Layer** como a única camada de sinal. A base retém o contorno de 100 × 80 mm, o substrato FR-4 e cobre nominal de 1 oz. Espessura e tolerâncias devem ser combinadas com quem fabricará a placa.
-- A PCB tem 113 referências, 40 redes elétricas e 284 pontos de solda atribuídos no CAD. A furação prevista inclui 158 furos metalizados e quatro furos mecânicos de 3,2 mm sem metalização.
+- A PCB tem 116 referências, 40 redes elétricas e 290 pontos de solda atribuídos no CAD. A furação inclui 164 furos metalizados e quatro furos mecânicos de 3,2 mm sem metalização. O cobre termina a 0,897 mm ou mais da borda dos furos mecânicos.
 - Componentes de montagem em superfície ficam na face inferior. Os componentes de terminais passantes ficam na face superior, com solda no cobre inferior. A face superior também pode ter identificação das peças.
-- A PCB tem 619 segmentos roteados na face inferior, um preenchimento de cobre ligado ao GND e zero vias. O caminho principal entre a fonte e o motor continua conectado. Os 36 jumpers de JP2 a JP37 têm fio isolado na face superior e dois pontos de solda no cobre inferior. Cada jumper está associado ao mesmo identificador no esquemático e na PCB.
+- A PCB tem 629 segmentos roteados na face inferior, um preenchimento de cobre ligado ao GND e zero vias. Os 39 jumpers de JP2 a JP40 têm fio isolado na face superior e dois pontos de solda no cobre inferior. Cada jumper tem o mesmo identificador no esquemático e na PCB.
 - D4 foi posicionado junto a J2. As duas trilhas entre o diodo e os terminais de saída medem aproximadamente 5,7 mm cada. A largura dos trechos principais chega a 1,75 mm. As saídas estreitas dos pads de U2 ainda precisam ser conferidas com o processo de fabricação e no ensaio térmico.
 - RILM e CDV foram aproximados de U2. A nova trilha entre RILM e o pino ILM mede cerca de 0,52 mm. A trilha de CDV até o trecho de saída do pino dVdt mede cerca de 2,85 mm. Os dois componentes retornam ao cobre ligado ao pino GND de U2. [Recomendações de layout do TPS25947, seção 8.4.1](https://www.ti.com/lit/ds/symlink/tps25947.pdf#page=63)
 - A trilha de EN/UVLO entre os terminais de C2 usa 0,178 mm de largura ao longo de 3,43 mm. A regra de largura vale apenas para esse trecho. O espaçamento elétrico de 0,254 mm continua valendo na região. Inclua a passagem na conferência das tolerâncias do laboratório.
@@ -22,11 +20,11 @@ A revisão de uma camada atende à alteração solicitada para o projeto. O cobr
 - JP27 leva a tensão após a proteção de entrada ao divisor RVIN1/RVIN2, que foi aproximado da chave analógica U4. A leitura chega ao pino PA2 do STM32 quando o firmware habilita U4. A calibração da leitura e dos limiares permanece para a bancada.
 - JP28 conecta o seletor de corrente SW3 ao terra comum. O retorno do botão de rearme SW2 e o do transistor do buzzer Q3 também foram fechados. O buzzer continua opcional.
 - JP29, JP30 e JP31 levam ao STM32 os sinais do menu, do rearme e do seletor de corrente. As trilhas passam pelo cobre inferior sob o módulo e chegam aos jumpers fora da área ocupada pela Black Pill.
-- Os LEDs verde e vermelho, com RLED1 e RLED2, ficam na face inferior junto ao STM32. PB8 e PB9 chegam a seus resistores por trilhas de 1,99 mm e 2,09 mm. As duas ilhas de cada LED medem 0,8 × 0,8 mm, com 0,85 mm de vão. O pino 1 corresponde ao cátodo e liga ao GND. Confira a marca de polaridade e a visibilidade dos LEDs com a placa instalada. [LEDs na lista de materiais](BOM_Engenharia_Uma_Camada.md#interface-conectores-e-sinalização)
+- Os LEDs verde e vermelho e seus resistores foram colocados na face inferior, junto à fileira superior da Black Pill. PB8 e PB9 continuam ligados a LED1 e LED2, respectivamente. As duas ilhas de cada LED medem 0,8 × 0,8 mm, com 0,85 mm de vão. O pino 1 corresponde ao cátodo e liga ao GND. Confira a marca de polaridade e a visibilidade dos LEDs com a placa instalada. [LEDs na lista de materiais](BOM_Engenharia_Uma_Camada.md#interface-conectores-e-sinalização)
 
 ## Verificação do roteamento
 
-Na revisão anterior à correção de U1, o DRC do Altium 26.10.1 registrou zero violações e zero avisos nas regras executadas. A análise geométrica confirmou a continuidade das 40 redes conforme os números de pads daquela revisão. O comportamento do circuito de bloqueio durante a inicialização ainda depende do teste em bancada.
+O DRC do Altium 26.10.1 registrou zero violações e zero avisos nas regras de placa executadas. Uma conferência independente confirmou a continuidade das 40 redes no cobre e nos jumpers, o alinhamento dos 44 pads de U1 com a referência da WeAct e a correspondência entre o esquemático compilado e as redes da PCB. O comportamento do bloqueio durante a inicialização ainda depende do teste em bancada.
 
 O barramento I²C liga STM32, INA219, OLED, resistores de pull-up e pontos de teste. Foram reposicionadas 38 inscrições e recortados três traços de contorno da serigrafia para liberar as regiões de solda. Também foi retirada uma ponta de trilha de 3,3 V sem ligação na extremidade. A continuidade do caminho principal e as duas trilhas de medição do INA219 até os terminais do shunt foram conferidas a partir dos arquivos da placa. [Montagem dos jumpers](BOM_Engenharia_Uma_Camada.md#jumpers-de-fio)
 
@@ -34,7 +32,7 @@ A compilação do esquemático preservou as ligações de todos os componentes d
 
 ## Arquivos de fabricação para revisão
 
-Na revisão anterior, o Gerber exportado pelo Altium foi comparado com o arquivo da placa. O contorno fechava em 100 × 80 mm, com as 580 trilhas no cobre inferior. Os dois arquivos Excellon foram conferidos pelo diâmetro e pela posição de cada furo. A revisão corrigida terá uma nova saída de fabricação.
+Os Gerbers exportados pelo Altium foram comparados com a PCB corrigida. O contorno fecha em 100 × 80 mm. Os 629 segmentos de trilha estão no cobre inferior. Os dois arquivos Excellon foram conferidos pelo diâmetro e pela posição de cada furo. A camada Mecânica 16 contém 117 segmentos de guia para os fios que precisam de um percurso definido.
 
 | Arquivo | Uso |
 | --- | --- |
@@ -50,9 +48,9 @@ Para reproduzir a saída, gere Gerber com aperturas incorporadas e furação NC 
 
 ## Orientação da Black Pill
 
-A revisão anterior tinha o footprint de U1 espelhado. Nesta ramificação, a PCB e a biblioteca local usam a geometria corrigida dos 44 pinos. Na vista superior, com o USB-C à direita, o pino 1 (PB12) fica na fileira de cima e o pino 40 (5 V) na de baixo. A fileira SWD segue a ordem física da WeAct. O DRC verifica as conexões elétricas do CAD. A comparação com a biblioteca do módulo verifica a orientação física. [Footprint da WeAct](https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/6a7f7d434a9d6361f91590d4cdd16b4a70ce7513/Hardware/KiCAD/WeAct.pretty/WeAct-BlackPill_DIP-40_W15.24mm-SWD.kicad_mod) · [Diagrama de pinos da WeAct](https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1#pin-distribution-diagram)
+A revisão anterior tinha o footprint de U1 espelhado. A PCB e a biblioteca local usam a geometria corrigida dos 44 pinos. Na vista superior, com o USB-C à direita, o pino 1 (PB12) fica na fileira de cima e o pino 40 (5 V) na de baixo. A fileira SWD segue a ordem física da WeAct. Compare o exemplar físico com o desenho antes de soldar. [Footprint da WeAct](https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/6a7f7d434a9d6361f91590d4cdd16b4a70ce7513/Hardware/KiCAD/WeAct.pretty/WeAct-BlackPill_DIP-40_W15.24mm-SWD.kicad_mod) · [Diagrama de pinos da WeAct](https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1#pin-distribution-diagram)
 
-Use esta ramificação para revisar o projeto. Os jumpers JP34 a JP37 passam perto do módulo ou pelo espaço entre as fileiras de soquetes. Confirme a folga sob a Black Pill no exemplar de montagem e mantenha os fios isolados. Os furos de fixação têm centros a 5 mm das bordas, em um retângulo de 90 × 70 mm.
+Os jumpers JP34 a JP40 passam perto do módulo ou pelo espaço entre as fileiras de soquetes. Confirme a altura disponível sob a Black Pill e mantenha os fios isolados. Os furos de fixação têm centros a 5 mm das bordas, em um retângulo de 90 × 70 mm.
 
 ## Caminho de potência e referências de teste
 
@@ -65,6 +63,6 @@ Use esta ramificação para revisar o projeto. Os jumpers JP34 a JP37 passam per
 
 1. Confirmar as dimensões e a ordem dos pinos da Black Pill e do OLED. Verificar a posição dos bornes, o acesso aos cabos e ao fusível F1 e a visibilidade dos LEDs. A montagem pode precisar de espaçadores para dar acesso à parte de baixo.
 2. Confirmar a largura e a distância mínimas entre trilhas, os diâmetros de furo e o método de solda do laboratório. Os pads do eFuse U2 têm passo de 0,45 mm. Q4 tem aproximadamente 0,23 mm entre pads adjacentes de gate e source. Esses dois componentes precisam de atenção especial se a PCB for produzida por litografia e montada à mão. [Encapsulamento U2](https://www.ti.com/lit/ds/symlink/tps25947.pdf) · [Encapsulamento Q4](https://www.diodes.com/datasheet/download/DMT6007LFG.pdf)
-3. Confira a posição dos 36 jumpers e o espaço para dobrar e soldar os fios. Verifique as folgas do módulo, do conector de programação e dos botões.
+3. Confira a posição dos 39 jumpers e o espaço para dobrar e soldar os fios. Verifique as folgas do módulo, do conector de programação e dos botões.
 4. Revise no visualizador de fabricação o cobre inferior, o contorno e a furação. Após confirmar as dimensões das peças e as tolerâncias do laboratório, confira a orientação das faces e dos furos antes de encaminhar os arquivos para o protótipo. [Pilha de uma camada no Altium](https://www.altium.com/documentation/altium-designer/pcb/defining-layer-stack#defining-a-single-layer-pcb)
 5. Meça a corrente do motor durante a partida e em funcionamento. Após a montagem, teste a placa com fonte limitada em corrente e carga de teste antes de conectar o motor. [Conferências físicas e validação de bancada](Validacao_de_Bancada.md)

@@ -1,6 +1,6 @@
 # Lista de materiais do eFuse STM32 de uma camada
 
-A revisão de uma camada parte dos 77 itens da Rev05N e usa 36 jumpers, totalizando 113 referências na ramificação de correção. A contagem inclui 10 pontos de teste previstos na PCB. BZ1, Q3 e RBZ são opcionais e ficam sem montagem na primeira versão. A montagem de RPU1 e RPU2 depende do OLED utilizado. As referências de componentes e as medidas dos encapsulamentos devem ser confirmadas antes do pedido definitivo. [Estado da placa e critérios do circuito](PCB_Uma_Camada.md)
+A revisão de uma camada parte dos 77 itens da Rev05N e usa 39 jumpers, totalizando 116 referências. A contagem inclui 10 pontos de teste previstos na PCB. BZ1, Q3 e RBZ são opcionais e ficam sem montagem na primeira versão. A montagem de RPU1 e RPU2 depende do OLED utilizado. As referências de componentes e as medidas dos encapsulamentos devem ser confirmadas antes do pedido definitivo. [Estado da placa e critérios do circuito](PCB_Uma_Camada.md)
 
 Os footprints abaixo são os da PCB de uma camada. As peças de superfície são montadas na face inferior. As peças com terminais passantes ficam na face superior e são soldadas por baixo. Os resistores de sinal usam 0603. R1 a R3 exigem ±0,1%, 0,1 W e até ±25 ppm/°C. O código de C3 é TDK C2012X7R1H475K125AE. [Conferência dos exemplares](Validacao_de_Bancada.md)
 
@@ -138,12 +138,15 @@ Os footprints abaixo são os da PCB de uma camada. As peças de superfície são
 | JP35 | VIN_SENSE_EN | 15,3 mm |
 | JP36 | VOUT_ADC | 5,3 mm |
 | JP37 | UART_TX | 31,7 mm |
+| JP38 | I2C_SCL | 27,4 mm |
+| JP39 | I2C_SDA | 19,0 mm |
+| JP40 | BTN_MENU | 7,9 mm |
 
-Preveja 36 trechos de fio isolado na face superior, com terminais que entrem nos furos de 0,8 mm. Some ao percurso o comprimento dos terminais de solda. Solde pela face inferior. Passe JP22 sobre JP18, JP23 sobre JP8, JP29 sobre JP14, JP30 sobre JP6 e JP37 sobre JP31. Mantenha a isolação íntegra nos cruzamentos. Os desenhos dos furos estão na biblioteca de jumpers do projeto. [Biblioteca de jumpers](../libraries/eFuse_STM32_Jumpers.PcbLib)
+Preveja 39 trechos de fio isolado na face superior, com terminais que entrem nos furos de 0,8 mm. Some ao percurso o comprimento dos terminais de solda. Solde pela face inferior. Passe JP22 sobre JP18, JP23 sobre JP8, JP29 sobre JP14, JP30 sobre JP6 e JP37 sobre JP31. Os novos fios JP38 e JP39 contornam as barras de pinos da Black Pill e passam sobre outros fios isolados. Monte-os após os fios que eles cruzam. Os desenhos dos furos estão na biblioteca de jumpers do projeto. [Biblioteca de jumpers](../libraries/eFuse_STM32_Jumpers.PcbLib)
 
 Siga os guias da camada **Mechanical 16**. O percurso mede cerca de 7,7 mm para JP2, 27,8 mm para JP20, 45,5 mm para JP23, 58,5 mm para JP26, 72,8 mm para JP27, 32,8 mm para JP30 e 38,0 mm para JP31. Os guias indicam as dobras necessárias para contornar peças e fios. Some o comprimento dos terminais a essas medidas. Confira a passagem dos fios com as peças físicas.
 
-Os novos guias da ramificação medem 55,7 mm para JP32, 19,4 mm para JP33, 4,8 mm para JP34, 69,9 mm para JP35, 5,8 mm para JP36 e 40,9 mm para JP37. Confira a altura disponível sob a Black Pill encaixada nos soquetes.
+Os guias medem 55,7 mm para JP32, 19,4 mm para JP33, 4,8 mm para JP34, 69,9 mm para JP35, 5,8 mm para JP36, 40,9 mm para JP37, 41,4 mm para JP38, 83,0 mm para JP39 e 8,0 mm para JP40. JP38 cruza JP12. JP39 cruza JP5, JP29, JP30, JP31, JP35 e JP37. Confira a altura disponível sob a Black Pill encaixada nos soquetes.
 
 | Ponto de JP20 | X no Altium | Y no Altium |
 | --- | ---: | ---: |

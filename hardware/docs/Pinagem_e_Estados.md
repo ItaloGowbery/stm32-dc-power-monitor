@@ -55,6 +55,8 @@ Use endereços de 7 bits. U3 responde em `0x40` com A0 e A1 no GND. O SSD1306 po
 
 A frequência inicial é 100 kHz. Com o OLED conectado, use 300 ns como limite de subida e descida para SCL e SDA, seguindo a tabela 13-6 do SSD1306. Sem o OLED, a subida de SCL pode levar até 1 µs a 100 kHz segundo o INA219 e a especificação I²C. [SSD1306, tabela 13-6](https://www.digikey.com/htmldatasheets/production/2097726/0/0/1/ssd1306.pdf) · [INA219, seção 7.6](https://www.ti.com/lit/ds/symlink/ina219.pdf) · [NXP, UM10204](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)
 
+O roteamento da placa de uma camada usa JP38 em SCL e JP39 em SDA junto à Black Pill. Seus percursos medem cerca de 41 mm e 83 mm, respectivamente. Capture os dois sinais com os fios, o cabo e o OLED da montagem final. [Conferência de bancada](Validacao_de_Bancada.md#como-conferir-o-barramento-do-oled)
+
 Estime o tempo de subida por `tᵣ ≈ 0,8473 × R_eq × C`. `R_eq` é a resistência efetiva dos pull-ups em paralelo na mesma linha. `C` inclui a placa, o módulo e o cabo. Os exemplos abaixo dão a capacitância total nominal que corresponde a 300 ns e ajudam a escolher os resistores que serão ensaiados. [Cálculo de pull-up da Texas Instruments](https://www.ti.com/lit/pdf/slva689)
 
 | Pull-up em cada linha | Resistência efetiva | Capacitância para subida de 300 ns |

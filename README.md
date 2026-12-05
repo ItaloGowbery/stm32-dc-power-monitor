@@ -6,7 +6,7 @@ Monitor acadêmico de tensão, corrente, potência e energia de um motor de 12 V
 
 Abra o arquivo de projeto no Altium Designer e mantenha a estrutura da pasta de hardware. A PCB tem uma única camada de cobre na face inferior e está em desenvolvimento. [Projeto editável](hardware/eFuse_STM32_Uma_Camada.PrjPcb) · [Estado e montagem](hardware/README.md) · [Lista de materiais](hardware/docs/BOM_Engenharia_Uma_Camada.md)
 
-**Roteamento em correção.** A geometria dos pinos de U1 foi corrigida nesta ramificação. Ainda há cinco ligações abertas no Altium. Aguarde o fechamento do roteamento e a nova saída CAM antes de fabricar. [Orientação de U1 e estado do roteamento](hardware/docs/PCB_Uma_Camada.md#orientação-da-black-pill)
+**Revisão da Black Pill concluída no CAD.** O footprint foi corrigido e as 40 redes estão conectadas. Use a saída CAM desta revisão para conversar com o laboratório e confira o encaixe e a pinagem dos módulos físicos antes de montar. [Orientação de U1 e estado do roteamento](hardware/docs/PCB_Uma_Camada.md#orientação-da-black-pill)
 
 ## Integração do firmware
 
