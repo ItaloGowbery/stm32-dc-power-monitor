@@ -44,6 +44,34 @@ Usar amostras novas e calibradas de VIN. Os limiares de 10,8 V para desarme e 11
 - SWD J6: `VTREF, SWDIO, SWCLK, NRST, GND`.
 - INA219B em U3: o CAD usa o CI INA219BIDCNR e liga A0 e A1 a GND. A ordem dos conectores e a pinagem física da Black Pill serão conferidas nos exemplares. [Conferências físicas](Validacao_de_Bancada.md)
 
+## Barramento compartilhado entre INA219 e OLED
+
+| Sinal | Black Pill | INA219 | OLED DS1 | Pull-up da placa | Medição |
+| --- | --- | --- | --- | --- | --- |
+| `I2C_SCL` | PB6, pad 14 de U1 | U3.5 | DS1.3 | RPU1 | TP5 |
+| `I2C_SDA` | PB7, pad 15 de U1 | U3.6 | DS1.4 | RPU2 | TP6 |
+
+Use endereços de 7 bits. U3 responde em `0x40` com A0 e A1 no GND. O SSD1306 pode responder em `0x3C` ou `0x3D`, conforme a montagem do módulo. DS1.2 fornece 3,3 V. Os pull-ups do barramento devem ir à mesma alimentação. [INA219, tabela 1](https://www.ti.com/lit/ds/symlink/ina219.pdf) · [SSD1306, seção 8.1.5](https://www.digikey.com/htmldatasheets/production/2097726/0/0/1/ssd1306.pdf)
+
+A frequência inicial é 100 kHz. Com o OLED conectado, use 300 ns como limite de subida e descida para SCL e SDA, seguindo a tabela 13-6 do SSD1306. Sem o OLED, a subida de SCL pode levar até 1 µs a 100 kHz segundo o INA219 e a especificação I²C. [SSD1306, tabela 13-6](https://www.digikey.com/htmldatasheets/production/2097726/0/0/1/ssd1306.pdf) · [INA219, seção 7.6](https://www.ti.com/lit/ds/symlink/ina219.pdf) · [NXP, UM10204](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)
+
+Estime o tempo de subida por `tᵣ ≈ 0,8473 × R_eq × C`. `R_eq` é a resistência efetiva dos pull-ups em paralelo na mesma linha. `C` inclui a placa, o módulo e o cabo. Os exemplos abaixo dão a capacitância total nominal que corresponde a 300 ns e ajudam a escolher os resistores que serão ensaiados. [Cálculo de pull-up da Texas Instruments](https://www.ti.com/lit/pdf/slva689)
+
+| Pull-up em cada linha | Resistência efetiva | Capacitância para subida de 300 ns |
+| --- | ---: | ---: |
+| Um resistor de 4,7 kΩ | 4,70 kΩ | 75 pF |
+| Dois resistores de 4,7 kΩ em paralelo | 2,35 kΩ | 151 pF |
+| Um resistor de 2,2 kΩ | 2,20 kΩ | 161 pF |
+| Um resistor de 1,5 kΩ | 1,50 kΩ | 236 pF |
+
+Comece com os pull-ups do próprio OLED se estiverem ligados a 3,3 V. Se o módulo não tiver pull-ups, comece com RPU1/RPU2 de 4,7 kΩ. Se a subida ultrapassar 300 ns, reduza a resistência efetiva ou encurte o cabo. Aplique o cálculo a cada linha e confira o nível baixo, incluindo o pulso de reconhecimento (ACK) de cada dispositivo. Use 0,4 V como referência de nível baixo. A 3,3 V, um pull-up efetivo de 1,5 kΩ fornece cerca de 1,93 mA com a linha baixa a 0,4 V. [INA219, seção 7.5](https://www.ti.com/lit/ds/symlink/ina219.pdf) · [Ensaio com o módulo real](Validacao_de_Bancada.md#como-conferir-o-barramento-do-oled)
+
+### Tempo disponível para monitorar a corrente
+
+- Em um OLED de 128 × 64, os 1.024 bytes de uma tela completa ocupam pelo menos 92,16 ms a 100 kHz, contando nove pulsos por byte. Endereço, byte de controle, comandos e intervalos aumentam esse tempo. Um envio que ocupa o barramento durante toda a tela pode atrasar a leitura de corrente além da meta de 10 ms.
+- Mantenha prioridade para as leituras do INA219 e atualize apenas a área alterada do OLED. Enquanto o motor estiver habilitado, divida a escrita em trechos curtos. Um trecho de 16 bytes, mais endereço e controle, leva cerca de 1,62 ms a 100 kHz antes dos comandos e intervalos. Permita que a aquisição use o barramento entre trechos e configure tempo limite para as transações.
+- Com o INA219 em conversão contínua de tensão do shunt e do barramento, ambas a 12 bits e sem médias, um par de conversões leva 1,064 ms típico e até 1,172 ms nas condições da tabela do fabricante. O tempo de leitura no I²C e a decisão de desarme entram no orçamento. Confirme os 10 ms no ensaio com uma atualização do OLED em andamento. [INA219, seções 7.5 e 8.3](https://www.ti.com/lit/ds/symlink/ina219.pdf) · [Procedimento de desarme](Validacao_de_Bancada.md#como-conferir-os-limites-e-o-rearme)
+
 ## Avisos elétricos do esquemático
 
 O Altium listou 13 redes sem pino classificado como fonte. Cada aviso foi conferido contra os pinos da rede compilada e o ponto que fornece tensão ou sinal no circuito. A regra permanece ativa para continuar detectando avisos em alterações futuras. [Como o Altium verifica estas redes](https://www.altium.com/documentation/altium-designer/schematic/design-validation)

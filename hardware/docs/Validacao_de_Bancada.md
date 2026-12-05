@@ -3,7 +3,7 @@
 ## Conferências antes de fabricar
 
 1. Na Black Pill, registre a ordem impressa dos pinos, o passo, a distância entre fileiras e o contorno. Adote a vista superior com o USB para a esquerda. Confirme a posição e o acesso ao conector.
-2. No OLED, registre a ordem dos pinos, o passo do conector, o contorno, os furos e a altura. Confirme alimentação de 3,3 V e meça os pull-ups do barramento com o módulo desenergizado.
+2. No OLED, registre a ordem dos pinos, o passo do conector, o contorno, os furos e a altura. Confirme alimentação de 3,3 V e identifique os pull-ups. [Como conferir o barramento do OLED](#como-conferir-o-barramento-do-oled)
 3. Confirme o passo e a orientação dos bornes, a continuidade dos terminais dos botões e a visibilidade dos LEDs. Confira o espaço para cabos, troca de F1 e acesso à face inferior. Confira no gabinete os quatro centros de furação, a folga dos parafusos, a ventilação e a altura disponível.
 4. Confirme com o laboratório o método de fabricação, a menor largura de trilha e a menor folga reproduzíveis, os diâmetros disponíveis e o processo de solda para U2 e Q4. [PCB de uma camada](PCB_Uma_Camada.md)
 5. Prenda o motor, meça o pico e a duração da partida com captura temporal e registre a corrente em vazio e sob carga normal. Use uma fonte limitada em corrente e registre seu limite para identificar medições afetadas pela fonte. Registre o modelo do motor, o tipo de acionamento e o comprimento dos cabos.
@@ -20,6 +20,13 @@
 | Motor | Conecte o motor após passar pelas cargas resistivas. Registre partida, corrente sob carga, pico em TP1, comportamento do eFuse, indicação de falha e aquecimento. |
 
 Use sonda diferencial ou instrumento isolado para medir diretamente entre os terminais do shunt. Ensaios de curto, rotor bloqueado ou reversão com capacitores carregados exigem procedimento e instrumentação próprios. Registre tensão, corrente, temperatura, forma de onda e resultado de cada etapa com a revisão da placa.
+
+## Como conferir o barramento do OLED
+
+1. **Identifique os pull-ups do módulo.** Com o OLED desenergizado e separado da placa, meça SCL–VCC e SDA–VCC no módulo. Confirme valores estáveis com as pontas do multímetro invertidas. Se a medição variar muito, siga as trilhas ou confira os resistores marcados no módulo. Alguns módulos ligam os pull-ups a uma alimentação interna. Confirme o destino de cada resistor antes de escolher RPU1 e RPU2.
+2. **Comece só com o USB da Black Pill.** Mantenha a fonte de 12 V desligada. Verifique a alimentação e o nível alto de repouso de SCL e SDA. A 100 kHz, confirme resposta do INA219 em `0x40` e do OLED em `0x3C` ou `0x3D`. Registre o endereço que respondeu e a configuração dos resistores de cada linha.
+3. **Meça com o módulo e o cabo finais.** Use pontas de osciloscópio em 10× com aterramento curto. Capture SCL em TP5 e SDA em TP6 durante uma leitura do INA219 e uma escrita no OLED. Confira também os dois sinais no conector do módulo. Em uma alimentação de 3,3 V, meça de 0,99 V a 2,31 V na subida e no sentido inverso na descida. Confira os limites de 300 ns e nível baixo de até 0,4 V, incluindo o ACK de cada dispositivo. Entre ajustes dos resistores, retire a alimentação. Registre as formas de onda e os valores montados. [Valores de referência](Pinagem_e_Estados.md#barramento-compartilhado-entre-ina219-e-oled)
+4. **Confira o desarme com tráfego no display.** No ensaio com carga controlada, alterne as informações do OLED e aplique o degrau de corrente durante uma escrita no display. Capture a corrente, SCL, `LOAD_EN` e `VOUT`, repetindo a medição em diferentes momentos da atualização. Compare o maior atraso entre a corrente cruzar o limite e `LOAD_EN` baixar com os 10 ms do Documento Mestre. Registre também quando `VOUT` cai. Se o corte atrasar, reduza as escritas do OLED e confira a prioridade das leituras e o tempo limite do barramento com o responsável pelo firmware.
 
 ## Como conferir os limites e o rearme
 
