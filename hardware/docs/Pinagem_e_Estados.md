@@ -9,7 +9,7 @@
 | PA2 | VIN_ADC | ADC1 canal 2, sem pull interno | Amostra válida após habilitar o canal e aguardar estabilização | U1 pad físico 28 na WeAct V3 de referência. |
 | PA3 | VIN_SENSE_EN | Saída push-pull | Inicializar LOW; HIGH habilita a leitura sem ligar o motor | U1 pad físico 29, pull-down externo de 100 kΩ e SEL1 de U4. |
 | PB0 | BTN_REARM | Entrada digital | Ativo em nível baixo | Pull-up externo de 10 kΩ e capacitor de 100 nF; rearme somente manual. |
-| PB1 | CURRENT_SEL | Entrada digital | Ativo em nível baixo | Pull-up externo de 10 kΩ; seleciona 0,5 A ou 1,5 A no firmware. |
+| PB1 | CURRENT_SEL | Entrada digital | SW3 fechado em nível baixo | Pull-up de 10 kΩ. Na proposta do Plano Técnico, fechado seleciona 0,5 A e aberto seleciona 1,5 A. Confirmar pelo log UART no ensaio. |
 | PA8 | LOAD_EN | Saída push-pull | Ativo em nível alto; inicializar em LOW imediatamente | Pull-down externo de 100 kΩ no gate de Q2. HIGH liga Q2, que retira a polarização de Q1 e permite o eFuse. |
 | PB13 | EFUSE_PG | Entrada digital | HIGH = saída do eFuse confirmada pelo PG | Saída PG open-drain do TPS25947 com pull-up externo de 10 kΩ para 3,3 V. |
 | PB6 | I2C1_SCL | AF4, open-drain | Barramento em repouso HIGH | Definir os pull-ups a partir da resistência total do barramento montado. |
@@ -28,14 +28,14 @@
 
 | Estado | LOAD_EN | Indicações e condição de transição |
 |---|---:|---|
-| RESET / SEM USB | LOW por hardware | Saída do motor desligada; Q1 mantém EN/UVLO baixo. |
+| RESET / SEM USB | LOW por hardware | Q1 mantém EN/UVLO baixo. Reinicie o programa com a autorização da carga bloqueada. |
 | SELF_TEST | LOW | Com 3V3 estável, habilitar `VIN_SENSE_EN`, aguardar pelo menos 4 ms e validar VIN_ADC, INA219, OLED e seletor. Esperar PG baixo com a saída desligada. |
-| ARMADO | HIGH somente após validações | Exigir comando manual quando houver falha travada. Qualificar VIN antes de habilitar. Em seguida, observar saída e PG durante a janela de partida. |
-| OPERAÇÃO | HIGH | Monitorar corrente, tensão, EFUSE_PG e temporizações; LED verde indica condição normal. |
-| SOBRECORRENTE / PERDA DE PG | LOW imediato | Travar a falha, acender LED vermelho, registrar causa e impedir religamento automático. |
-| REARME | LOW durante a verificação | Aceitar somente botão manual com debounce, botão solto após o comando e causa da falha removida; então retornar a SELF_TEST. |
+| ARMADO | HIGH somente após validações e comando manual | Qualificar VIN antes de habilitar. Observar saída e PG durante a janela de partida. |
+| OPERAÇÃO | HIGH | Monitorar corrente, tensão, EFUSE_PG e tempo desde a última amostra válida. O LED verde indica condição normal. |
+| FALHA | LOW imediato | Sobrecorrente, subtensão, perda de PG em operação ou medição inválida travam a saída. Acender o LED vermelho e registrar a causa. |
+| REARME | LOW durante a verificação | Aceitar um novo acionamento manual com debounce, seguido de soltura, após a causa da falha ser removida. Retornar a SELF_TEST. |
 
-Os limiares de 10,8 V para desarme e 11,4 V para rearmar vêm da proposta do Plano Técnico. Usar a tensão calibrada de VIN, com amostra válida e estabilidade temporal. Qualificar alimentação e sensores com `LOAD_EN` baixo. Acionar a carga somente após o comando de rearme e esperar a rampa de saída para verificar PG e INA219. O PG tem limiar nominal de subida em 9,68 V na saída e precisa ser conferido sob carga e durante a partida do motor.
+Usar amostras novas e calibradas de VIN. Os limiares de 10,8 V para desarme e 11,4 V para rearmar vêm da proposta do Plano Técnico. Após a habilitação, medir o tempo até a confirmação da saída. Durante operação, registrar a queda de PG e desabilitar a carga. Nas verificações de corrente, usar o INA219 e tratar perda de comunicação ou estouro de escala como medida inválida. Para o ensaio de travamento, habilitar o IWDG do STM32 e renová-lo só após o ciclo válido de aquisição e controle. [Limites e comportamento da proteção](Limites_da_Protecao.md)
 
 ## Ordem funcional dos conectores
 

@@ -57,8 +57,8 @@ Os footprints abaixo são os da PCB de uma camada. As peças de superfície são
 | C8 | 1 | 100 nF, X7R, 50 V | `C_0805_2012` | Capacitância efetiva mínima de 22 nF em operação |
 | C9 | 1 | 220 nF, X7R, 50 V | `C_0805_2012` | Capacitância efetiva mínima de 100 nF em operação |
 | CBTN1, CBTN2 | 2 | 100 nF | `C_0603_1608` | Candidato |
-| CDV | 1 | 3.3 nF C0G | `C_0603_1608` | Candidato |
-| CIT | 1 | 2.2 nF C0G | `C_0603_1608` | Candidato |
+| CDV | 1 | 3,3 nF, C0G, ±5%, 50 V | `C_0603_1608` | Murata GRM1885C1H332JA01, com sufixo de embalagem conforme a compra. [Murata](https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-s-mlcc-2608.ashx?la=en-us#page=187) |
+| CIT | 1 | 2,2 nF, C0G, ±5%, 50 V | `C_0603_1608` | Murata GRM1885C1H222JA01, com sufixo de embalagem conforme a compra. [Murata](https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-s-mlcc-2608.ashx?la=en-us#page=187) |
 
 ## Resistores
 

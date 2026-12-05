@@ -20,3 +20,27 @@
 | Motor | Conecte o motor após passar pelas cargas resistivas. Registre partida, corrente sob carga, pico em TP1, comportamento do eFuse, indicação de falha e aquecimento. |
 
 Use sonda diferencial ou instrumento isolado para medir diretamente entre os terminais do shunt. Ensaios de curto, rotor bloqueado ou reversão com capacitores carregados exigem procedimento e instrumentação próprios. Registre tensão, corrente, temperatura, forma de onda e resultado de cada etapa com a revisão da placa.
+
+## Como conferir os limites e o rearme
+
+1. **Fixe a referência de tensão.** Para cada ajuste de fonte, anote a tensão no borne J1, em TP1 (`VIN_FUSED`) e a leitura de VIN do STM32. Com a saída desligada, compare esses dados em 10,8 V, 11,4 V e 12,0 V em TP1. [Referências calculadas](Limites_da_Protecao.md#tensão-e-sinal-de-saída-pronta)
+2. **Teste o desarme com uma carga controlada.** A 12 V, faça um degrau de 0,40 para 0,60 A com o comando de 0,5 A e outro de 1,40 para 1,60 A com o comando de 1,5 A. Confirme o modo no registro UART. Dispare a captura pelo degrau de corrente e registre `LOAD_EN` (TP7) e VOUT (TP2). A meta inicial do Documento Mestre é corte por software em até 10 ms no degrau controlado. Os dois degraus verificam o comportamento. Para medir a tolerância do limiar, repita com passos menores ao redor de cada limite.
+3. **Teste subtensão e rearme manual.** Com uma carga já verificada, reduza TP1 abaixo de 10,8 V. Eleve a tensão acima de 11,4 V e confirme que a saída continua desativada. Acione e solte REARME. Registre `LOAD_EN`, `EFUSE_PG` (TP8) e o tempo até estabilizar a saída. Repita com a falha mantida para confirmar que o comando de rearme não libera a carga.
+4. **Caracterize o eFuse separadamente.** Use carga eletrônica e uma configuração de bancada com supervisão do laboratório para observar U2 com `LOAD_EN` mantido alto. Faça o ensaio de sobrecorrente somente em regime estável e registre o instante em que a corrente ultrapassa o limite, o corte em TP9 e a queda em TP2. Verifique se a fonte entrou em limitação. Com o motor desconectado e carga pequena, uma rampa curta de entrada permite observar a sobretensão de U2 em TP1. Volte a 12 V antes da tentativa de rearme. [Faixas calculadas e limites do ensaio](Limites_da_Protecao.md)
+5. **Verifique perda de controle.** Com uma carga leve, faça reset do STM32 e repita retirando o USB, com a fonte de 12 V ainda ligada. Capture TP3 (3,3 V), TP7 e `EN_UVLO` em JP15 para conferir se o caminho de potência fica desabilitado, inclusive durante a descarga de C5. Com o IWDG habilitado, interrompa a renovação do temporizador em um ensaio controlado e observe o reset. Em todos os casos, verifique se a retomada aguarda um novo comando manual.
+6. **Meça o motor depois dos ensaios anteriores.** Com o motor fixado, capture corrente de partida, duração do pico, menor tensão em TP1, subida de TP2 e tempo até PG. Se a saída cair, use a captura para comparar a corrente com o limite físico de U2 e verificar se o STM32 baixou `LOAD_EN`. [Partida e temporização de U2](Limites_da_Protecao.md#corrente-e-partida-do-motor)
+
+### Ficha de registro
+
+Anote a revisão do projeto, a fonte e o seu limite de corrente, a carga, o modelo do motor, o comprimento dos cabos e os instrumentos usados. Associe cada captura à etapa correspondente.
+
+| Verificação | Valor medido e evidência |
+| --- | --- |
+| TP1 e tensão lida em 10,8 V, 11,4 V e 12,0 V | |
+| Desarme em 0,5 A e 1,5 A, tempo até `LOAD_EN` baixar | |
+| Subtensão, condição antes do rearme e resultado do comando | |
+| Limite de corrente de U2, tempo até corte, estado da fonte | |
+| Sobretensão em TP1 e tensão de recuperação | |
+| Reset, perda do USB e IWDG, nível de `EN_UVLO` e tempo até desligar | |
+| Pico de corrente do motor, duração, menor TP1, tempo até PG | |
+| Temperatura e queda de tensão no caminho de potência | |

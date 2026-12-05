@@ -13,6 +13,7 @@ Trabalhe pelo arquivo de projeto abaixo. O esquemático e as bibliotecas vincula
 - [PCB de uma camada e condições de fabricação](docs/PCB_Uma_Camada.md)
 - [Lista completa de materiais](docs/BOM_Engenharia_Uma_Camada.md)
 - [Pinagem e estados de operação](docs/Pinagem_e_Estados.md)
+- [Limites calculados da proteção](docs/Limites_da_Protecao.md)
 - [Conferências físicas e ensaios de bancada](docs/Validacao_de_Bancada.md)
 
 ## Footprint de U2
