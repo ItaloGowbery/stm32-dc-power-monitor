@@ -43,3 +43,16 @@ Os limiares de 10,8 V para desarme e 11,4 V para rearmar vêm da proposta do Pla
 - UART J5: `TX, RX, GND`.
 - SWD J6: `VTREF, SWDIO, SWCLK, NRST, GND`.
 - INA219B em U3: o CAD usa o CI INA219BIDCNR e liga A0 e A1 a GND. A ordem dos conectores e a pinagem física da Black Pill serão conferidas nos exemplares. [Conferências físicas](Validacao_de_Bancada.md)
+
+## Avisos elétricos do esquemático
+
+O Altium listou 13 redes sem pino classificado como fonte. Cada aviso foi conferido contra os pinos da rede compilada e o ponto que fornece tensão ou sinal no circuito. A regra permanece ativa para continuar detectando avisos em alterações futuras. [Como o Altium verifica estas redes](https://www.altium.com/documentation/altium-designer/schematic/design-validation)
+
+| Redes | Origem do sinal ou da alimentação |
+| --- | --- |
+| `BTN_MENU`, `BTN_REARM`, `CURRENT_SEL` | RBTN1, RBTN2 e RSEL fixam o nível alto de 3,3 V. SW1, SW2 e SW3 levam as respectivas entradas ao GND quando fechados. |
+| `EN_UVLO`, `OVLO_NODE` | R1, R2 e R3 formam o divisor de `VIN_FUSED` para os dois pinos de supervisão de U2. Q1 leva `EN_UVLO` ao nível baixo quando a carga deve permanecer desligada. |
+| `PGTH_NODE` | R4 e R5 dividem a tensão em `VOUT_EFUSE` para o pino PGTH de U2. |
+| `NRST`, `SWCLK`, `UART_RX` | São sinais de controle ou comunicação ligados pelos conectores J6 e J5. SWCLK vem do programador. UART_RX vem do transmissor externo. O programador também pode acionar NRST. |
+| `VIN_F1`, `VIN_FUSED`, `VOUT` | A alimentação de J1 passa por F1, pelo MOSFET Q4, pelo eFuse U2 e pelo shunt RSH1. A verificação elétrica do Altium não acompanha a propagação de alimentação por esses dispositivos. |
+| `VOUT_ADC` | RADC1/RADC2 dividem `VOUT`. RADC3 leva a tensão dividida ao ADC em PA0. CADC e D2/D3 filtram e protegem a entrada. |

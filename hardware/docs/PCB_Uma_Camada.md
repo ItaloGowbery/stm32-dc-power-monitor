@@ -28,7 +28,7 @@ Na reabertura do projeto, o DRC do Altium 26.10.1 registrou zero violações e z
 
 O barramento I²C liga STM32, INA219, OLED, resistores de pull-up e pontos de teste. Foram reposicionadas 38 inscrições e recortados três traços de contorno da serigrafia para liberar as regiões de solda. Também foi retirada uma ponta de trilha de 3,3 V sem ligação na extremidade. A continuidade do caminho principal e as duas trilhas de medição do INA219 até os terminais do shunt foram conferidas a partir dos arquivos da placa. [Montagem dos jumpers](BOM_Engenharia_Uma_Camada.md#jumpers-de-fio)
 
-A compilação do esquemático preservou as ligações de todos os componentes da Rev05N e acrescentou os dois terminais de cada jumper à rede correspondente. Permanecem os 13 avisos de rede sem pino configurado como fonte. A saída permanece pendente de validação no protótipo.
+A compilação do esquemático preservou as ligações de todos os componentes da Rev05N e acrescentou os dois terminais de cada jumper à rede correspondente. Os 13 avisos de rede sem pino configurado como fonte estão explicados no mapa de pinagem. A saída permanece pendente de validação no protótipo. [Auditoria dos avisos](Pinagem_e_Estados.md#avisos-elétricos-do-esquemático)
 
 ## Arquivos de fabricação para revisão
 
