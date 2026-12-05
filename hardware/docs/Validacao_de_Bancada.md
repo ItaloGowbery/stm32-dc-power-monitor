@@ -12,7 +12,7 @@
 
 | Etapa | Verificação |
 | --- | --- |
-| Sem alimentação | Confira a polaridade de J1, J2, D1 a D4 e dos eletrolíticos. A faixa de cátodo de D2 deve ficar no lado ligado a 3,3 V e a de D3 no lado ligado a `VOUT_ADC`. Em LED1 e LED2, confira a marca do cátodo no pad 1, ligado ao GND. Verifique a orientação de U2, U5 e Q4, o fusível, a continuidade do retorno e a ausência de curtos entre as alimentações. Confirme que os botões fecham o contato apenas quando pressionados. |
+| Sem alimentação | Confira a polaridade de J1, J2, D1 a D4 e dos eletrolíticos. A faixa de cátodo de D2 deve ficar no lado ligado a 3,3 V e a de D3 no lado ligado a `VOUT_ADC`. Em LED1 e LED2, confira a marca do cátodo no pad 1, ligado ao GND. Verifique a orientação de U2, U5 e Q4, o fusível, a continuidade do retorno e a ausência de curtos entre as alimentações. Use o multímetro para conferir a continuidade de TP3 até o pad 1 de RPG e de GND até o retorno de SW2. Confirme que os botões fecham o contato apenas quando pressionados. |
 | Somente USB | Verifique a alimentação de 3,3 V, LOAD_EN em nível baixo durante a inicialização, INA219 em 0x40, endereço do OLED, LEDs, botões, SWD e UART. |
 | 12 V e carga desconectada | Com a fonte limitada em corrente, confirme a polaridade, VIN_F1 e VIN_FUSED. Confirme VOUT desabilitada em reset. Habilite por comando deliberado e compare a tensão de saída e PG com o esperado. |
 | Carga resistiva | Aumente a corrente em etapas dentro da capacidade da bancada. Compare INA219 com instrumento de referência. Registre a queda em F1 e Q4 a frio e após aquecer. Verifique limiares, sinalização, desligamento e rearme manual. |

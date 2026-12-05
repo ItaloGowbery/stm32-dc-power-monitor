@@ -14,7 +14,7 @@ A revisão de uma camada atende à alteração solicitada para o projeto. O cobr
 - O conector de programação J6 fica à esquerda da Black Pill, perto dos pinos de depuração. SWDIO, SWCLK e NRST foram roteados no cobre inferior. Confira o acesso do cabo de programação com o módulo e o conector montados.
 - R2 e R3 ficam próximos de U2. A nova ligação de OVLO sai do pino de U2 por um trecho de 0,178 mm e segue pelas trilhas inferiores até o divisor. A alteração permitiu retirar JP1. O novo trajeto de JP2 preserva a conexão PGTH.
 - CIT fica a 1,26 mm de trilha do pino ITIMER de U2 e retorna ao mesmo terra de U2. JP21 conecta o retorno do OLED ao terra comum. JP22 conecta ao terra o resistor RG1, que mantém o comando do motor em nível baixo durante a inicialização.
-- JP23 liga o sinal de estado do eFuse (EFUSE_PG) ao STM32 e a TP8. O resistor RPG de 10 kΩ fica no trecho do sinal que chega aos dois e fornece o nível alto de 3,3 V. Uma trilha de 5,16 mm conecta R3 ao cobre de terra comum depois do ajuste de posição de JP2.
+- JP23 liga o sinal de estado do eFuse (EFUSE_PG) ao STM32 e a TP8. O resistor RPG de 10 kΩ fornece o nível alto de 3,3 V. A trilha de 3,3 V até RPG foi estendida para se sobrepor à trilha principal e formar uma junção contínua no Gerber. Uma trilha de 5,16 mm conecta R3 ao cobre de terra comum depois do ajuste de posição de JP2.
 - R4 e R5 foram aproximados do eFuse. R4 recebe a tensão de saída do eFuse por uma trilha de 1,43 mm. O percurso de JP2 mede 7,7 mm e liga o divisor de tensão R4/R5 ao pino PGTH. R5 retorna ao terra comum.
 - JP25 leva a tensão do borne do motor ao divisor de leitura de RADC1. JP26 conecta a mesma saída aos pontos de teste TP2 e TP10, que já são interligados por JP24.
 - JP27 leva a tensão após a proteção de entrada ao divisor RVIN1/RVIN2, que foi aproximado da chave analógica U4. A leitura chega ao pino PA2 do STM32 quando o firmware habilita U4. A calibração da leitura e dos limiares permanece para a bancada.
@@ -45,6 +45,18 @@ Os Gerbers exportados pelo Altium foram comparados com a PCB corrigida. O contor
 | `.GM16` | Guia de montagem dos fios isolados na face superior |
 
 Para reproduzir a saída, gere Gerber com aperturas incorporadas e furação NC Drill com arquivos separados por metalização. Use a mesma origem absoluta nos dois e mantenha a orientação das faces. Use o `.GM1` como contorno na conferência. Combine com o laboratório a espessura do substrato, a capacidade de metalizar e as tolerâncias do processo antes de encomendar a placa. [Furação no Altium](https://www.altium.com/documentation/altium-designer/pcb/pads-vias)
+
+### Medidas para o laboratório
+
+| Medida na saída de fabricação | Valor nominal |
+| --- | --- |
+| Largura dos oito trechos mais estreitos | 0,1778 mm |
+| Menor distância entre zonas de cobre de redes diferentes | Aproximadamente 0,20 mm, perto de U2, U3 e U4 |
+| Menor faixa de máscara entre aberturas distintas | Aproximadamente 0,20 mm, entre os pads 5 e 6 de U2 |
+| Cobre entre o pad de gate e o pad de source mais próximo de Q4 | Aproximadamente 0,23 mm de separação |
+| Menor margem radial de cobre ao redor de furo metalizado | Aproximadamente 0,35 mm, calculada com os diâmetros do arquivo de furação |
+
+A conferência geométrica do Gerber preservou as 40 redes, com os jumpers previstos, numa simulação que retirou até 0,025 mm de cada borda de cobre. Com 0,05 mm, a simulação abriu o retorno de SW2 e CBTN2. Confirme as tolerâncias reais com o laboratório. Em Q4, a abertura de máscara compartilhada entre o pad exposto e os terminais 5 a 8 corresponde ao mesmo dreno.
 
 ## Orientação da Black Pill
 
