@@ -19,6 +19,22 @@ Para reproduzir a tabela, use o divisor em série de 453 kΩ, 16,2 kΩ e 44,2 k�
 
 O ADC de entrada em PA2 lê cerca de 0,675 V quando TP1 está em 10,8 V, 0,713 V em 11,4 V e 0,750 V em 12,0 V. São valores de referência para verificar as leituras. O divisor, a chave U4 e CVIN1 dão uma constante de tempo aproximada de 0,312 ms com os valores nominais. Após acionar `VIN_SENSE_EN`, aguarde pelo menos 4 ms para a primeira leitura e calibre pela tensão medida em TP1. [TMUX1511](https://www.ti.com/lit/gpn/tmux1511)
 
+## Leitura da tensão e precisão
+
+| Leitura | Ponto real | Aplicação |
+| --- | --- | --- |
+| INA219, tensão de barramento | `VOUT` após o shunt, em TP2/TP10 e J2 | Tensão exibida e usada para calcular potência na carga. O registrador tem resolução de 4 mV. A ficha indica erro máximo de ±1% entre −25 °C e 85 °C, nas condições especificadas pela TI. |
+| STM32, PA0 | `VOUT_ADC` a partir do divisor de `VOUT` | Leitura auxiliar do borne do motor e diagnóstico de concordância com o INA219. |
+| STM32, PA2 | `VIN_ADC` a partir de `VIN_FUSED`, em TP1 | Decisão de subtensão de entrada pelo firmware, após calibração. |
+
+O INA219 referencia a tensão a partir de IN−, ligado ao lado do shunt que alimenta a carga. [INA219, seções 7.5 e 8.1](https://www.ti.com/lit/ds/symlink/ina219.pdf)
+
+Em PA0, RADC1 de 68 kΩ e RADC2 de 10 kΩ dão um fator nominal de 7,8 entre `VOUT_ADC` e o borne. A 12 V, o pino PA0 deve receber cerca de 1,538 V em regime. Só a tolerância de ±1% dos resistores pode deslocar a leitura calculada em até cerca de 1,76%. A resistência equivalente do divisor, em série com RADC3 de 1 kΩ, forma com CADC de 100 nF um filtro com constante de tempo de cerca de 0,97 ms. Após um degrau de `VOUT`, o erro devido ao filtro cai a 1% da amplitude do degrau em cerca de 4,5 ms.
+
+D2 e D3 limitam excursões para as alimentações. A diferença entre suas correntes de fuga também desloca a leitura de PA0. Como exemplo, uma diferença de 2 µA deslocaria o pino em cerca de 19 mV, equivalentes a 0,15 V no borne. Os 2 µA da ficha de D2/D3 são especificados a 25 V reversos e 25 °C. A fuga real na placa depende das tensões, da temperatura e da montagem. [BAT54WS, características elétricas](https://www.diodes.com/datasheet/download/BAT54WSQ.pdf)
+
+Em PA0 e PA2, use a referência real do ADC. Fixar 3,3 V no cálculo, se a referência variar ±5%, gera erro de escala de aproximadamente −4,8% a +5,3%. No STM32F411, estime `VDDA = 3,3 V × VREFIN_CAL / VREFINT_lido`, usando a calibração de fábrica em `0x1FFF7A2A` e leituras na mesma resolução. Para o canal interno VREFINT, a ST indica tempo de amostragem de pelo menos 10 µs e tempo de partida de até 10 µs. Ajuste o ganho de PA2 contra um multímetro em TP1 e confira os limiares de 10,8 V e 11,4 V em pontos distintos dos usados para ajustar. [STM32F411, tabelas 74 e 75](https://www.st.com/resource/en/datasheet/stm32f411ce.pdf) · [Comparação das leituras em bancada](Validacao_de_Bancada.md#como-conferir-a-precisao-das-leituras)
+
 ## Corrente e partida do motor
 
 | Grandeza | Referência calculada ou indicada pelo fabricante |
@@ -38,6 +54,8 @@ Para conferir o cálculo de ITIMER, multiplique o capacitor de 2,2 nF pela varia
 | 2,03 A | 101,5 mV | 206 mW |
 
 Compare a leitura do INA219 com o instrumento de referência. O valor inicial de calibração de 8192 usa um passo de 100 µA e um shunt nominal de 50 mΩ. A escala assinada do registrador de corrente vai até 3,2767 A no sentido positivo. Para os ensaios em regime, use amostras novas e trate estouro de escala, erro de comunicação ou amostra expirada como medida inválida. Picos rápidos devem ser registrados pelo instrumento de bancada. [INA219, registradores e calibração](https://www.ti.com/lit/gpn/ina219)
+
+Use inicialmente o ganho do INA219 para ±160 mV no shunt. Com 50 mΩ, isso corresponde a ±3,2 A nominais na entrada analógica. Uma faixa de ±80 mV chegaria ao fim por volta de 1,6 A, próxima do limite de 1,5 A e abaixo da proteção física de U2. O passo de 100 µA da configuração é a escala do registrador de corrente. O passo de 10 µV do conversor de shunt equivale a 0,2 mA em RSH1. A exatidão final também depende da tolerância, da temperatura e da montagem do shunt. [INA219, seções 7.5 e 8.5](https://www.ti.com/lit/gpn/ina219)
 
 ## Rearme e comportamento em falha
 

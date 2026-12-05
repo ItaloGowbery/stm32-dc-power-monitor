@@ -12,7 +12,7 @@
 
 | Etapa | Verificação |
 | --- | --- |
-| Sem alimentação | Confira a polaridade de J1, J2, D1, D4 e dos eletrolíticos. Em LED1 e LED2, confira a marca do cátodo no pad 1, ligado ao GND. Verifique a orientação de U2, U5 e Q4, o fusível, a continuidade do retorno e a ausência de curtos entre as alimentações. Confirme que os botões fecham o contato apenas quando pressionados. |
+| Sem alimentação | Confira a polaridade de J1, J2, D1 a D4 e dos eletrolíticos. A faixa de cátodo de D2 deve ficar no lado ligado a 3,3 V e a de D3 no lado ligado a `VOUT_ADC`. Em LED1 e LED2, confira a marca do cátodo no pad 1, ligado ao GND. Verifique a orientação de U2, U5 e Q4, o fusível, a continuidade do retorno e a ausência de curtos entre as alimentações. Confirme que os botões fecham o contato apenas quando pressionados. |
 | Somente USB | Verifique a alimentação de 3,3 V, LOAD_EN em nível baixo durante a inicialização, INA219 em 0x40, endereço do OLED, LEDs, botões, SWD e UART. |
 | 12 V e carga desconectada | Com a fonte limitada em corrente, confirme a polaridade, VIN_F1 e VIN_FUSED. Confirme VOUT desabilitada em reset. Habilite por comando deliberado e compare a tensão de saída e PG com o esperado. |
 | Carga resistiva | Aumente a corrente em etapas dentro da capacidade da bancada. Compare INA219 com instrumento de referência. Registre a queda em F1 e Q4 a frio e após aquecer. Verifique limiares, sinalização, desligamento e rearme manual. |
@@ -27,6 +27,12 @@ Use sonda diferencial ou instrumento isolado para medir diretamente entre os ter
 2. **Comece só com o USB da Black Pill.** Mantenha a fonte de 12 V desligada. Verifique a alimentação e o nível alto de repouso de SCL e SDA. A 100 kHz, confirme resposta do INA219 em `0x40` e do OLED em `0x3C` ou `0x3D`. Registre o endereço que respondeu e a configuração dos resistores de cada linha.
 3. **Meça com o módulo e o cabo finais.** Use pontas de osciloscópio em 10× com aterramento curto. Capture SCL em TP5 e SDA em TP6 durante uma leitura do INA219 e uma escrita no OLED. Confira também os dois sinais no conector do módulo. Em uma alimentação de 3,3 V, meça de 0,99 V a 2,31 V na subida e no sentido inverso na descida. Confira os limites de 300 ns e nível baixo de até 0,4 V, incluindo o ACK de cada dispositivo. Entre ajustes dos resistores, retire a alimentação. Registre as formas de onda e os valores montados. [Valores de referência](Pinagem_e_Estados.md#barramento-compartilhado-entre-ina219-e-oled)
 4. **Confira o desarme com tráfego no display.** No ensaio com carga controlada, alterne as informações do OLED e aplique o degrau de corrente durante uma escrita no display. Capture a corrente, SCL, `LOAD_EN` e `VOUT`, repetindo a medição em diferentes momentos da atualização. Compare o maior atraso entre a corrente cruzar o limite e `LOAD_EN` baixar com os 10 ms do Documento Mestre. Registre também quando `VOUT` cai. Se o corte atrasar, reduza as escritas do OLED e confira a prioridade das leituras e o tempo limite do barramento com o responsável pelo firmware.
+
+## Como conferir a precisão das leituras
+
+1. **Confira a entrada antes de habilitar a carga.** Alimente a Black Pill por USB. Com a saída desabilitada, ajuste a fonte e meça TP1 em relação ao GND. Use dois pontos separados, como 10,0 V e 13,0 V em TP1, para ajustar ganho e offset de PA2. Mantenha `VIN_SENSE_EN` alto durante a leitura e aguarde pelo menos 4 ms desde a habilitação. Confira o ajuste em 10,8 V, 11,4 V e 12,0 V. Registre a referência estimada do ADC e as leituras brutas e corrigidas.
+2. **Compare a saída e a corrente.** Habilite o modo de 1,5 A, conecte uma carga de teste sem motor e faça medidas estáveis em 0,25 A, 0,90 A e 1,40 A. Meça tensão entre os terminais de J2 e corrente em série com a carga ou com equipamento calibrado. Registre as leituras `VOUT` e corrente do INA219 e a leitura auxiliar calculada a partir de PA0, junto às referências. Registre também o valor de PA0 e do INA219 sem carga e depois do desligamento, usando o erro em volts ou ampères perto de zero.
+3. **Repita em regime térmico.** Repita os pontos de medida após estabilização a 1,40 A, anotando a temperatura ambiente e a da região do shunt. O Documento Mestre propõe, no teste T03, uma diferença de até ±2% para a tensão e, para a corrente, o maior entre ±3% da referência e ±10 mA. Aplique esses limites aos valores do INA219 apresentados ao usuário e use PA0 para diagnosticar divergências. [Referências de precisão e escalas](Limites_da_Protecao.md#leitura-da-tensão-e-precisão)
 
 ## Como conferir os limites e o rearme
 
@@ -50,6 +56,7 @@ Anote a revisão do projeto, a fonte e o seu limite de corrente, a carga, o mode
 | Verificação | Valor medido e evidência |
 | --- | --- |
 | TP1 e tensão lida em 10,8 V, 11,4 V e 12,0 V | |
+| Tensão em J2 e corrente de referência, leituras INA219/PA0 e erros em cada ponto a frio e após aquecimento | |
 | Desarme em 0,5 A e 1,5 A, tempo até `LOAD_EN` baixar | |
 | Subtensão, condição antes do rearme e resultado do comando | |
 | Limite de corrente de U2, tempo até corte, estado da fonte | |
