@@ -64,9 +64,9 @@ Os footprints abaixo são os da PCB de uma camada. As peças de superfície são
 
 | Referências | Qtd. no CAD | Valor ou função | Footprint de referência | Seleção ou condição de montagem |
 | --- | ---: | --- | --- | --- |
-| R1 | 1 | 45,3 kΩ ±0,1% | `R_0603_1608` | Yageo RT0603BRD0745K3L |
-| R2 | 1 | 1,62 kΩ ±0,1% | `R_0603_1608` | Yageo RT0603BRD071K62L |
-| R3 | 1 | 4,42 kΩ ±0,1% | `R_0603_1608` | Yageo RT0603BRD074K42L |
+| R1 | 1 | 453 kΩ ±0,1% | `R_0603_1608` | Yageo RT0603BRD07453KL |
+| R2 | 1 | 16,2 kΩ ±0,1% | `R_0603_1608` | Yageo RT0603BRD0716K2L |
+| R3 | 1 | 44,2 kΩ ±0,1% | `R_0603_1608` | Yageo RT0603BRD0744K2L |
 | R4 | 1 | 47 k 1% | `R_0603_1608` | Candidato |
 | R5 | 1 | 6.65 k 1% | `R_0603_1608` | Candidato |
 | RADC1 | 1 | 68 k 1% | `R_0603_1608` | Candidato |

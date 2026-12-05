@@ -6,16 +6,16 @@ Os valores abaixo foram calculados com o esquemático da PCB de uma camada. Serv
 
 | Medida | Valor típico calculado | Faixa calculada | Onde medir |
 | --- | ---: | ---: | --- |
-| Subida de entrada em que o UVLO permite ligar | 10,20 V | 10,03 a 10,42 V | TP1, `VIN_FUSED` |
-| Descida de entrada em que o UVLO corta | 9,27 V | 9,12 a 9,51 V | TP1, `VIN_FUSED` |
-| Subida de entrada em que o OVLO corta | 13,94 V | 13,71 a 14,24 V | TP1, `VIN_FUSED` |
-| Descida de entrada em que o OVLO libera | 12,66 V | 12,47 a 13,00 V | TP1, `VIN_FUSED` |
+| Subida de entrada em que o UVLO permite ligar | 10,20 V | 9,96 a 10,49 V | TP1, `VIN_FUSED` |
+| Descida de entrada em que o UVLO corta | 9,27 V | 9,05 a 9,58 V | TP1, `VIN_FUSED` |
+| Subida de entrada em que o OVLO corta | 13,94 V | 13,62 a 14,32 V | TP1, `VIN_FUSED` |
+| Descida de entrada em que o OVLO libera | 12,66 V | 12,38 a 13,08 V | TP1, `VIN_FUSED` |
 | Tensão de saída necessária para PG subir, após a rampa | 9,68 V | 9,37 a 10,06 V | TP9, `VOUT_EFUSE` |
 | Descida da saída em que PG fica baixo por subtensão de saída | 8,79 V | 8,53 a 9,18 V | TP9, `VOUT_EFUSE` |
 
 UVLO é o corte por subtensão de U2. OVLO é o corte por sobretensão de U2. Os 10,8 V e 11,4 V do Plano Técnico são referências de firmware, medidas no TP1. Registre também a tensão no borne J1 para identificar quedas em F1, Q4 e nos cabos. O sinal `EFUSE_PG` em TP8 informa que a saída de U2 passou pela verificação de tensão e que a rampa terminou. O INA219 lê a tensão do borne de saída no lado oposto do shunt. [TPS25947, seções 6.5, 7.3.2, 7.3.3 e 7.3.11](https://www.ti.com/lit/gpn/tps25947)
 
-Para reproduzir a tabela, use o divisor em série de 45,3 kΩ, 1,62 kΩ e 4,42 kΩ, todos de ±0,1%. Com Q1 em corte e desprezando as fugas, as razões são `(R1 + R2 + R3)/(R2 + R3)` para UVLO e `(R1 + R2 + R3)/R3` para OVLO. O divisor de PG usa `1 + R4/R5`, com R4 de 47 kΩ e R5 de 6,65 kΩ, ambos de ±1%. Multiplique essas razões pelos limiares internos típicos de 1,20 V na subida e 1,09 V na descida. As faixas da tabela combinam os extremos dos resistores, dos limiares internos e das fugas dos pinos indicadas na seção 6.5. As faixas referem-se aos nós medidos na placa. [Ficha técnica do TPS25947](https://www.ti.com/lit/gpn/tps25947)
+Para reproduzir a tabela, use o divisor em série de 453 kΩ, 16,2 kΩ e 44,2 kΩ, todos de ±0,1%. R1 atende à recomendação de pelo menos 350 kΩ da TI para ligar a entrada ao pino EN/UVLO nas condições do projeto. Os três valores foram escolhidos para preservar a proporção do divisor. Com Q1 em corte e desprezando as fugas, os fatores de escala são `(R1 + R2 + R3)/(R2 + R3)` para UVLO e `(R1 + R2 + R3)/R3` para OVLO. O divisor de PG usa `1 + R4/R5`, com R4 de 47 kΩ e R5 de 6,65 kΩ, ambos de ±1%. Multiplique pelos limiares internos típicos de 1,20 V na subida e 1,09 V na descida. As faixas combinam os extremos dos resistores, dos limiares internos e das fugas de U2 na seção 6.5. Elas devem ser conferidas com a placa limpa, incluindo o efeito da fuga de Q1 e da montagem. [TPS25947, seções 6.1, 6.3 e 6.5](https://www.ti.com/lit/gpn/tps25947)
 
 O ADC de entrada em PA2 lê cerca de 0,675 V quando TP1 está em 10,8 V, 0,713 V em 11,4 V e 0,750 V em 12,0 V. São valores de referência para verificar as leituras. O divisor, a chave U4 e CVIN1 dão uma constante de tempo aproximada de 0,312 ms com os valores nominais. Após acionar `VIN_SENSE_EN`, aguarde pelo menos 4 ms para a primeira leitura e calibre pela tensão medida em TP1. [TMUX1511](https://www.ti.com/lit/gpn/tmux1511)
 
