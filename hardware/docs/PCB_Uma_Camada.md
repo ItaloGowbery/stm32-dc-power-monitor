@@ -20,7 +20,7 @@ A revisão de uma camada atende à alteração solicitada para o projeto. O cobr
 - JP27 leva a tensão após a proteção de entrada ao divisor RVIN1/RVIN2, que foi aproximado da chave analógica U4. A leitura chega ao pino PA2 do STM32 quando o firmware habilita U4. A calibração da leitura e dos limiares permanece para a bancada.
 - JP28 conecta o seletor de corrente SW3 ao terra comum. O retorno do botão de rearme SW2 e o do transistor do buzzer Q3 também foram fechados. O buzzer continua opcional.
 - JP29, JP30 e JP31 levam ao STM32 os sinais do menu, do rearme e do seletor de corrente. As trilhas passam pelo cobre inferior sob o módulo e chegam aos jumpers fora da área ocupada pela Black Pill.
-- Os LEDs verde e vermelho, com RLED1 e RLED2, ficam na face inferior junto ao STM32. PB8 e PB9 chegam a seus resistores por trilhas de 1,99 mm e 2,09 mm. Confira a visibilidade dos LEDs com a placa instalada.
+- Os LEDs verde e vermelho, com RLED1 e RLED2, ficam na face inferior junto ao STM32. PB8 e PB9 chegam a seus resistores por trilhas de 1,99 mm e 2,09 mm. As duas ilhas de cada LED medem 0,8 × 0,8 mm, com 0,85 mm de vão. O pino 1 corresponde ao cátodo e liga ao GND. Confira a marca de polaridade e a visibilidade dos LEDs com a placa instalada. [LEDs na lista de materiais](BOM_Engenharia_Uma_Camada.md#interface-conectores-e-sinalização)
 
 ## Verificação do roteamento
 

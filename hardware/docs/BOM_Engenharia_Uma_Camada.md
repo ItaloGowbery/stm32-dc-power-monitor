@@ -2,7 +2,7 @@
 
 A revisão de uma camada parte dos 77 itens da Rev05N e usa 30 jumpers, totalizando 107 referências no CAD. A contagem inclui 10 pontos de teste previstos na PCB. BZ1, Q3 e RBZ são opcionais e ficam sem montagem na primeira versão. A montagem de RPU1 e RPU2 depende do OLED utilizado. As referências de componentes e as medidas dos encapsulamentos devem ser confirmadas antes do pedido definitivo. [Estado da placa e critérios do circuito](PCB_Uma_Camada.md)
 
-Os footprints abaixo são os da base Rev05N. A posição e a face dos componentes serão definidas no layout de uma camada. Os resistores de sinal usam 0603. R1 a R3 exigem ±0,1%, 0,1 W e até ±25 ppm/°C. O código de C3 é TDK C2012X7R1H475K125AE. [Conferência dos exemplares](Validacao_de_Bancada.md)
+Os footprints abaixo são os da PCB de uma camada. As peças de superfície são montadas na face inferior. As peças com terminais passantes ficam na face superior e são soldadas por baixo. Os resistores de sinal usam 0603. R1 a R3 exigem ±0,1%, 0,1 W e até ±25 ppm/°C. O código de C3 é TDK C2012X7R1H475K125AE. [Conferência dos exemplares](Validacao_de_Bancada.md)
 
 ## Circuitos integrados e módulos
 
@@ -19,7 +19,7 @@ Os footprints abaixo são os da base Rev05N. A posição e a face dos componente
 
 | Referências | Qtd. no CAD | Valor ou função | Footprint de referência | Seleção ou condição de montagem |
 | --- | ---: | --- | --- | --- |
-| F1 | 1 | Fusível de entrada, 2 A lento com especificação DC | `FUSE_UMZ250_11.1X4.2` | Schurter UMZ 250 3404.2419.11, cartucho e clipes. Garantir acesso para troca |
+| F1 | 1 | Fusível de entrada, 2 A lento com especificação DC | `FUSE_UMZ250_11.1X4.2` | Schurter UMZ 250 3404.2419.11, conjunto com clipes. Ilhas de 3 × 4,75 mm a 8,5 mm entre centros. Reservar acesso para troca na face inferior. [Schurter](https://www.schurter.com/en/datasheet/UMZ_250) |
 | D1 | 1 | TVS bidirecional SMBJ14CA | `SMB_DO214AA` | Littelfuse SMBJ14CA |
 | D2, D3 | 2 | Diodo Schottky para proteção de medição | `SOD323` | Diodes BAT54WS-7-F |
 | D4 | 1 | Diodo de retorno do motor | `SMC_DO214AB` | Vishay SS34-E3/57T em SMC. Confirmar encapsulamento se houver substituição. [Vishay](https://www.vishay.com/docs/88751/ss32.pdf) |
@@ -32,14 +32,14 @@ Os footprints abaixo são os da base Rev05N. A posição e a face dos componente
 
 | Referências | Qtd. no CAD | Valor ou função | Footprint de referência | Seleção ou condição de montagem |
 | --- | ---: | --- | --- | --- |
-| J1 | 1 | Borne de entrada de 12 V, 2 polos, passo 5,08 mm | `TB_2P_P5.08_PROVISIONAL` | Phoenix Contact 1715721 candidato. Conferir exemplar, cabos e acesso a F1 |
-| J2 | 1 | Borne de saída do motor, 2 polos, passo 5,08 mm | `TB_2P_P5.08_PROVISIONAL` | Phoenix Contact 1715721 candidato. Conferir o espaço de montagem e a saída do cabo |
+| J1 | 1 | Borne de entrada de 12 V, 2 polos, passo 5,08 mm | `TB_2P_P5.08_PROVISIONAL` | Phoenix Contact 1715721, passo de 5,08 mm e furos de 1,3 mm conferidos no CAD. Conferir a saída do cabo e o acesso a F1. [Phoenix Contact](https://www.phoenixcontact.com/en-fr/products/pcb-terminal-block-mkds-15-2-508-1715721) |
+| J2 | 1 | Borne de saída do motor, 2 polos, passo 5,08 mm | `TB_2P_P5.08_PROVISIONAL` | Phoenix Contact 1715721, mesmo padrão de J1. Conferir o espaço de montagem e a saída do cabo |
 | J5 | 1 | UART 3V3 | `HDR_1X3_P2.54` | Candidato |
 | J6 | 1 | SWD | `HDR_1X5_P2.54` | Candidato |
-| LED1 | 1 | GREEN LED A-K | `LED_0603_A1_K2_PROVISIONAL` | Kingbright APT1608LZGCK. Conferir brilho com 680 Ω e orientar pelo cátodo |
-| LED2 | 1 | RED LED A-K | `LED_0603_A1_K2_PROVISIONAL` | Kingbright APT1608SURCK. Orientar pelo cátodo |
-| SW1 | 1 | Botão momentâneo do menu do display | `SW_SKHHAJA010_P6.5X4.5` | Alps Alpine SKHHAJA010 |
-| SW2 | 1 | Botão momentâneo de rearme da proteção | `SW_SKHHAJA010_P6.5X4.5` | Alps Alpine SKHHAJA010 |
+| LED1 | 1 | LED verde, pino 1 cátodo e pino 2 ânodo | `LED_KINGBRIGHT_1608_K1_A2` | Kingbright APT1608LZGCK. A marca de polaridade indica o lado do pad 1, ligado ao GND. Conferir o brilho com 680 Ω. [Kingbright](https://www.kingbrightusa.com/images/catalog/spec/apt1608lzgck.pdf#page=1) |
+| LED2 | 1 | LED vermelho, pino 1 cátodo e pino 2 ânodo | `LED_KINGBRIGHT_1608_K1_A2` | Kingbright APT1608SURCK. A marca de polaridade indica o lado do pad 1, ligado ao GND. [Kingbright](https://www.kingbrightusa.com/images/catalog/spec/apt1608surck.pdf#page=1) |
+| SW1 | 1 | Botão momentâneo do menu do display | `SW_SKHHAJA010_P6.5X4.5` | Alps Alpine SKHHAJA010. Quatro furos de 1,0 mm em um retângulo de 6,5 × 4,5 mm. [Alps Alpine](https://tech.alpsalpine.com/e/products/detail/SKHHAJA010/) |
+| SW2 | 1 | Botão momentâneo de rearme da proteção | `SW_SKHHAJA010_P6.5X4.5` | Alps Alpine SKHHAJA010, mesmo padrão de SW1 |
 | SW3 | 1 | Seletor de 0,5 A / 1,5 A | `HDR_1X2_P2.54_PROVISIONAL` | Barra de 2 pinos com um jumper removível. Confirmar a posição correspondente no firmware |
 | BZ1 | 1 | ACTIVE BUZZER 3V3 DNP | `BUZZER_D12_P7.6_PROVISIONAL` | Opcional · DNP |
 
@@ -48,10 +48,10 @@ Os footprints abaixo são os da base Rev05N. A posição e a face dos componente
 | Referências | Qtd. no CAD | Valor ou função | Footprint de referência | Seleção ou condição de montagem |
 | --- | ---: | --- | --- | --- |
 | C1 | 1 | 1 uF X7R 25 V | `C_0805_2012` | Candidato |
-| C2 | 1 | 47 uF 25 V LOW ESR | `CAP_RADIAL_D6.3_P2.5_PROVISIONAL` | Panasonic EEUFR1J470, 47 µF / 63 V |
+| C2 | 1 | 47 µF, mínimo de 25 V, baixa resistência interna (ESR) | `CAP_RADIAL_D6.3_P2.5_PROVISIONAL` | Panasonic EEUFR1J470, 47 µF / 63 V. Corpo de 6,3 mm de diâmetro e 11,2 mm de altura. Passo de 2,5 mm. [Panasonic](https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1J470) |
 | C3 | 1 | 4.7 uF X7R 50 V | `C_0805_2012` | Candidato |
 | C4 | 1 | 100 nF 25 V | `C_0603_1608` | Candidato |
-| C5 | 1 | 47 uF 25 V | `CAP_RADIAL_D6.3_P2.5_PROVISIONAL` | Panasonic EEUFR1J470, 47 µF / 63 V |
+| C5 | 1 | 47 µF, mínimo de 25 V | `CAP_RADIAL_D6.3_P2.5_PROVISIONAL` | Panasonic EEUFR1J470, mesmo modelo de C2. O terminal positivo fica no pad 1 |
 | C6, CADC, CVIN1, CVIN2 | 4 | 100 nF X7R | `C_0603_1608` | Candidato |
 | C7 | 1 | 10 uF 6.3 V | `C_0805_2012` | Candidato |
 | C8 | 1 | 100 nF, X7R, 50 V | `C_0805_2012` | Capacitância efetiva mínima de 22 nF em operação |
