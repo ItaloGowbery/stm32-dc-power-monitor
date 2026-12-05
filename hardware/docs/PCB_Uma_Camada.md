@@ -7,7 +7,7 @@ A revisão de uma camada atende à alteração solicitada para o projeto. O cobr
 - O empilhamento foi configurado e salvo no Altium Designer 26.10.1 com **Bottom Layer** como a única camada de sinal. A base retém o contorno de 100 × 80 mm, o substrato FR-4 e cobre nominal de 1 oz. Espessura e tolerâncias devem ser combinadas com quem fabricará a placa.
 - A PCB tem 116 referências, 40 redes elétricas e 290 pontos de solda atribuídos no CAD. A furação inclui 164 furos metalizados e quatro furos mecânicos de 3,2 mm sem metalização. O cobre termina a 0,897 mm ou mais da borda dos furos mecânicos.
 - Componentes de montagem em superfície ficam na face inferior. Os componentes de terminais passantes ficam na face superior, com solda no cobre inferior. A face superior também pode ter identificação das peças.
-- A PCB tem 629 segmentos roteados na face inferior, um preenchimento de cobre ligado ao GND e zero vias. Os 39 jumpers de JP2 a JP40 têm fio isolado na face superior e dois pontos de solda no cobre inferior. Cada jumper tem o mesmo identificador no esquemático e na PCB.
+- A PCB tem 630 segmentos roteados na face inferior, um preenchimento de cobre ligado ao GND e zero vias. Os 39 jumpers de JP2 a JP40 têm fio isolado na face superior e dois pontos de solda no cobre inferior. Cada jumper tem o mesmo identificador no esquemático e na PCB.
 - D4 foi posicionado junto a J2. As duas trilhas entre o diodo e os terminais de saída medem aproximadamente 5,7 mm cada. A largura dos trechos principais chega a 1,75 mm. As saídas estreitas dos pads de U2 ainda precisam ser conferidas com o processo de fabricação e no ensaio térmico.
 - RILM e CDV foram aproximados de U2. A nova trilha entre RILM e o pino ILM mede cerca de 0,52 mm. A trilha de CDV até o trecho de saída do pino dVdt mede cerca de 2,85 mm. Os dois componentes retornam ao cobre ligado ao pino GND de U2. [Recomendações de layout do TPS25947, seção 8.4.1](https://www.ti.com/lit/ds/symlink/tps25947.pdf#page=63)
 - A trilha de EN/UVLO entre os terminais de C2 usa 0,178 mm de largura ao longo de 3,43 mm. A regra de largura vale apenas para esse trecho. O espaçamento elétrico de 0,254 mm continua valendo na região. Inclua a passagem na conferência das tolerâncias do laboratório.
@@ -18,7 +18,7 @@ A revisão de uma camada atende à alteração solicitada para o projeto. O cobr
 - R4 e R5 foram aproximados do eFuse. R4 recebe a tensão de saída do eFuse por uma trilha de 1,43 mm. O percurso de JP2 mede 7,7 mm e liga o divisor de tensão R4/R5 ao pino PGTH. R5 retorna ao terra comum.
 - JP25 leva a tensão do borne do motor ao divisor de leitura de RADC1. JP26 conecta a mesma saída aos pontos de teste TP2 e TP10, que já são interligados por JP24.
 - JP27 leva a tensão após a proteção de entrada ao divisor RVIN1/RVIN2, que foi aproximado da chave analógica U4. A leitura chega ao pino PA2 do STM32 quando o firmware habilita U4. A calibração da leitura e dos limiares permanece para a bancada.
-- JP28 conecta o seletor de corrente SW3 ao terra comum. O retorno do botão de rearme SW2 e o do transistor do buzzer Q3 também foram fechados. O buzzer continua opcional.
+- JP28 conecta o seletor de corrente SW3 ao terra comum. O retorno do botão de rearme SW2 e o do transistor do buzzer Q3 também foram fechados. Perto de JP30, um ajuste na curva de EFUSE_PG ampliou a passagem de cobre que liga SW2 e CBTN2 ao GND. O buzzer continua opcional.
 - JP29, JP30 e JP31 levam ao STM32 os sinais do menu, do rearme e do seletor de corrente. As trilhas passam pelo cobre inferior sob o módulo e chegam aos jumpers fora da área ocupada pela Black Pill.
 - Os LEDs verde e vermelho e seus resistores foram colocados na face inferior, junto à fileira superior da Black Pill. PB8 e PB9 continuam ligados a LED1 e LED2, respectivamente. As duas ilhas de cada LED medem 0,8 × 0,8 mm, com 0,85 mm de vão. O pino 1 corresponde ao cátodo e liga ao GND. Confira a marca de polaridade e a visibilidade dos LEDs com a placa instalada. [LEDs na lista de materiais](BOM_Engenharia_Uma_Camada.md#interface-conectores-e-sinalização)
 
@@ -32,7 +32,7 @@ A compilação do esquemático preservou as ligações de todos os componentes d
 
 ## Arquivos de fabricação para revisão
 
-Os Gerbers exportados pelo Altium foram comparados com a PCB corrigida. O contorno fecha em 100 × 80 mm. Os 629 segmentos de trilha estão no cobre inferior. Os dois arquivos Excellon foram conferidos pelo diâmetro e pela posição de cada furo. A camada Mecânica 16 contém 117 segmentos de guia para os fios que precisam de um percurso definido.
+Os Gerbers exportados pelo Altium foram comparados com a PCB corrigida. O contorno fecha em 100 × 80 mm. Os 630 segmentos de trilha estão no cobre inferior. Os dois arquivos Excellon foram conferidos pelo diâmetro e pela posição de cada furo. A camada Mecânica 16 contém 117 segmentos de guia para os fios que precisam de um percurso definido.
 
 | Arquivo | Uso |
 | --- | --- |
@@ -56,7 +56,7 @@ Para reproduzir a saída, gere Gerber com aperturas incorporadas e furação NC 
 | Cobre entre o pad de gate e o pad de source mais próximo de Q4 | Aproximadamente 0,23 mm de separação |
 | Menor margem radial de cobre ao redor de furo metalizado | Aproximadamente 0,35 mm, calculada com os diâmetros do arquivo de furação |
 
-A conferência geométrica do Gerber preservou as 40 redes, com os jumpers previstos, numa simulação que retirou até 0,025 mm de cada borda de cobre. Com 0,05 mm, a simulação abriu o retorno de SW2 e CBTN2. Confirme as tolerâncias reais com o laboratório. Em Q4, a abertura de máscara compartilhada entre o pad exposto e os terminais 5 a 8 corresponde ao mesmo dreno.
+A conferência geométrica do Gerber preservou as 40 redes, com os jumpers previstos, nos cinco pontos testados de 0 a 0,075 mm de redução uniforme em cada borda de cobre. Confirme as tolerâncias reais com o laboratório. Em Q4, a abertura de máscara compartilhada entre o pad exposto e os terminais 5 a 8 corresponde ao mesmo dreno.
 
 ## Orientação da Black Pill
 
