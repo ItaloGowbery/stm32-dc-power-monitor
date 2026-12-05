@@ -30,6 +30,12 @@ Use sonda diferencial ou instrumento isolado para medir diretamente entre os ter
 5. **Verifique perda de controle.** Com uma carga leve, faça reset do STM32 e repita retirando o USB, com a fonte de 12 V ainda ligada. Capture TP3 (3,3 V), TP7 e `EN_UVLO` em JP15 para conferir se o caminho de potência fica desabilitado, inclusive durante a descarga de C5. Com o IWDG habilitado, interrompa a renovação do temporizador em um ensaio controlado e observe o reset. Em todos os casos, verifique se a retomada aguarda um novo comando manual.
 6. **Meça o motor depois dos ensaios anteriores.** Com o motor fixado, capture corrente de partida, duração do pico, menor tensão em TP1, subida de TP2 e tempo até PG. Se a saída cair, use a captura para comparar a corrente com o limite físico de U2 e verificar se o STM32 baixou `LOAD_EN`. [Partida e temporização de U2](Limites_da_Protecao.md#corrente-e-partida-do-motor)
 
+### Medição de queda e temperatura a 1,5 A
+
+Com a carga de teste em regime, meça primeiro a tensão nos dois bornes, sempre entre o positivo e o retorno do próprio borne. A diferença entre essas duas leituras é a queda total da placa. Meça também entre os dois terminais de GND de J2 e J1. Essa segunda leitura separa a contribuição do retorno. Compare a queda no shunt entre TP9 e TP10 com a referência de 75 mV. Se a queda total for maior que a esperada, meça entre os dois terminais de F1 e entre os pontos de cobre de entrada e saída de Q4. [Estimativa de queda e dissipação](Limites_da_Protecao.md#queda-de-tensão-e-aquecimento)
+
+Registre a temperatura ambiente e a temperatura de F1, Q4, U2 e RSH1 desde o início até a estabilização. Use termopar isolado ou câmera térmica adequada a componentes pequenos. Para essa medição de regime, use um modo de teste supervisionado que mantenha a carga de 1,5 A sem disparar o limite de firmware. A leitura do shunt e a estabilidade da fonte devem acompanhar as temperaturas.
+
 ### Ficha de registro
 
 Anote a revisão do projeto, a fonte e o seu limite de corrente, a carga, o modelo do motor, o comprimento dos cabos e os instrumentos usados. Associe cada captura à etapa correspondente.
@@ -43,4 +49,5 @@ Anote a revisão do projeto, a fonte e o seu limite de corrente, a carga, o mode
 | Sobretensão em TP1 e tensão de recuperação | |
 | Reset, perda do USB e IWDG, nível de `EN_UVLO` e tempo até desligar | |
 | Pico de corrente do motor, duração, menor TP1, tempo até PG | |
-| Temperatura e queda de tensão no caminho de potência | |
+| Temperatura ambiente, temperatura dos componentes e duração | |
+| Queda total J1–J2, retorno GND, F1, Q4 e TP9–TP10 | |

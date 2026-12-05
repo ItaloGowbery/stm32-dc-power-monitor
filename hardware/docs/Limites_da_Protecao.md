@@ -47,4 +47,24 @@ Compare a leitura do INA219 com o instrumento de referência. O valor inicial de
 
 O diodo D1 limita surtos na entrada. A Littelfuse especifica até 23,2 V no pulso de referência do SMBJ14CA. U2 tem 23 V como máximo na faixa de operação e 28 V como limite absoluto. Os valores são de nós diferentes e o pulso depende da fonte e do cabo. Na verificação de transientes, capture a tensão em `VIN_F1` e em TP1. [SMBJ14CA](https://www.littelfuse.com/assetdocs/tvs-diodes-smbj-series-datasheet?assetguid=ba555e99-a12d-4f72-a0b6-86b06c67171e#page=2) · [Limites de U2](https://www.ti.com/lit/gpn/tps25947)
 
+## Queda de tensão e aquecimento
+
+A estimativa usa o Gerber do cobre inferior da revisão `ee587b6` e a furação correspondente. O modelo usa cobre de 35 µm a 20 °C e contatos ideais nas ilhas. A geometria das trilhas e do terra foi dividida em uma malha de resistências, com passos finais de 0,016 a 0,075 mm. O cálculo foi conferido com uma faixa retangular de resistência conhecida e repetido com malhas deslocadas. O total abaixo varia menos de 0,1 mΩ entre os dois resultados das malhas mais finas. A incerteza de fabricação, a montagem e a resistência dos terminais precisam ser medidas no protótipo. [Resistividade de referência do cobre, NIST](https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook100.pdf#page=46)
+
+| Trecho de cobre | Resistência estimada | Queda estimada a 1,5 A |
+| --- | ---: | ---: |
+| J1 positivo até F1 | 1,1 mΩ | 1,7 mV |
+| F1 até a entrada de Q4 | 1,0 mΩ | 1,5 mV |
+| Saída de Q4 até o pino 5 de U2 | 6,2 mΩ | 9,2 mV |
+| Pino 6 de U2 até RSH1 | 3,6 mΩ | 5,4 mV |
+| RSH1 até J2 positivo | 2,2 mΩ | 3,2 mV |
+| Retorno entre os pinos GND de J2 e J1 | 4,8 mΩ | 7,2 mV |
+| **Cobre do circuito completo, calculado antes do arredondamento** | **18,8 mΩ** | **28 mV** |
+
+A estimativa de dissipação no cobre é de aproximadamente 42 mW em 1,5 A. Se todo o cobre estivesse a 60 °C, a queda calculada subiria para cerca de 33 mV. Essa temperatura foi usada para avaliar a sensibilidade do cálculo. As duas ligações de potência perto dos pinos 5 e 6 de U2 têm trechos de 0,178 mm de largura e concentram parte da queda. Confira a fabricação e a soldagem nessa região. [Geometria e critérios de fabricação da placa](PCB_Uma_Camada.md)
+
+No orçamento de queda total a 1,5 A, a referência de F1 é cerca de 77 mV ao estimar a partir dos 103 mV típicos da ficha em 2 A. Q4 contribui com cerca de 20 mV na regulação direta de U5. U2 contribui com cerca de 42 mV ao usar a resistência típica de 28,2 mΩ. O shunt contribui com 75 mV. A soma com o cobre resulta em cerca de **0,24 V e 0,36 W** no caminho completo. A queda real depende da unidade de F1, da temperatura, das soldas, dos bornes e dos cabos. [F1](https://www.schurter.com/en/datasheet/UMZ_250) · [U5](https://www.ti.com/lit/gpn/lm74700-q1) · [U2](https://www.ti.com/lit/gpn/tps25947)
+
+A TI caracteriza a resistência térmica de U2 em placas de quatro camadas. Nesta placa de uma camada, registre a temperatura sobre U2 e nas proximidades das duas ligações estreitas, além de F1, Q4 e RSH1. Registre também a temperatura ambiente e a duração do ensaio. [TPS25947, seção 6.4](https://www.ti.com/lit/gpn/tps25947)
+
 [Sequência de ensaio e ficha de registro](Validacao_de_Bancada.md)
