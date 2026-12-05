@@ -2,7 +2,7 @@
 
 ## Conferências antes de fabricar
 
-1. Na Black Pill, registre a ordem impressa dos pinos, o passo, a distância entre fileiras e o contorno. Adote a vista superior com o USB para a esquerda. Confirme a posição e o acesso ao conector.
+1. Na Black Pill, registre a ordem impressa dos pinos, o passo, a distância entre fileiras e o contorno. Na vista superior com o USB à direita, confira PB12 na fileira superior e 5 V na inferior, junto ao conector, conforme a referência WeAct V3. Confira a ordem da fileira SWD e o acesso do cabo. Aguarde o footprint corrigido para comparar o encaixe e a pinagem na PCB. [Orientação de U1](PCB_Uma_Camada.md#orientacao-da-black-pill)
 2. No OLED, registre a ordem dos pinos, o passo do conector, o contorno, os furos e a altura. Confirme alimentação de 3,3 V e identifique os pull-ups. [Como conferir o barramento do OLED](#como-conferir-o-barramento-do-oled)
 3. Confirme o passo e a orientação dos bornes, a continuidade dos terminais dos botões e a visibilidade dos LEDs. Confira o espaço para cabos, troca de F1 e acesso à face inferior. Confira no gabinete os quatro centros de furação, a folga dos parafusos, a ventilação e a altura disponível.
 4. Confirme com o laboratório o método de fabricação, a menor largura de trilha e a menor folga reproduzíveis, os diâmetros disponíveis e o processo de solda para U2 e Q4. [PCB de uma camada](PCB_Uma_Camada.md)

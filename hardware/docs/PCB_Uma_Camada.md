@@ -46,6 +46,12 @@ O Gerber exportado pelo Altium foi comparado com o arquivo da placa. O contorno 
 
 Para reproduzir a saída, gere Gerber com aperturas incorporadas e furação NC Drill com arquivos separados por metalização. Use a mesma origem absoluta nos dois e mantenha a orientação das faces. Use o `.GM1` como contorno na conferência. Combine com o laboratório a espessura do substrato, a capacidade de metalizar e as tolerâncias do processo antes de encomendar a placa. [Furação no Altium](https://www.altium.com/documentation/altium-designer/pcb/pads-vias)
 
+## Orientação da Black Pill
+
+A comparação dos 44 centros de pinos do footprint com a biblioteca publicada pela WeAct confirmou um espelhamento. Na vista superior com o USB-C à direita, o pino 1 (PB12) da Black Pill WeAct V3 fica na fileira de cima e o pino 40 (5 V) na de baixo. O arquivo da PCB coloca o pad 1 embaixo e o pad 40 em cima. A fileira de quatro pinos SWD também está invertida. O DRC anterior confirma a continuidade para os números de pads do CAD. A conferência mecânica verifica qual pino físico do módulo chega a cada pad. [Footprint da WeAct](https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/6a7f7d434a9d6361f91590d4cdd16b4a70ce7513/Hardware/KiCAD/WeAct.pretty/WeAct-BlackPill_DIP-40_W15.24mm-SWD.kicad_mod) · [Diagrama de pinos da WeAct](https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1#pin-distribution-diagram)
+
+Use o arquivo atual para revisar o projeto. Retenha os Gerbers desta revisão até corrigir a orientação de U1, rotear novamente as ligações afetadas e conferir as duas fileiras, o SWD, as redes de alimentação, a serigrafia de orientação e a saída CAM. Os furos de fixação têm centros a 5 mm das bordas, em um retângulo de 90 × 70 mm.
+
 ## Caminho de potência e referências de teste
 
 - A fonte de 12 Vcc entra em J1. O positivo passa pelo fusível de 2 A F1, pelo MOSFET Q4 controlado por U5, pelo eFuse U2 e pelo resistor de medição RSH1 antes de chegar ao borne J2. D1 limita surtos na entrada. D4 recebe a corrente indutiva do motor no desligamento.
