@@ -5,7 +5,7 @@ A revisão de uma camada atende à alteração solicitada para o projeto. O cobr
 ## Estado do arquivo
 
 - O empilhamento foi configurado e salvo no Altium Designer 26.10.1 com **Bottom Layer** como a única camada de sinal. A base retém o contorno de 100 × 80 mm, o substrato FR-4 e cobre nominal de 1 oz. Espessura e tolerâncias devem ser combinadas com quem fabricará a placa.
-- A PCB tem 107 referências, 40 redes elétricas, 272 pontos de solda atribuídos a essas redes no CAD e quatro furos mecânicos.
+- A PCB tem 107 referências, 40 redes elétricas e 272 pontos de solda atribuídos a essas redes no CAD. A furação separa os 146 furos metalizados dos quatro furos mecânicos de 3,2 mm sem metalização. O cobre termina a pelo menos 0,89 mm da borda dos furos mecânicos.
 - Componentes de montagem em superfície ficam na face inferior. Os componentes de terminais passantes ficam na face superior, com solda no cobre inferior. A face superior também pode ter identificação das peças.
 - A PCB tem 580 segmentos roteados na face inferior, um preenchimento de cobre ligado ao GND e zero vias. O caminho principal entre a fonte e o motor continua conectado. Os 30 jumpers de JP2 a JP31 têm fio isolado na face superior e dois pontos de solda no cobre inferior. Cada jumper está associado ao mesmo identificador no esquemático e na PCB.
 - D4 foi posicionado junto a J2. As duas trilhas entre o diodo e os terminais de saída medem aproximadamente 5,7 mm cada. A largura dos trechos principais chega a 1,75 mm. As saídas estreitas dos pads de U2 ainda precisam ser conferidas com o processo de fabricação e no ensaio térmico.
@@ -29,6 +29,22 @@ Na reabertura do projeto, o DRC do Altium 26.10.1 registrou zero violações e z
 O barramento I²C liga STM32, INA219, OLED, resistores de pull-up e pontos de teste. Foram reposicionadas 38 inscrições e recortados três traços de contorno da serigrafia para liberar as regiões de solda. Também foi retirada uma ponta de trilha de 3,3 V sem ligação na extremidade. A continuidade do caminho principal e as duas trilhas de medição do INA219 até os terminais do shunt foram conferidas a partir dos arquivos da placa. [Montagem dos jumpers](BOM_Engenharia_Uma_Camada.md#jumpers-de-fio)
 
 A compilação do esquemático preservou as ligações de todos os componentes da Rev05N e acrescentou os dois terminais de cada jumper à rede correspondente. Permanecem os 13 avisos de rede sem pino configurado como fonte. A saída permanece pendente de validação no protótipo.
+
+## Arquivos de fabricação para revisão
+
+O Gerber exportado pelo Altium foi comparado com o arquivo da placa. O contorno fecha em 100 × 80 mm. As 580 trilhas estão no cobre inferior. Os dois arquivos Excellon foram conferidos pelo diâmetro e pela posição de cada furo.
+
+| Arquivo | Uso |
+| --- | --- |
+| `.GBL` | Cobre inferior, única camada de cobre |
+| `.GBS` | Máscara de solda inferior |
+| `.GBO` e `.GTO` | Identificação das peças nas faces inferior e superior |
+| `.GM1` | Contorno de corte da placa |
+| `-Plated.TXT` | Furação metalizada dos componentes e jumpers |
+| `-NonPlated.TXT` | Quatro furos de fixação de 3,2 mm |
+| `.GM16` | Guia de montagem dos fios isolados na face superior |
+
+Para reproduzir a saída, gere Gerber com aperturas incorporadas e furação NC Drill com arquivos separados por metalização. Use a mesma origem absoluta nos dois e mantenha a orientação das faces. Use o `.GM1` como contorno na conferência. Combine com o laboratório a espessura do substrato, a capacidade de metalizar e as tolerâncias do processo antes de encomendar a placa. [Furação no Altium](https://www.altium.com/documentation/altium-designer/pcb/pads-vias)
 
 ## Caminho de potência e referências de teste
 
