@@ -34,6 +34,8 @@ Use sonda diferencial ou instrumento isolado para medir diretamente entre os ter
 2. **Compare energia em carga estável.** Com o motor desconectado, use uma carga de teste já conferida e registre a potência de referência. Capture o CSV durante 10 minutos em `ON`, sem reset. Calcule a diferença do campo `e_uwh`, divida por 1.000.000 para obter Wh e compare com a potência média de referência em W multiplicada por 10/60 h. A meta inicial de T04 é ±5%. Confira a sequência de registros e a presença de lacunas antes de aceitar a comparação.
 3. **Confira os estados durante a falha.** Valide LED vermelho, causa de falha no topo do OLED e registro `EVENT` no CSV. Após rearme manual, confirme que o total de energia foi preservado. Reinicie o STM32 e confira que a nova sessão começa com energia zero.
 
+Use a ferramenta de análise para registrar o resultado de T04 a partir da UART e calcular o atraso de TP7 em T05 a partir das capturas do osciloscópio. [Formato dos arquivos e comandos](../../firmware/bench/README.md)
+
 ## Como conferir a precisão das leituras
 
 1. **Confira a entrada antes de habilitar a carga.** Alimente a Black Pill por USB. Com a saída desabilitada, ajuste a fonte e meça TP1 em relação ao GND. Use dois pontos separados, como 10,0 V e 13,0 V em TP1, para ajustar ganho e offset de PA2. Mantenha `VIN_SENSE_EN` alto durante a leitura e aguarde pelo menos 4 ms desde a habilitação. Confira o ajuste em 10,8 V, 11,4 V e 12,0 V. Registre a referência estimada do ADC e as leituras brutas e corrigidas.

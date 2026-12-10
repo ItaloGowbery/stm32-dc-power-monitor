@@ -105,3 +105,5 @@ t_ms,kind,vin_mv,vout_mv,i_ma,p_mw,e_uwh,lim_ma,state,cause,valid,seq
 ```
 
 As unidades estão no cabeçalho. `t_ms` conta desde o boot, `valid` soma 1 para VIN válida e 2 para VOUT e corrente válidas, e os campos inválidos ficam vazios. `seq` permite detectar perdas na fila. Os eventos auxiliares incluem `RESET`, `GAP`, `OLED_LOST`, `OLED_OK` e `ENERGY_MAX`. Para o INA219, `INA_CAL` indica valor inesperado no registrador de calibração e `INA_MISMATCH` indica divergência entre as leituras de corrente da mesma conversão. O evento de desarme registra a causa de proteção.
+
+O log da UART e as capturas do osciloscópio podem ser analisados para conferir a energia em 10 minutos e o tempo até a queda de TP7 no ensaio de sobrecorrente. [Ferramenta de análise e exemplos](bench/README.md)
