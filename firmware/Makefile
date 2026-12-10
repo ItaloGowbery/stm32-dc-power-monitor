@@ -1,0 +1,60 @@
+CROSS_COMPILE ?= arm-none-eabi-
+PYTHON ?= python
+OPENOCD ?= openocd
+CMSIS_CORE ?=
+CMSIS_DEVICE ?=
+
+CC := $(CROSS_COMPILE)gcc
+OBJCOPY := $(CROSS_COMPILE)objcopy
+SIZE := $(CROSS_COMPILE)size
+BUILD := build
+ELF := $(BUILD)/efuse-stm32.elf
+HEX := $(BUILD)/efuse-stm32.hex
+BIN := $(BUILD)/efuse-stm32.bin
+OBJECTS := $(addprefix $(BUILD)/,reset.o board.o boot.o)
+ARCH := -mcpu=cortex-m4 -mthumb -mfloat-abi=soft
+CPPFLAGS := -DSTM32F411xE -Iinclude -isystem "$(CMSIS_CORE)" -isystem "$(CMSIS_DEVICE)"
+CFLAGS := $(ARCH) -std=c11 -Os -g3 -Wall -Wextra -Werror -Wconversion \
+  -ffreestanding -ffunction-sections -fdata-sections -MMD -MP
+LDFLAGS := $(ARCH) -nostdlib -Wl,--gc-sections,-Map=$(BUILD)/efuse-stm32.map -T board/stm32f411xe.ld
+
+.PHONY: all build check-deps test flash debug
+all: build
+build: $(ELF) $(HEX) $(BIN)
+
+check-deps:
+	$(PYTHON) -c "from pathlib import Path; import sys; sys.exit(0 if all(Path(p).is_file() for p in sys.argv[1:]) else 'Defina CMSIS_CORE e CMSIS_DEVICE conforme o README.')" "$(CMSIS_CORE)/core_cm4.h" "$(CMSIS_DEVICE)/stm32f411xe.h"
+	$(CC) --version
+
+$(BUILD)/.dir:
+	$(PYTHON) -c "from pathlib import Path; p=Path('$@'); p.parent.mkdir(exist_ok=True); p.touch()"
+
+$(BUILD)/reset.o: startup/reset.S | $(BUILD)/.dir
+	$(CC) $(ARCH) -g3 -c $< -o $@
+
+$(BUILD)/board.o: board/board.c | $(BUILD)/.dir check-deps
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+
+$(BUILD)/boot.o: src/boot.c | $(BUILD)/.dir check-deps
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+
+$(ELF): $(OBJECTS) board/stm32f411xe.ld
+	$(CC) $(LDFLAGS) $(OBJECTS) -o $@
+	$(SIZE) $@
+
+$(HEX): $(ELF)
+	$(OBJCOPY) -O ihex $< $@
+
+$(BIN): $(ELF)
+	$(OBJCOPY) -O binary $< $@
+
+test: $(BIN)
+	$(PYTHON) -m unittest discover -s tests -v
+
+flash: $(ELF)
+	$(OPENOCD) -f interface/stlink.cfg -f target/stm32f4x.cfg -c "program $(ELF) verify reset exit"
+
+debug: $(ELF)
+	$(OPENOCD) -f interface/stlink.cfg -f target/stm32f4x.cfg
+
+-include $(OBJECTS:.o=.d)
