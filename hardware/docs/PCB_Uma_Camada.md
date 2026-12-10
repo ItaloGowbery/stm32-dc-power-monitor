@@ -32,6 +32,8 @@ A compilação do esquemático preservou as ligações de todos os componentes d
 
 ## Arquivos de fabricação para revisão
 
+O pacote CAM está disponível como pré-lançamento da revisão `4768b8b`. O ZIP contém Gerbers, furação Excellon, guia dos jumpers e a lista de somas SHA-256. A placa publicada tem o mesmo SHA-256 das cópias da PCB usadas para exportar os Gerbers e executar o DRC. [Baixar e conferir o pacote CAM](https://github.com/ItaloGowbery/stm32-dc-power-monitor/releases/tag/pcb-4768b8b-revisao-cam)
+
 Os Gerbers exportados pelo Altium foram comparados com a PCB corrigida. O contorno fecha em 100 × 80 mm. Os 630 segmentos de trilha estão no cobre inferior. Os dois arquivos Excellon foram conferidos pelo diâmetro e pela posição de cada furo. A camada Mecânica 16 contém 117 segmentos de guia para os fios que precisam de um percurso definido.
 
 | Arquivo | Uso |
