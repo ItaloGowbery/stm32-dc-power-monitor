@@ -41,6 +41,7 @@ class AcquisitionModel(BootModel):
         self.adc_value = {17: 0 if bad_vref else 1500, 2: 931, 0: 0}
         self.stuck = stuck
         self.polls = 0
+        self.count_poll_ticks = True
         self.cpu.mem_map(VREF_CAL & ~0xFFF, 0x1000)
         self.cpu.mem_write(VREF_CAL, struct.pack('<H', 1500))
         self.cpu.hook_add(UC_HOOK_MEM_READ, self.read_mmio)
@@ -50,7 +51,7 @@ class AcquisitionModel(BootModel):
             self.store(CR1, self.load(CR1) & ~(START | STOP))
         elif address in (SR1, SR2):
             self.polls += 1
-            if self.polls % 128 == 0:
+            if self.count_poll_ticks and self.polls % 128 == 0:
                 self.store(self.tick_addr, self.load(self.tick_addr) + 1)
             if address == SR1:
                 self.store(SR1, self.status)

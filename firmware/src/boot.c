@@ -1,6 +1,9 @@
 #include "board.h"
 #include "diagnostics.h"
 #include "stm32f411xe.h"
+#ifdef EFUSE_CONTROL
+#include "control.h"
+#endif
 
 enum { UART_BOOT_TIMEOUT_MS = 50, DIAGNOSTIC_INTERVAL_MS = 1000 };
 
@@ -48,7 +51,7 @@ static void write_boot_record(uint32_t reset_flags)
     value[8] = '\0';
 
     if (write_text("BOOT fw=" EFUSE_FIRMWARE_VERSION " hw=" EFUSE_HARDWARE_REVISION
-                   " phase=M2 load=OFF reset=", start) && write_reset_causes(reset_flags, start) &&
+                   " phase=" EFUSE_PHASE " load=OFF reset=", start) && write_reset_causes(reset_flags, start) &&
         write_text(" rcc_csr=0x", start) && write_text(value, start)) {
         (void)write_text("\r\n", start);
     }
@@ -59,6 +62,14 @@ int main(void)
     const uint32_t reset_flags = board_take_reset_flags();
     if (board_init()) {
         write_boot_record(reset_flags);
+#ifdef EFUSE_CONTROL
+        if (control_init()) {
+            for (;;) {
+                control_foreground();
+                board_idle();
+            }
+        }
+#else
         diagnostics_init();
         uint32_t last = board_millis();
         for (;;) {
@@ -69,6 +80,7 @@ int main(void)
             }
             board_idle();
         }
+#endif
     }
     for (;;) {
         board_idle();

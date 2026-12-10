@@ -10,7 +10,7 @@ Abra o arquivo de projeto no Altium Designer e mantenha a estrutura da pasta de 
 
 ## Integração do firmware
 
-O firmware M2 usa C com acesso direto aos registradores. Ele mantém a carga desligada e envia pela UART a causa do reset, as leituras do INA219 e do ADC e a resposta aos endereços do OLED. O binário foi conferido em um emulador Cortex-M. A gravação por SWD e a validação elétrica e temporal na placa física aguardam a bancada. [Compilar e testar o firmware](firmware/README.md) · [Pinagem e estados](hardware/docs/Pinagem_e_Estados.md)
+O firmware usa C com acesso direto aos registradores. O build padrão M2 mantém a carga desligada e diagnostica as leituras do INA219, do ADC e a resposta do OLED. O build separado M3 de bancada acrescenta proteção e rearme manual. Os dois perfis foram conferidos em emulador Cortex-M. A validação elétrica e temporal aguarda ensaio com a placa física. [Compilar e testar o firmware](firmware/README.md) · [Pinagem e estados](hardware/docs/Pinagem_e_Estados.md)
 
 ## Alunos
 

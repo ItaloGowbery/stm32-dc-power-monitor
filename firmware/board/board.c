@@ -1,5 +1,8 @@
 #include "board.h"
 #include "stm32f411xe.h"
+#ifdef EFUSE_CONTROL
+#include "control.h"
+#endif
 
 enum {
     LOAD_EN = 8,
@@ -110,6 +113,9 @@ uint32_t board_take_reset_flags(void)
 void SysTick_Handler(void)
 {
     ++milliseconds;
+#ifdef EFUSE_CONTROL
+    control_tick(milliseconds);
+#endif
 }
 
 uint32_t board_millis(void)
@@ -132,3 +138,42 @@ void board_idle(void)
 {
     __WFI();
 }
+
+#ifdef EFUSE_CONTROL
+void board_apply_control(bool enable, bool confirmed, bool fault)
+{
+    GPIOA->BSRR = enable ? (1UL << LOAD_EN) : (1UL << (LOAD_EN + 16));
+    GPIOB->BSRR = (confirmed ? (1UL << LED_OK) : (1UL << (LED_OK + 16))) |
+                  (fault ? (1UL << LED_FAULT) : (1UL << (LED_FAULT + 16)));
+}
+
+bool board_load_is_low(void)
+{
+    return (GPIOA->ODR & (1UL << LOAD_EN)) == 0U;
+}
+
+bool board_watchdog_start(void)
+{
+    RCC->CSR |= RCC_CSR_LSION;
+    if (!wait_for_clock(&RCC->CSR, RCC_CSR_LSIRDY, RCC_CSR_LSIRDY)) return false;
+    IWDG->KR = 0xCCCC;
+    IWDG->KR = 0x5555;
+    IWDG->PR = 3U; /* Divide LSI by 32. */
+    IWDG->RLR = 99U; /* 100 ms nominal at 32 kHz. */
+    if (!wait_for_clock(&IWDG->SR, IWDG_SR_PVU | IWDG_SR_RVU, 0U)) return false;
+    board_watchdog_refresh();
+    return true;
+}
+
+void board_watchdog_refresh(void)
+{
+    IWDG->KR = 0xAAAA;
+}
+
+bool board_uart_try_putc(char character)
+{
+    if ((USART1->SR & USART_SR_TXE) == 0U) return false;
+    USART1->DR = (uint8_t)character;
+    return true;
+}
+#endif

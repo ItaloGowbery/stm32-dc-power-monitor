@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 
-typedef enum { ACQ_OK, ACQ_MISSING, ACQ_TIMEOUT, ACQ_BUS, ACQ_INVALID } acq_status;
+typedef enum { ACQ_OK, ACQ_MISSING, ACQ_TIMEOUT, ACQ_BUS, ACQ_INVALID, ACQ_PENDING } acq_status;
 
 typedef struct {
     uint32_t vdda_mv;
@@ -21,5 +21,7 @@ void analog_init(void);
 acq_status analog_read(analog_sample *sample);
 acq_status ina219_configure(void);
 acq_status ina219_read(ina_sample *sample);
+acq_status ina219_trigger(void);
+acq_status ina219_poll_current(int32_t *current_ua);
 
 #endif

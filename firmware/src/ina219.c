@@ -56,31 +56,59 @@ static int32_t signed_count(uint16_t word)
     return (word & 0x8000U) != 0U ? (int32_t)word - 65536 : (int32_t)word;
 }
 
+acq_status ina219_trigger(void)
+{
+    return write_reg(REG_CONFIG, CONFIG_SHUNT_AND_BUS);
+}
+
+static acq_status conversion_status(uint16_t *bus)
+{
+    const acq_status status = read_reg(REG_BUS, bus);
+    if (status != ACQ_OK) return status;
+    if ((*bus & CNVR) == 0U) return ACQ_PENDING;
+    return (*bus & OVF) != 0U ? ACQ_INVALID : ACQ_OK;
+}
+
+static acq_status read_shunt(int32_t *current_ua)
+{
+    uint16_t shunt;
+    const acq_status status = read_reg(REG_SHUNT, &shunt);
+    if (status != ACQ_OK) return status;
+    const int32_t raw = signed_count(shunt);
+    if (raw <= -SHUNT_SATURATION_COUNTS || raw >= SHUNT_SATURATION_COUNTS) return ACQ_INVALID;
+    *current_ua = raw * 200; /* 10 µV / 50 mΩ, independent of the CAL register. */
+    return ACQ_OK;
+}
+
+acq_status ina219_poll_current(int32_t *current_ua)
+{
+    uint16_t bus;
+    const acq_status status = conversion_status(&bus);
+    return status == ACQ_OK ? read_shunt(current_ua) : status;
+}
+
 acq_status ina219_read(ina_sample *sample)
 {
-    uint16_t bus, shunt, current, cal;
+    uint16_t bus, current, cal;
+    int32_t shunt_ua;
     const uint32_t start = board_millis();
-    acq_status status = write_reg(REG_CONFIG, CONFIG_SHUNT_AND_BUS);
+    acq_status status = ina219_trigger();
     if (status != ACQ_OK) return status;
     do {
-        status = read_reg(REG_BUS, &bus);
-        if (status != ACQ_OK) return status;
+        status = conversion_status(&bus);
+        if (status != ACQ_OK && status != ACQ_PENDING) return status;
         if ((board_millis() - start) >= CONVERSION_TIMEOUT_MS) return ACQ_TIMEOUT;
-    } while ((bus & CNVR) == 0U);
+    } while (status == ACQ_PENDING);
 
-    if ((bus & OVF) != 0U) return ACQ_INVALID;
-    status = read_reg(REG_SHUNT, &shunt);
+    status = read_shunt(&shunt_ua);
     if (status == ACQ_OK) status = read_reg(REG_CURRENT, &current);
     if (status == ACQ_OK) status = read_reg(REG_CAL, &cal);
     if (status != ACQ_OK) return status;
     if ((board_millis() - start) >= 8U) return ACQ_TIMEOUT;
-    const int32_t raw = signed_count(shunt);
-    if (cal != CALIBRATION || raw <= -SHUNT_SATURATION_COUNTS || raw >= SHUNT_SATURATION_COUNTS) {
-        return ACQ_INVALID;
-    }
+    if (cal != CALIBRATION) return ACQ_INVALID;
 
     sample->vout_mv = ((uint32_t)bus >> 3) * 4U;
-    sample->shunt_ua = raw * 200; /* 10 µV / 50 mΩ. */
+    sample->shunt_ua = shunt_ua;
     sample->register_ua = signed_count(current) * 100;
     return ACQ_OK;
 }
