@@ -1,6 +1,6 @@
 # Firmware do eFuse STM32
 
-Base M1 para a Black Pill STM32F411CEU6 e a PCB de uma camada `4768b8b`. O código configura os periféricos por registradores com os cabeçalhos CMSIS. Já implementa inicialização, base de tempo e registro pela UART. `PA8/LOAD_EN` e `PA3/VIN_SENSE_EN` permanecem em nível baixo durante toda esta etapa. A pinagem da montagem está no [guia de hardware](../hardware/docs/Pinagem_e_Estados.md).
+Versão `0.2.0` de aquisição para a Black Pill STM32F411CEU6 e a PCB de uma camada `4768b8b`. O código configura os periféricos por registradores com os cabeçalhos CMSIS. `PA8/LOAD_EN` fica em nível baixo durante toda esta etapa. `PA3/VIN_SENSE_EN` começa em nível baixo e habilita o circuito que mede VIN após a inicialização. A pinagem da montagem está no [guia de hardware](../hardware/docs/Pinagem_e_Estados.md).
 
 ## Ferramentas usadas na verificação
 
@@ -31,7 +31,7 @@ No Linux, exporte `CMSIS_CORE` e `CMSIS_DEVICE` com os mesmos caminhos de cabeç
 
 ## Testar no computador
 
-Instale `unicorn==2.1.4` no ambiente Python que o Make usará e execute `make -C firmware test`. Os testes executam o binário ARM e observam escritas nos registradores simulados de GPIO, clock, USART, SysTick e reset. Eles conferem a ordem de inicialização segura, a mensagem de boot e os caminhos com falha de relógio ou HardFault. A temporização física e o comportamento elétrico serão medidos no protótipo.
+Instale `unicorn==2.1.4` no ambiente Python que o Make usará e execute `make -C firmware test`. Os testes executam o binário ARM com modelos dos registradores. Conferem a inicialização segura, o registro de boot, as sequências do I²C, as conversões do ADC e os casos de NACK, leitura inválida, perda da calibração e timeout. A temporização física e o comportamento elétrico serão medidos no protótipo.
 
 ```powershell
 python -m pip install unicorn==2.1.4
@@ -51,7 +51,19 @@ Quando o executável de Python no `PATH` tiver outro nome, use `PYTHON=python3` 
 Exemplo de mensagem para reset solicitado por software. O código imprime todas as flags presentes e o valor bruto de `RCC_CSR`.
 
 ```text
-BOOT fw=0.1.0 hw=4768b8b phase=M1 load=OFF reset=SOFTWARE rcc_csr=0x10000000
+BOOT fw=0.2.0 hw=4768b8b phase=M2 load=OFF reset=SOFTWARE rcc_csr=0x10000000
 ```
 
-A próxima integração do plano abrange I²C1, INA219, ADC e identificação do OLED. A UART deste estágio informa o boot. A telemetria CSV vem na etapa de interface.
+## Diagnóstico de aquisição
+
+A UART emite uma linha `ACQ` por segundo. Os campos `vin_mv` e `vout_adc_mv` vêm dos canais PA2 e PA0. A referência `vdda_mv` é calculada com a calibração de fábrica de VREFINT. Use os coeficientes nominais dos divisores como ponto de partida e compare com o multímetro em TP1 e J2. A função de leitura de VIN respeita uma espera de cinco ticks de 1 ms após PA3 subir.
+
+O INA219 em `0x40` usa conversões disparadas de 12 bits, faixa de shunt ±160 mV e `CAL=8192`. `vout_mv` é a leitura do barramento do INA219. `shunt_ua` calcula a corrente pelo shunt de 50 mΩ. `register_ua` traz a corrente calculada pelo próprio sensor. A linha só inclui os campos de uma medição quando seu status é `OK`. O firmware tenta reconfigurar o INA219 no próximo ciclo após erro de aquisição.
+
+O campo `oled_ack` mostra a resposta ao endereço `0x3c` ou `0x3d`, `BOTH`, `ABSENT` ou `I2C_ERROR`. O reconhecimento confirma um ACK no endereço. A inicialização e o desenho no display ficam para a etapa de interface.
+
+Para verificar o I²C, mantenha J1 e J2 desconectados. Confirme 3,3 V, a ordem do conector OLED e os pull-ups. Observe TP5 e TP6 durante uma linha `ACQ` e capture a taxa de 100 kHz. A leitura do INA219 usa STOP e novo START entre a seleção do registrador e a leitura, aproveitando a retenção do ponteiro e evitando a condição de START repetido da errata ES0287. [INA219](https://www.ti.com/lit/ds/symlink/ina219.pdf) · [Erratas STM32F411](https://www.st.com/resource/en/errata_sheet/es0287-.pdf)
+
+Para validar VIN no protótipo, mantenha o motor desconectado e use a fonte de bancada limitada conforme o roteiro. Compare `vin_mv` com TP1 e confira TP7 em nível baixo. Registre os resultados antes de usar os valores para desarme. [Roteiro de bancada da placa](../hardware/docs/Validacao_de_Bancada.md)
+
+O ciclo de 1 s existe para diagnóstico com a carga desligada. O controle de potência, a cadência rápida e a meta de corte de 10 ms serão validados em etapa própria.

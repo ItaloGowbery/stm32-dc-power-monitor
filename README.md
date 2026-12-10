@@ -10,7 +10,7 @@ Abra o arquivo de projeto no Altium Designer e mantenha a estrutura da pasta de 
 
 ## Integração do firmware
 
-O firmware M1 usa C com acesso direto aos registradores. Ele mantém a carga desligada desde o reset e informa versão e causa do reset pela UART. O binário foi conferido em um emulador Cortex-M. A gravação por SWD e a confirmação do nível de PA8 na placa física aguardam a bancada. A próxima integração abrange I²C, INA219, ADC e OLED. [Compilar e testar o firmware](firmware/README.md) · [Pinagem e estados](hardware/docs/Pinagem_e_Estados.md)
+O firmware M2 usa C com acesso direto aos registradores. Ele mantém a carga desligada e envia pela UART a causa do reset, as leituras do INA219 e do ADC e a resposta aos endereços do OLED. O binário foi conferido em um emulador Cortex-M. A gravação por SWD e a validação elétrica e temporal na placa física aguardam a bancada. [Compilar e testar o firmware](firmware/README.md) · [Pinagem e estados](hardware/docs/Pinagem_e_Estados.md)
 
 ## Alunos
 

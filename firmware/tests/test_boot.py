@@ -69,14 +69,16 @@ class BootTests(unittest.TestCase):
     def setUpClass(cls):
         cls.binary = Path('build/efuse-stm32.bin').read_bytes()
 
-    def assert_outputs_low(self, model):
+    def assert_outputs_low(self, model, acquisition_started=False):
         self.assertTrue(model.idle, 'O firmware deve chegar a WFI.')
         for gpio, pins in ((GPIOA, PA_SAFE), (GPIOB, PB_SAFE)):
             latch_reset = model.writes.index((gpio + 0x18, pins << 16))
             first_mode = next(i for i, (address, _) in enumerate(model.writes) if address == gpio)
             self.assertLess(latch_reset, first_mode)
-            self.assertEqual(model.latch[gpio] & pins, 0)
-            self.assertFalse(any(addr == gpio + 0x18 and value & pins for addr, value in model.writes))
+            drive = (1 << 3) if acquisition_started and gpio == GPIOA else 0
+            self.assertEqual(model.latch[gpio] & pins, drive)
+            highs = [value & pins for addr, value in model.writes if addr == gpio + 0x18 and value & pins]
+            self.assertEqual(highs, [drive] if drive else [])
             self.assertFalse(any(addr == gpio + 0x14 for addr, _ in model.writes))
 
     def test_reset_flag_records_and_safe_outputs(self):
@@ -85,8 +87,8 @@ class BootTests(unittest.TestCase):
             with self.subTest(cause=cause):
                 model = BootModel(self.binary, flags, latch_high=True)
                 model.run()
-                self.assert_outputs_low(model)
-                expected = f'BOOT fw=0.1.0 hw=4768b8b phase=M1 load=OFF reset={cause} rcc_csr=0x{flags:08x}\r\n'
+                self.assert_outputs_low(model, acquisition_started=True)
+                expected = f'BOOT fw=0.2.0 hw=4768b8b phase=M2 load=OFF reset={cause} rcc_csr=0x{flags:08x}\r\n'
                 self.assertEqual(model.transmitted.decode('ascii'), expected)
                 self.assertIn((RCC + 0x74, flags | (1 << 24)), model.writes)
 

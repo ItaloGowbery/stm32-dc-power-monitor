@@ -11,7 +11,7 @@ BUILD := build
 ELF := $(BUILD)/efuse-stm32.elf
 HEX := $(BUILD)/efuse-stm32.hex
 BIN := $(BUILD)/efuse-stm32.bin
-OBJECTS := $(addprefix $(BUILD)/,reset.o board.o boot.o)
+OBJECTS := $(addprefix $(BUILD)/,reset.o board.o boot.o i2c.o analog.o ina219.o diagnostics.o)
 ARCH := -mcpu=cortex-m4 -mthumb -mfloat-abi=soft
 CPPFLAGS := -DSTM32F411xE -Iinclude -isystem "$(CMSIS_CORE)" -isystem "$(CMSIS_DEVICE)"
 CFLAGS := $(ARCH) -std=c11 -Os -g3 -Wall -Wextra -Werror -Wconversion \
@@ -35,7 +35,7 @@ $(BUILD)/reset.o: startup/reset.S | $(BUILD)/.dir
 $(BUILD)/board.o: board/board.c | $(BUILD)/.dir check-deps
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
-$(BUILD)/boot.o: src/boot.c | $(BUILD)/.dir check-deps
+$(BUILD)/%.o: src/%.c | $(BUILD)/.dir check-deps
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
 $(ELF): $(OBJECTS) board/stm32f411xe.ld

@@ -53,6 +53,11 @@ static bool wait_for_clock(volatile const uint32_t *reg, uint32_t mask, uint32_t
     return false;
 }
 
+void board_enable_vin_sense(void)
+{
+    GPIOA->BSRR = 1UL << VIN_SENSE_EN;
+}
+
 bool board_init(void)
 {
     RCC->CR |= RCC_CR_HSION;
