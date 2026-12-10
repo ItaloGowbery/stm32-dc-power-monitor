@@ -45,7 +45,7 @@ monitor_kind monitor_integrate(energy_meter *meter, const monitor_frame *frame, 
     if (!had_sample || meter->total_uwh == UINT64_MAX) return MONITOR_SAMPLE;
     if (elapsed >= MAX_SAMPLE_AGE_MS) return MONITOR_GAP;
 
-    /* Valid INA219 readings bound P below 105 W and elapsed below 8 ms. */
+    /* INA219 range and permitted calibration bound P below 129 W and elapsed below 8 ms. */
     const uint32_t fraction = previous_power * elapsed + meter->remainder;
     const uint32_t whole = fraction / WH_DIVISOR;
     if (UINT64_MAX - meter->total_uwh <= whole) {

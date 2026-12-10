@@ -2,7 +2,7 @@
 
 Firmware para a Black Pill STM32F411CEU6 e a PCB de uma camada `4768b8b`. O código configura os periféricos por registradores com os cabeçalhos CMSIS. `PA3/VIN_SENSE_EN` começa em nível baixo e habilita o circuito que mede VIN após a inicialização. [Guia de hardware](../hardware/docs/Pinagem_e_Estados.md)
 
-O build padrão `0.2.0` usa o diagnóstico M2, com `PA8/LOAD_EN` em nível baixo durante toda a sessão. O build separado `0.4.0` usa o perfil `M4-BENCH`, com proteção, rearme, display e telemetria para ensaio supervisionado. O comando `make -C firmware test` compila os dois perfis e executa a validação em computador.
+O build padrão `0.2.0` usa o diagnóstico M2, com `PA8/LOAD_EN` em nível baixo durante toda a sessão. O build separado `0.5.0` usa o perfil `M5-BENCH`, com proteção, rearme, display, telemetria e suporte à calibração por placa. O comando `make -C firmware test` verifica os builds nominais e a ferramenta de calibração. [Procedimento de calibração](calibration/README.md)
 
 ## Ferramentas usadas na verificação
 
@@ -70,21 +70,21 @@ Para validar VIN no protótipo, mantenha o motor desconectado e use a fonte de b
 
 O ciclo de 1 s existe para diagnóstico com a carga desligada. A amostragem rápida tem um build separado nos procedimentos a seguir.
 
-## Controle e rearme de bancada · M4
+## Controle e rearme de bancada · M5
 
 ```powershell
 make -C firmware control
 ```
 
-O artefato do ensaio fica em `firmware/build/control/efuse-stm32.hex`. No boot, a UART identifica `phase=M4-BENCH`. Para gravar o ELF desse perfil, use `make -C firmware CONTROL=1 flash` durante o ensaio. O comando `make -C firmware flash` grava o perfil M2.
+O artefato nominal do ensaio fica em `firmware/build/control/efuse-stm32.hex`. No boot, a UART identifica `phase=M5-BENCH`. Para gravar o ELF desse perfil, use `make -C firmware CONTROL=1 flash` durante o ensaio. O comando `make -C firmware flash` grava o perfil M2.
 
 - Em repouso, `LOAD_EN` está em LOW. Para começar uma tentativa, o firmware exige VIN entre 11,4 e 13,2 V, PG baixo, uma amostra de corrente recente, inicialização do OLED em um único endereço ativo e um seletor estável. Só aceita SW2 após detectar o botão solto, pressionado e solto novamente.
 - Na partida, `LOAD_EN` pode ir a HIGH por comando manual. A janela provisória para PG é de 60 ms. Os limites de corrente e de VIN continuam ativos nessa janela. Em funcionamento, o firmware desarma por corrente no limite selecionado, VIN abaixo de 10,8 V ou acima de 13,2 V, perda de PG, mudança estável do seletor ou leitura inválida ou vencida. Após o corte, mantém a primeira causa até autorizar nova tentativa.
 - Os valores iniciais de 25 ms para o debounce, 50 ms em OFF antes de rearmar e 30 ms de qualificação de VIN são parâmetros de bancada. Antes de fechar a revisão, meça `EN_UVLO` abaixo de 0,45 V em JP15 e confira o tempo em OFF, a descarga da saída e o prazo para PG com a carga de teste.
 - A amostra tem período planejado de 4 ms. O SysTick verifica a proteção a cada 1 ms e derruba PA8 se a amostra atingir 8 ticks de idade. O IWDG funciona como supervisão adicional, com 100 ms nominais a 32 kHz. O tempo real de reset depende de LSI.
-- SW3 fechado seleciona 500 mA e SW3 aberto seleciona 1500 mA. O LED verde indica saída confirmada e o vermelho indica falha travada. A montagem inicial deixa o conjunto do buzzer (BZ1, Q3 e RBZ) sem solda e o firmware mantém PB10 em LOW. As escalas de VIN e do shunt usam valores nominais para conferência.
+- SW3 fechado seleciona 500 mA e SW3 aberto seleciona 1500 mA. O LED verde indica saída confirmada e o vermelho indica falha travada. A montagem inicial deixa o conjunto do buzzer (BZ1, Q3 e RBZ) sem solda e o firmware mantém PB10 em LOW. As escalas começam com os valores nominais. O build com `CALIBRATED=1` usa coeficientes locais de VIN, VOUT e corrente.
 
-Comece pelo perfil M2 com USB apenas. Depois, para medir o M4, mantenha o motor fora do circuito e use uma fonte limitada e carga de teste no laboratório. Registre TP1, TP7, TP8, TP2 e a corrente. A confirmação dos **10 ms** até o comando de corte, o comportamento físico de reset/IWDG e a partida do motor exigem medição no protótipo. Faça depuração com breakpoint com a carga desconectada. [Roteiro de bancada](../hardware/docs/Validacao_de_Bancada.md) · [Manual do STM32F411](https://www.st.com/en/microcontrollers-microprocessors/stm32f411/documentation.html) · [TPS25947](https://www.ti.com/lit/ds/symlink/tps25947.pdf)
+Comece pelo perfil M2 com USB apenas. Depois, no perfil de controle, mantenha o motor fora do circuito e use uma fonte limitada e carga de teste no laboratório. Registre TP1, TP7, TP8, TP2 e a corrente. A confirmação dos **10 ms** até o comando de corte, o comportamento físico de reset/IWDG e a partida do motor exigem medição no protótipo. Faça depuração com breakpoint com a carga desconectada. [Roteiro de bancada](../hardware/docs/Validacao_de_Bancada.md) · [Manual do STM32F411](https://www.st.com/en/microcontrollers-microprocessors/stm32f411/documentation.html) · [TPS25947](https://www.ti.com/lit/ds/symlink/tps25947.pdf)
 
 ## Display e energia
 
@@ -95,7 +95,7 @@ Comece pelo perfil M2 com USB apenas. Depois, para medir o M4, mantenha o motor 
 
 ## Telemetria CSV v1
 
-Capture a UART em 115200 bit/s, 8N1 a partir do reset. A linha `BOOT` registra as versões, a causa do reset e `cal=nominal`. Preserve o arquivo bruto para identificar cada sessão e importe a partir do cabeçalho CSV. O firmware produz amostras a cada 100 ms em condições normais e dá prioridade a eventos de transição, OLED e lacunas de aquisição.
+Capture a UART em 115200 bit/s, 8N1 a partir do reset. A linha `BOOT` registra as versões, a causa do reset e `cal=` com a indicação nominal ou o ID do perfil. Preserve o arquivo bruto para identificar cada sessão e importe a partir do cabeçalho CSV. O firmware produz amostras a cada 100 ms em condições normais e dá prioridade a eventos de transição, OLED e lacunas de aquisição.
 
 ```csv
 t_ms,kind,vin_mv,vout_mv,i_ma,p_mw,e_uwh,lim_ma,state,cause,valid,seq

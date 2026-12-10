@@ -10,7 +10,7 @@ Abra o arquivo de projeto no Altium Designer e mantenha a estrutura da pasta de 
 
 ## Integração do firmware
 
-O firmware usa C com acesso direto aos registradores. O build padrão M2 mantém a carga desligada e diagnostica o INA219, o ADC e a resposta do OLED. O perfil separado M4 para bancada inclui proteção, rearme manual, duas telas OLED, cálculo de potência e energia e telemetria CSV. A validação elétrica e temporal aguarda ensaio com a placa física. [Compilar e testar o firmware](firmware/README.md) · [Pinagem e estados](hardware/docs/Pinagem_e_Estados.md)
+O firmware usa C com acesso direto aos registradores. O build padrão M2 mantém a carga desligada e diagnostica o INA219, o ADC e a resposta do OLED. O perfil separado M5 para bancada inclui proteção, rearme manual, duas telas OLED, cálculo de potência e energia, telemetria CSV e calibração por placa. A validação elétrica e temporal aguarda ensaio com a placa física. [Compilar e testar o firmware](firmware/README.md) · [Calibração](firmware/calibration/README.md) · [Pinagem e estados](hardware/docs/Pinagem_e_Estados.md)
 
 ## Alunos
 

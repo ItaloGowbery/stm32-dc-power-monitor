@@ -1,6 +1,7 @@
 #include "acquisition.h"
 
 #include "board.h"
+#include "calibration.h"
 #include "stm32f411xe.h"
 
 enum {
@@ -72,6 +73,9 @@ acq_status analog_read(analog_sample *sample)
     }
     sample->vdda_mv = vdda;
     sample->vin_mv = (pin_tenth_mv(vin, vdda) * 1599U + 500U) / 1000U;
+#ifdef EFUSE_USE_CALIBRATION
+    sample->vin_mv = calibration_voltage((int32_t)sample->vin_mv, EFUSE_VIN_GAIN_PPM, EFUSE_VIN_OFFSET_MV);
+#endif
     sample->vout_mv = (pin_tenth_mv(vout, vdda) * 78U + 50U) / 100U;
     return ACQ_OK;
 }

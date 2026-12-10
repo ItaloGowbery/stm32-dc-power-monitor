@@ -1,4 +1,5 @@
 #include "board.h"
+#include "calibration.h"
 #include "diagnostics.h"
 #include "stm32f411xe.h"
 #ifdef EFUSE_CONTROL
@@ -53,7 +54,9 @@ static void write_boot_record(uint32_t reset_flags)
     if (write_text("BOOT fw=" EFUSE_FIRMWARE_VERSION " hw=" EFUSE_HARDWARE_REVISION
                    " phase=" EFUSE_PHASE " load=OFF reset=", start) && write_reset_causes(reset_flags, start) &&
 #ifdef EFUSE_CONTROL
-        write_text(" csv=1 cal=nominal", start) &&
+        write_text(" csv=1 cal=" EFUSE_CAL_ID, start) &&
+#elif defined(EFUSE_USE_CALIBRATION)
+        write_text(" cal=" EFUSE_CAL_ID, start) &&
 #endif
         write_text(" rcc_csr=0x", start) && write_text(value, start)) {
         (void)write_text("\r\n", start);

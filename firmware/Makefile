@@ -16,12 +16,23 @@ BUILD := build
 ifeq ($(CONTROL),1)
 BUILD := $(CONTROL_BUILD)
 endif
+ifeq ($(CALIBRATED),1)
+ifeq ($(CONTROL),1)
+BUILD := $(BUILD)-cal
+else
+BUILD := build/cal
+endif
+CAL_INPUT := calibration/local.h
+endif
 ELF := $(BUILD)/efuse-stm32.elf
 HEX := $(BUILD)/efuse-stm32.hex
 BIN := $(BUILD)/efuse-stm32.bin
 OBJECTS := $(addprefix $(BUILD)/,reset.o board.o boot.o i2c.o analog.o ina219.o diagnostics.o)
 ARCH := -mcpu=cortex-m4 -mthumb -mfloat-abi=soft
 CPPFLAGS := -DSTM32F411xE -Iinclude -isystem "$(CMSIS_CORE)" -isystem "$(CMSIS_DEVICE)"
+ifeq ($(CALIBRATED),1)
+CPPFLAGS += -DEFUSE_USE_CALIBRATION -Icalibration
+endif
 ifeq ($(CONTROL),1)
 CPPFLAGS += -DEFUSE_CONTROL -DEFUSE_OLED_ROWS=$(OLED_ROWS)
 OBJECTS += $(addprefix $(BUILD)/,control.o protection.o monitor.o oled.o number.o)
@@ -47,10 +58,10 @@ $(BUILD)/.dir:
 $(BUILD)/reset.o: startup/reset.S | $(BUILD)/.dir
 	$(CC) $(ARCH) -g3 -c $< -o $@
 
-$(BUILD)/board.o: board/board.c Makefile | $(BUILD)/.dir check-deps
+$(BUILD)/board.o: board/board.c Makefile $(CAL_INPUT) | $(BUILD)/.dir check-deps
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
-$(BUILD)/%.o: src/%.c Makefile | $(BUILD)/.dir check-deps
+$(BUILD)/%.o: src/%.c Makefile $(CAL_INPUT) | $(BUILD)/.dir check-deps
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
 $(ELF): $(OBJECTS) board/stm32f411xe.ld
@@ -64,7 +75,8 @@ $(BIN): $(ELF)
 	$(OBJCOPY) -O binary $< $@
 
 test: export EFUSE_TEST_CONTROL_BUILD := $(CONTROL_BUILD)
-test: $(BIN) control
+test:
+	$(MAKE) CONTROL=0 CALIBRATED=0 build control
 	$(PYTHON) -m unittest discover -s tests -v
 
 flash: $(ELF)

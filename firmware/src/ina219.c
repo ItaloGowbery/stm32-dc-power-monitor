@@ -1,6 +1,7 @@
 #include "acquisition.h"
 
 #include "board.h"
+#include "calibration.h"
 #include "i2c.h"
 
 enum {
@@ -77,12 +78,20 @@ static acq_status read_shunt(int32_t *current_ua)
     const int32_t raw = signed_count(shunt);
     if (raw <= -SHUNT_SATURATION_COUNTS || raw >= SHUNT_SATURATION_COUNTS) return ACQ_INVALID;
     *current_ua = raw * 200; /* 10 µV / 50 mΩ, independent of the CAL register. */
+#ifdef EFUSE_USE_CALIBRATION
+    *current_ua = calibration_apply(*current_ua, EFUSE_I_GAIN_PPM, EFUSE_I_OFFSET_UA);
+#endif
     return ACQ_OK;
 }
 
 static uint32_t bus_voltage_mv(uint16_t bus)
 {
+#ifdef EFUSE_USE_CALIBRATION
+    const uint32_t nominal = ((uint32_t)bus >> 3) * 4U;
+    return calibration_voltage((int32_t)nominal, EFUSE_VOUT_GAIN_PPM, 0);
+#else
     return ((uint32_t)bus >> 3) * 4U;
+#endif
 }
 
 acq_status ina219_poll(uint32_t *vout_mv, int32_t *current_ua)
