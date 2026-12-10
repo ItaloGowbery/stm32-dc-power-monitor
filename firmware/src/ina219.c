@@ -9,7 +9,8 @@ enum {
     REG_CAL = 5, CALIBRATION = 8192,
     CONFIG_IDLE = (1U << 13) | (2U << 11) | (3U << 7) | (3U << 3),
     CONFIG_SHUNT_AND_BUS = CONFIG_IDLE | 3U,
-    CNVR = 2U, OVF = 1U, CONVERSION_TIMEOUT_MS = 5, SHUNT_SATURATION_COUNTS = 16000
+    CNVR = 2U, OVF = 1U, CONVERSION_TIMEOUT_MS = 5, SHUNT_SATURATION_COUNTS = 16000,
+    SHUNT_LSB_UA = 200, CURRENT_LSB_UA = 100, CURRENT_AGREEMENT_UA = SHUNT_LSB_UA
 };
 
 static acq_status bus_status(i2c_result result)
@@ -77,11 +78,17 @@ static acq_status read_shunt(int32_t *current_ua)
     if (status != ACQ_OK) return status;
     const int32_t raw = signed_count(shunt);
     if (raw <= -SHUNT_SATURATION_COUNTS || raw >= SHUNT_SATURATION_COUNTS) return ACQ_INVALID;
-    *current_ua = raw * 200; /* 10 µV / 50 mΩ, independent of the CAL register. */
-#ifdef EFUSE_USE_CALIBRATION
-    *current_ua = calibration_apply(*current_ua, EFUSE_I_GAIN_PPM, EFUSE_I_OFFSET_UA);
-#endif
+    *current_ua = raw * SHUNT_LSB_UA; /* 10 µV / 50 mΩ. */
     return ACQ_OK;
+}
+
+static int32_t correct_current(int32_t nominal)
+{
+#ifdef EFUSE_USE_CALIBRATION
+    return calibration_apply(nominal, EFUSE_I_GAIN_PPM, EFUSE_I_OFFSET_UA);
+#else
+    return nominal;
+#endif
 }
 
 static uint32_t bus_voltage_mv(uint16_t bus)
@@ -94,13 +101,30 @@ static uint32_t bus_voltage_mv(uint16_t bus)
 #endif
 }
 
-acq_status ina219_poll(uint32_t *vout_mv, int32_t *current_ua)
+static acq_status audit_conversion(ina_audit audit, int32_t shunt_ua)
+{
+    if (audit == INA_AUDIT_NONE) return ACQ_OK;
+    uint16_t word;
+    const acq_status status = read_reg(audit == INA_AUDIT_CAL ? REG_CAL : REG_CURRENT, &word);
+    if (status != ACQ_OK) return status;
+    if (audit == INA_AUDIT_CAL) return word == CALIBRATION ? ACQ_OK : ACQ_CAL_CHANGED;
+
+    /* Equation 4 with CAL=8192 links the two signed codes in this triggered conversion. */
+    const int32_t error_ua = signed_count(word) * CURRENT_LSB_UA - shunt_ua;
+    return error_ua < -CURRENT_AGREEMENT_UA || error_ua > CURRENT_AGREEMENT_UA ? ACQ_INCONSISTENT : ACQ_OK;
+}
+
+acq_status ina219_poll(uint32_t *vout_mv, int32_t *current_ua, ina_audit audit)
 {
     uint16_t bus;
-    const acq_status status = conversion_status(&bus);
+    int32_t shunt_ua;
+    acq_status status = conversion_status(&bus);
+    if (status == ACQ_OK) status = read_shunt(&shunt_ua);
+    if (status == ACQ_OK) status = audit_conversion(audit, shunt_ua);
     if (status != ACQ_OK) return status;
     *vout_mv = bus_voltage_mv(bus);
-    return read_shunt(current_ua);
+    *current_ua = correct_current(shunt_ua);
+    return ACQ_OK;
 }
 
 acq_status ina219_read(ina_sample *sample)
@@ -124,7 +148,7 @@ acq_status ina219_read(ina_sample *sample)
     if (cal != CALIBRATION) return ACQ_INVALID;
 
     sample->vout_mv = bus_voltage_mv(bus);
-    sample->shunt_ua = shunt_ua;
-    sample->register_ua = signed_count(current) * 100;
+    sample->shunt_ua = correct_current(shunt_ua);
+    sample->register_ua = signed_count(current) * CURRENT_LSB_UA;
     return ACQ_OK;
 }

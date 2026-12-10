@@ -24,8 +24,10 @@ class AcquisitionModel(BootModel):
                  overflow=False, shunt=2500, bad_vref=False, stuck=False):
         super().__init__(binary)
         self.tick_addr = tick_addr
-        self.registers = {1: shunt & 0xFFFF, 2: (2950 << 3) | (2 if ready else 0) | int(overflow),
-                          4: (shunt * 2) & 0xFFFF}
+        self.registers = {1: shunt & 0xFFFF, 2: (2950 << 3) | (2 if ready else 0) | int(overflow)}
+        self.converted_shunt = shunt
+        self.converted_current = 0
+        self.current_error_counts = 0
         self.devices = ({0x40} if ina else set()) | ({oled} if oled else set())
         self.pointer = 0
         self.status = 0
@@ -81,7 +83,12 @@ class AcquisitionModel(BootModel):
                 if self.target == 0x40 and self.payload:
                     self.pointer = self.payload[0]
                     if len(self.payload) == 3:
-                        self.registers[self.pointer] = self.payload[1] << 8 | self.payload[2]
+                        word = self.payload[1] << 8 | self.payload[2]
+                        self.registers[self.pointer] = word
+                        if self.pointer == 0 and (word & 7) == 3:
+                            raw = self.registers[1]
+                            self.converted_shunt = raw - 65536 if raw & 0x8000 else raw
+                            self.converted_current = self.converted_shunt * self.registers.get(5, 0) // 4096
                 self.active = False
         elif address == SR1:
             self.status &= value
@@ -90,7 +97,12 @@ class AcquisitionModel(BootModel):
             self.target, self.reading = value >> 1, bool(value & 1)
             self.status = ADDR if self.target in self.devices else NACK
             if self.target == 0x40 and self.reading:
-                word = self.registers[self.pointer]
+                if self.pointer == 1:
+                    word = self.converted_shunt & 0xFFFF
+                elif self.pointer == 4:
+                    word = (self.converted_current + self.current_error_counts) & 0xFFFF
+                else:
+                    word = self.registers[self.pointer]
                 self.return_bytes = [word >> 8, word & 0xFF]
         elif address == DR and self.active:
             self.payload.append(value & 0xFF)

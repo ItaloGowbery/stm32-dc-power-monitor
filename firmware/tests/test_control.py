@@ -295,3 +295,44 @@ class ControlTests(unittest.TestCase):
         m.tick(25)
         self.assertFalse(m.output)
         self.assertIn('SENSOR', [event['cause'] for event in m.events()])
+
+    def test_lost_ina_calibration_trips_with_sensor_still_responding(self):
+        m = self.running()
+        self.assertEqual(m.registers[5], 8192)
+        m.registers[5] = 0
+        start = m.load(m.tick_addr)
+        m.tick(37)
+        self.assertFalse(m.output)
+        self.assertLessEqual(m.load_changes[-1][0] - start, 36)
+        m.pin(PG, False)
+        m.tick(150)
+        self.assertEqual(m.registers[5], 8192)
+        self.assertFalse(m.output)
+        self.assertEqual([row['cause'] for row in m.events() if row['cause'] in ('INA_CAL', 'SENSOR')],
+                         ['INA_CAL', 'SENSOR'])
+        m.arm()
+        self.assertTrue(m.output)
+
+    def test_signed_current_agreement_and_alternating_register_reads(self):
+        m = self.running()
+        initial = len(m.bus_log)
+        m.registers[1] = -2500 & 0xFFFF
+        m.current_error_counts = 2  # One shunt LSB, within the comparison tolerance.
+        m.tick(100)
+        self.assertTrue(m.output)
+        self.assertTrue(any(row['i_ma'] == '-500' for row in m.records()))
+        audits = [(tick, data[0]) for tick, (target, read, data) in m.bus_log[initial:]
+                  if target == 0x40 and not read and data in ((4,), (5,))]
+        self.assertGreaterEqual(len(audits), 5)
+        for (prev_tick, prev_reg), (tick, reg) in zip(audits, audits[1:]):
+            self.assertEqual(tick - prev_tick, 16)
+            self.assertNotEqual(reg, prev_reg)
+
+        m.current_error_counts = 3
+        m.tick(36)
+        self.assertFalse(m.output)
+        m.tick(15)
+        aux = [row for row in m.events() if row['cause'] == 'INA_MISMATCH']
+        self.assertEqual(len(aux), 1)
+        self.assertEqual((aux[0]['valid'], aux[0]['i_ma']), ('1', ''))
+        self.assertTrue(any(row['state'] == 'TRIP' and row['cause'] == 'SENSOR' for row in m.events()))

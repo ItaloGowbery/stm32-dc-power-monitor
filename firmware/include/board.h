@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 #ifdef EFUSE_CONTROL
-#define EFUSE_FIRMWARE_VERSION "0.5.0"
+#define EFUSE_FIRMWARE_VERSION "0.5.1"
 #define EFUSE_PHASE "M5-BENCH"
 #elif defined(EFUSE_USE_CALIBRATION)
 #define EFUSE_FIRMWARE_VERSION "0.5.0"

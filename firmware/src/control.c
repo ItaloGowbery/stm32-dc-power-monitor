@@ -10,7 +10,7 @@
 
 enum {
     SAMPLE_PERIOD_MS = 4, INA_SETTLE_TICKS = 2, INA_POLL_LIMIT_MS = 5,
-    CONFIG_RETRY_MS = 100, UI_PERIOD_MS = 250,
+    CONFIG_RETRY_MS = 100, UI_PERIOD_MS = 250, INA_AUDIT_PERIOD_SAMPLES = 4,
     PIN_MENU = 1, PIN_REARM = 0, PIN_SELECTOR = 1, PIN_PG = 13
 };
 
@@ -26,6 +26,8 @@ static bool menu_was_released;
 static energy_meter energy;
 static bool configured, conversion_pending;
 static uint32_t triggered_at, last_config, last_display, last_feed;
+static unsigned samples_until_audit;
+static ina_audit next_audit;
 
 static monitor_frame frame_at(uint32_t now)
 {
@@ -130,7 +132,11 @@ static bool acquisition(uint32_t now)
         if (now - last_config >= CONFIG_RETRY_MS) {
             last_config = now;
             configured = ina219_configure() == ACQ_OK;
-            if (configured) return false;
+            if (configured) {
+                samples_until_audit = 0;
+                next_audit = INA_AUDIT_CAL;
+                return false;
+            }
         }
         if (now - last_display < SAMPLE_PERIOD_MS) return false;
         analog_sample adc = {0};
@@ -150,14 +156,25 @@ static bool acquisition(uint32_t now)
         if (age < INA_SETTLE_TICKS) return false;
         uint32_t vout = 0;
         int32_t current_ua = 0;
-        const acq_status status = ina219_poll(&vout, &current_ua);
+        const ina_audit audit = samples_until_audit == 0U ? next_audit : INA_AUDIT_NONE;
+        const acq_status status = ina219_poll(&vout, &current_ua, audit);
         if (status == ACQ_PENDING && board_millis() - triggered_at < INA_POLL_LIMIT_MS) return false;
         analog_sample adc = {0};
         const bool vin_ok = analog_read(&adc) == ACQ_OK;
         const unsigned valid = (vin_ok ? MONITOR_VIN : 0U) | (status == ACQ_OK ? MONITOR_LOAD : 0U);
         publish(triggered_at, adc.vin_mv, vout, current_ua, valid);
         conversion_pending = false;
-        if (status == ACQ_OK) return false;
+        if (status == ACQ_OK) {
+            if (audit != INA_AUDIT_NONE) {
+                samples_until_audit = INA_AUDIT_PERIOD_SAMPLES - 1U;
+                next_audit = audit == INA_AUDIT_CAL ? INA_AUDIT_CURRENT : INA_AUDIT_CAL;
+            } else {
+                --samples_until_audit;
+            }
+            return false;
+        }
+        if (status == ACQ_CAL_CHANGED) record_notice(MONITOR_INA_CAL);
+        if (status == ACQ_INCONSISTENT) record_notice(MONITOR_INA_MISMATCH);
     }
 
     configured = false;

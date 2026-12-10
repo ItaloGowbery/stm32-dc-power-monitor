@@ -8,7 +8,9 @@ enum { WH_DIVISOR = 3600, EVENT_CAPACITY = 8, CSV_PERIOD_MS = 100 };
 
 static const char *const states[] = {"INIT", "READY", "START", "ON", "TRIP"};
 static const char *const reasons[] = {"NONE", "SENSOR", "OC", "UV", "OV", "PG_TIMEOUT", "PG_LOST", "SELECT"};
-static const char *const notices[] = {"", "", "RESET", "GAP", "OLED_LOST", "OLED_OK", "ENERGY_MAX"};
+static const char *const notices[] = {
+    "", "", "RESET", "GAP", "OLED_LOST", "OLED_OK", "ENERGY_MAX", "INA_CAL", "INA_MISMATCH"
+};
 
 typedef struct {
     monitor_frame frame;
