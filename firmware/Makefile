@@ -1,15 +1,20 @@
 CROSS_COMPILE ?= arm-none-eabi-
 PYTHON ?= python
 OPENOCD ?= openocd
+OLED_ROWS ?= 64
 CMSIS_CORE ?=
 CMSIS_DEVICE ?=
 
 CC := $(CROSS_COMPILE)gcc
 OBJCOPY := $(CROSS_COMPILE)objcopy
 SIZE := $(CROSS_COMPILE)size
+CONTROL_BUILD := build/control
+ifneq ($(OLED_ROWS),64)
+CONTROL_BUILD := build/control-$(OLED_ROWS)
+endif
 BUILD := build
 ifeq ($(CONTROL),1)
-BUILD := build/control
+BUILD := $(CONTROL_BUILD)
 endif
 ELF := $(BUILD)/efuse-stm32.elf
 HEX := $(BUILD)/efuse-stm32.hex
@@ -18,11 +23,12 @@ OBJECTS := $(addprefix $(BUILD)/,reset.o board.o boot.o i2c.o analog.o ina219.o 
 ARCH := -mcpu=cortex-m4 -mthumb -mfloat-abi=soft
 CPPFLAGS := -DSTM32F411xE -Iinclude -isystem "$(CMSIS_CORE)" -isystem "$(CMSIS_DEVICE)"
 ifeq ($(CONTROL),1)
-CPPFLAGS += -DEFUSE_CONTROL
-OBJECTS += $(addprefix $(BUILD)/,control.o protection.o)
+CPPFLAGS += -DEFUSE_CONTROL -DEFUSE_OLED_ROWS=$(OLED_ROWS)
+OBJECTS += $(addprefix $(BUILD)/,control.o protection.o monitor.o oled.o number.o)
 endif
 CFLAGS := $(ARCH) -std=c11 -Os -g3 -Wall -Wextra -Werror -Wconversion \
-  -ffreestanding -ffunction-sections -fdata-sections -MMD -MP
+  -ffreestanding -ffunction-sections -fdata-sections -MMD -MP \
+  -fno-if-conversion -fno-if-conversion2
 LDFLAGS := $(ARCH) -nostdlib -Wl,--gc-sections,-Map=$(BUILD)/efuse-stm32.map -T board/stm32f411xe.ld
 
 .PHONY: all build control check-deps test flash debug
@@ -41,14 +47,14 @@ $(BUILD)/.dir:
 $(BUILD)/reset.o: startup/reset.S | $(BUILD)/.dir
 	$(CC) $(ARCH) -g3 -c $< -o $@
 
-$(BUILD)/board.o: board/board.c | $(BUILD)/.dir check-deps
+$(BUILD)/board.o: board/board.c Makefile | $(BUILD)/.dir check-deps
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
-$(BUILD)/%.o: src/%.c | $(BUILD)/.dir check-deps
+$(BUILD)/%.o: src/%.c Makefile | $(BUILD)/.dir check-deps
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
 $(ELF): $(OBJECTS) board/stm32f411xe.ld
-	$(CC) $(LDFLAGS) $(OBJECTS) -o $@
+	$(CC) $(LDFLAGS) $(OBJECTS) -lgcc -o $@
 	$(SIZE) $@
 
 $(HEX): $(ELF)
@@ -57,6 +63,7 @@ $(HEX): $(ELF)
 $(BIN): $(ELF)
 	$(OBJCOPY) -O binary $< $@
 
+test: export EFUSE_TEST_CONTROL_BUILD := $(CONTROL_BUILD)
 test: $(BIN) control
 	$(PYTHON) -m unittest discover -s tests -v
 

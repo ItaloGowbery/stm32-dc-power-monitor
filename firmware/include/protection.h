@@ -7,6 +7,7 @@
 typedef enum { POWER_INIT, POWER_READY, POWER_START, POWER_ON, POWER_TRIP } power_state;
 typedef enum { TRIP_NONE, TRIP_SENSOR, TRIP_OC, TRIP_UV, TRIP_OV, TRIP_PG_TIMEOUT,
                TRIP_PG_LOST, TRIP_SELECT } trip_reason;
+enum { MAX_SAMPLE_AGE_MS = 8, DEBOUNCE_MS = 25 };
 
 typedef struct {
     uint32_t at_ms, vin_mv;
@@ -33,5 +34,6 @@ void protection_tick(protection *p, uint32_t now, const power_reading *reading,
                      bool pg, bool rearm_pressed, bool select_low, bool oled_present);
 bool protection_load_enabled(const protection *p);
 bool protection_reading_fresh(const power_reading *reading, uint32_t now);
+bool protection_debounce(debounced_input *input, bool raw, uint32_t now);
 
 #endif

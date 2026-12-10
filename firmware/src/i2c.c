@@ -6,6 +6,10 @@
 enum { PCLK_MHZ = 16, STANDARD_RATE_DIVISOR = 80, TRANSFER_TIMEOUT_MS = 3 };
 #define ERROR_FLAGS (I2C_SR1_AF | I2C_SR1_ARLO | I2C_SR1_OVR | I2C_SR1_TIMEOUT)
 
+typedef struct {
+    uint32_t start, timeout_ms;
+} transfer_window;
+
 static void configure_peripheral(void)
 {
     I2C1->CR1 = I2C_CR1_SWRST;
@@ -30,14 +34,14 @@ void i2c_init(void)
     configure_peripheral();
 }
 
-static bool within(uint32_t start)
+static bool within(transfer_window window)
 {
-    return (board_millis() - start) < TRANSFER_TIMEOUT_MS;
+    return (board_millis() - window.start) < window.timeout_ms;
 }
 
-static bool wait_idle(uint32_t start)
+static bool wait_idle(transfer_window window)
 {
-    while (within(start)) {
+    while (within(window)) {
         if ((I2C1->SR2 & I2C_SR2_BUSY) == 0U && (I2C1->CR1 & I2C_CR1_STOP) == 0U) {
             return true;
         }
@@ -45,9 +49,9 @@ static bool wait_idle(uint32_t start)
     return false;
 }
 
-static i2c_result wait_for_flag(uint32_t flag, uint32_t start)
+static i2c_result wait_for_flag(uint32_t flag, transfer_window window)
 {
-    while (within(start)) {
+    while (within(window)) {
         const uint32_t sr = I2C1->SR1;
         if ((sr & (I2C_SR1_ARLO | I2C_SR1_OVR | I2C_SR1_TIMEOUT)) != 0U) {
             return I2C_BUS_ERROR;
@@ -66,18 +70,18 @@ static i2c_result wait_for_flag(uint32_t flag, uint32_t start)
     return I2C_TIMEOUT;
 }
 
-static i2c_result address_target(uint8_t address_byte, uint32_t start)
+static i2c_result address_target(uint8_t address_byte, transfer_window window)
 {
-    if (!wait_idle(start)) {
+    if (!wait_idle(window)) {
         return I2C_TIMEOUT;
     }
     I2C1->CR1 |= I2C_CR1_START;
-    i2c_result result = wait_for_flag(I2C_SR1_SB, start);
+    i2c_result result = wait_for_flag(I2C_SR1_SB, window);
     if (result != I2C_OK) {
         return result;
     }
     I2C1->DR = address_byte;
-    return wait_for_flag(I2C_SR1_ADDR, start);
+    return wait_for_flag(I2C_SR1_ADDR, window);
 }
 
 static void clear_addr(void)
@@ -86,7 +90,7 @@ static void clear_addr(void)
     (void)I2C1->SR2;
 }
 
-static i2c_result finish(i2c_result result, uint32_t start)
+static i2c_result finish(i2c_result result, transfer_window window)
 {
     if (result != I2C_OK) {
         if ((I2C1->SR2 & I2C_SR2_MSL) != 0U && (I2C1->SR1 & I2C_SR1_ARLO) == 0U) {
@@ -94,7 +98,7 @@ static i2c_result finish(i2c_result result, uint32_t start)
         }
         I2C1->SR1 = (uint16_t)~(ERROR_FLAGS | I2C_SR1_BERR);
     }
-    if (!wait_idle(start)) {
+    if (!wait_idle(window)) {
         /* Release/reset our controller. A target holding a line still needs bench diagnosis. */
         configure_peripheral();
         return I2C_TIMEOUT;
@@ -103,45 +107,50 @@ static i2c_result finish(i2c_result result, uint32_t start)
     return result;
 }
 
-i2c_result i2c_write(uint8_t address, const uint8_t *bytes, size_t length)
+i2c_result i2c_write_bounded(uint8_t address, const uint8_t *bytes, size_t length, uint32_t timeout_ms)
 {
-    const uint32_t start = board_millis();
-    i2c_result result = address_target((uint8_t)(address << 1), start);
+    const transfer_window window = {board_millis(), timeout_ms};
+    i2c_result result = address_target((uint8_t)(address << 1), window);
     if (result == I2C_OK) {
         clear_addr();
         for (size_t i = 0; i < length && result == I2C_OK; ++i) {
-            result = wait_for_flag(I2C_SR1_TXE, start);
+            result = wait_for_flag(I2C_SR1_TXE, window);
             if (result == I2C_OK) {
                 I2C1->DR = bytes[i];
             }
         }
         if (result == I2C_OK && length != 0U) {
-            result = wait_for_flag(I2C_SR1_BTF, start);
+            result = wait_for_flag(I2C_SR1_BTF, window);
         }
         if (result == I2C_OK) {
             I2C1->CR1 |= I2C_CR1_STOP;
         }
     }
-    return finish(result, start);
+    return finish(result, window);
+}
+
+i2c_result i2c_write(uint8_t address, const uint8_t *bytes, size_t length)
+{
+    return i2c_write_bounded(address, bytes, length, TRANSFER_TIMEOUT_MS);
 }
 
 i2c_result i2c_read_word(uint8_t address, uint16_t *value)
 {
-    const uint32_t start = board_millis();
+    const transfer_window window = {board_millis(), TRANSFER_TIMEOUT_MS};
     /* Two-byte RM0383 EV6_1 sequence: the POS bit moves the NACK to byte 2. */
-    i2c_result result = address_target((uint8_t)(((unsigned)address << 1) | 1U), start);
+    i2c_result result = address_target((uint8_t)(((unsigned)address << 1) | 1U), window);
     uint16_t word = 0;
     if (result == I2C_OK) {
         I2C1->CR1 = (I2C1->CR1 & ~I2C_CR1_ACK) | I2C_CR1_POS;
         clear_addr();
-        result = wait_for_flag(I2C_SR1_BTF, start);
+        result = wait_for_flag(I2C_SR1_BTF, window);
         if (result == I2C_OK) {
             I2C1->CR1 |= I2C_CR1_STOP;
             word = (uint16_t)(I2C1->DR << 8);
             word |= (uint16_t)I2C1->DR;
         }
     }
-    result = finish(result, start);
+    result = finish(result, window);
     if (result == I2C_OK) {
         *value = word;
     }

@@ -52,6 +52,9 @@ static void write_boot_record(uint32_t reset_flags)
 
     if (write_text("BOOT fw=" EFUSE_FIRMWARE_VERSION " hw=" EFUSE_HARDWARE_REVISION
                    " phase=" EFUSE_PHASE " load=OFF reset=", start) && write_reset_causes(reset_flags, start) &&
+#ifdef EFUSE_CONTROL
+        write_text(" csv=1 cal=nominal", start) &&
+#endif
         write_text(" rcc_csr=0x", start) && write_text(value, start)) {
         (void)write_text("\r\n", start);
     }
@@ -65,8 +68,9 @@ int main(void)
 #ifdef EFUSE_CONTROL
         if (control_init()) {
             for (;;) {
+                const uint32_t before = board_millis();
                 control_foreground();
-                board_idle();
+                if (board_millis() == before) board_idle();
             }
         }
 #else

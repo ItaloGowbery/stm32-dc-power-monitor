@@ -22,6 +22,6 @@ acq_status analog_read(analog_sample *sample);
 acq_status ina219_configure(void);
 acq_status ina219_read(ina_sample *sample);
 acq_status ina219_trigger(void);
-acq_status ina219_poll_current(int32_t *current_ua);
+acq_status ina219_poll(uint32_t *vout_mv, int32_t *current_ua);
 
 #endif

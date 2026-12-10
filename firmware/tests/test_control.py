@@ -1,3 +1,6 @@
+import csv
+import io
+import os
 import re
 import unittest
 from pathlib import Path
@@ -5,7 +8,7 @@ from pathlib import Path
 from unicorn.arm_const import UC_ARM_REG_LR, UC_ARM_REG_PC
 
 from test_acquisition import AcquisitionModel
-from test_boot import FLASH, GPIOA, GPIOB, RCC
+from test_boot import FLASH, GPIOA, GPIOB, RCC, USART1
 
 
 IWDG = 0x40003000
@@ -13,6 +16,8 @@ LOAD = 1 << 8
 REARM = 1 << 0
 SELECT = 1 << 1
 PG = 1 << 13
+MENU = 1 << 1
+DISPLAY_STARTUP = 1220
 
 
 class ControlModel(AcquisitionModel):
@@ -24,7 +29,9 @@ class ControlModel(AcquisitionModel):
         self.lsi_available = lsi
         self.inputs = (0 if selector_low else SELECT) | (0 if held else REARM)
         self.store(GPIOB + 0x10, self.inputs)
+        self.store(GPIOA + 0x10, MENU)
         self.load_changes = []
+        self.bus_log = []
         self.run()
 
     def read_mmio(self, cpu, access, address, size, value, user_data):
@@ -34,7 +41,10 @@ class ControlModel(AcquisitionModel):
 
     def record_write(self, cpu, access, address, size, value, user_data):
         before = self.latch[GPIOA] & LOAD
+        transactions = len(self.transactions)
         super().record_write(cpu, access, address, size, value, user_data)
+        if len(self.transactions) != transactions:
+            self.bus_log.append((self.load(self.tick_addr), self.transactions[-1]))
         for gpio in (GPIOA, GPIOB):
             if address == gpio + 0x18:
                 self.store(gpio + 0x14, self.latch[gpio])
@@ -76,12 +86,30 @@ class ControlModel(AcquisitionModel):
     def log(self):
         return self.transmitted.decode('ascii')
 
+    def records(self):
+        complete = self.log[:self.log.rfind('\n') + 1]
+        return list(csv.DictReader(io.StringIO(complete[complete.find('\n') + 1:])))
+
+    def events(self):
+        return [row for row in self.records() if row['kind'] == 'EVENT']
+
+    def glyph_columns(self, page, col, count):
+        ram = [None] * 128
+        for address, read, data in self.transactions:
+            if address not in (0x3C, 0x3D) or read or len(data) != 11 or data[1] != (0xB0 | page):
+                continue
+            start = (data[5] & 15) << 4 | data[3]
+            ram[start:start+4] = data[7:]
+        return ram[col:col+count]
+
 
 class ControlTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.binary = Path('build/control/efuse-stm32.bin').read_bytes()
-        map_text = Path('build/control/efuse-stm32.map').read_text(encoding='utf-8')
+        build = Path(os.environ.get('EFUSE_TEST_CONTROL_BUILD', 'build/control'))
+        cls.binary = (build / 'efuse-stm32.bin').read_bytes()
+        map_text = (build / 'efuse-stm32.map').read_text(encoding='utf-8')
+        cls.rows = 32 if build.name == 'control-32' else 64
         cls.tick_addr = int(re.search(r'\.bss\.milliseconds\s+(0x[0-9a-f]+)', map_text)[1], 16)
 
     def model(self, **options):
@@ -89,7 +117,7 @@ class ControlTests(unittest.TestCase):
 
     def running(self, **options):
         m = self.model(**options)
-        m.tick(80)
+        m.tick(DISPLAY_STARTUP)
         self.assertFalse(m.output)
         m.arm()
         self.assertTrue(m.output, m.log)
@@ -100,7 +128,7 @@ class ControlTests(unittest.TestCase):
 
     def test_held_button_requires_new_press_and_release(self):
         m = self.model(held=True)
-        m.tick(100)
+        m.tick(DISPLAY_STARTUP)
         self.assertFalse(m.output)
         m.pin(REARM, True)
         m.tick(40)
@@ -125,25 +153,25 @@ class ControlTests(unittest.TestCase):
                 m.pin(PG, False)
                 m.tick(130)
                 self.assertFalse(m.output)
-                self.assertIn('cause=OC', m.log)
+                self.assertIn('OC', [event['cause'] for event in m.events()])
                 m.arm()
                 self.assertTrue(m.output, m.log)
 
     def test_pg_never_arrives_or_disappears(self):
         m = self.model()
-        m.tick(80)
+        m.tick(DISPLAY_STARTUP)
         m.arm()
         self.assertTrue(m.output, m.log)
         m.tick(70)
         self.assertFalse(m.output)
-        self.assertIn('cause=PG_TIMEOUT', m.log)
+        self.assertIn('PG_TIMEOUT', [event['cause'] for event in m.events()])
 
         m = self.running()
         m.pin(PG, False)
         m.tick(1)
         self.assertFalse(m.output)
         m.tick(15)
-        self.assertIn('cause=PG_LOST', m.log)
+        self.assertIn('PG_LOST', [event['cause'] for event in m.events()])
 
     def test_stale_data_cuts_in_isr_if_foreground_stops(self):
         m = self.running()
@@ -154,7 +182,7 @@ class ControlTests(unittest.TestCase):
         self.assertFalse(m.output)
         self.assertEqual(m.writes.count((IWDG, 0xAAAA)), feed_count)
         m.tick(15)
-        self.assertIn('cause=SENSOR', m.log)
+        self.assertIn('SENSOR', [event['cause'] for event in m.events()])
 
     def test_voltage_recovery_and_selector_change(self):
         m = self.running()
@@ -164,7 +192,7 @@ class ControlTests(unittest.TestCase):
         self.assertFalse(m.output)
         m.adc_value[2] = 865  # > 10.8 V but < 11.4 V.
         m.tick(120)
-        self.assertIn('cause=UV', m.log)
+        self.assertIn('UV', [event['cause'] for event in m.events()])
         m.arm()
         self.assertFalse(m.output)
         m.adc_value[2] = 931
@@ -177,7 +205,7 @@ class ControlTests(unittest.TestCase):
         m.pin(SELECT, False)
         m.tick(30)
         self.assertFalse(m.output)
-        self.assertIn('cause=SELECT', m.log)
+        self.assertIn('SELECT', [event['cause'] for event in m.events()])
 
     def test_display_or_watchdog_unavailable_blocks_arming(self):
         for options in ({'oled': None}, {'lsi': False}):
@@ -193,7 +221,7 @@ class ControlTests(unittest.TestCase):
         m.adc_value[2] = 1040  # > 13.2 V at the nominal divider.
         m.tick(20)
         self.assertFalse(m.output)
-        self.assertIn('cause=OV', m.log)
+        self.assertIn('OV', [event['cause'] for event in m.events()])
         m.adc_value[2] = 931
         m.tick(130)
         m.arm()
@@ -202,3 +230,68 @@ class ControlTests(unittest.TestCase):
         m.tick(50)
         m.arm()
         self.assertTrue(m.output)
+
+    def test_display_protocol_menu_and_trip_during_serial_block(self):
+        m = self.running(oled=0x3D)
+        self.assertIn((0x3D, False, (0, 0xAF)), m.transactions)
+        display_writes = [(tick, data) for tick, (target, _, data) in m.bus_log if target == 0x3D and data]
+        self.assertTrue(any(data[4:6] == (0xA8, self.rows - 1) for _, data in display_writes))
+        self.assertEqual({data[1] & 15 for _, data in display_writes if len(data) == 11},
+                         set(range(self.rows // 8)))
+        trigger_ticks = {tick for tick, (target, _, data) in m.bus_log if target == 0x40 and data == (0, 0x31, 0x9b)}
+        self.assertTrue(all(tick in trigger_ticks and len(data) <= 11 for tick, data in display_writes))
+        self.assertEqual(m.glyph_columns(1, 0, 5), [0x1F, 0x20, 0x40, 0x20, 0x1F])  # V
+        m.store(GPIOA + 0x10, 0)
+        m.tick(29)
+        m.store(GPIOA + 0x10, MENU)
+        m.tick(130)
+        self.assertTrue(m.output, 'MENU must have no control over PA8')
+        self.assertEqual(m.glyph_columns(1, 0, 5), [0x7F, 0x49, 0x49, 0x49, 0x41])  # E
+        m.store(USART1, 0)
+        m.registers[1] = 7500
+        start = m.load(m.tick_addr)
+        m.tick(8)
+        self.assertFalse(m.output)
+        self.assertLessEqual(m.load_changes[-1][0] - start, 8)
+        m.store(USART1, 0xC0)
+        m.tick(80)
+        self.assertEqual(m.glyph_columns(0, 0, 5), [1, 1, 0x7F, 1, 1])  # T
+        self.assertIn('OC', [event['cause'] for event in m.events()])
+
+    def test_csv_power_energy_and_measurement_gap(self):
+        m = self.running()
+        m.registers[1] = 2500
+        m.tick(370)
+        samples = [row for row in m.records() if row['i_ma'] == '500' and row['kind'] == 'SAMPLE']
+        self.assertGreaterEqual(len(samples), 3)
+        self.assertEqual(samples[-1]['vout_mv'], '11800')
+        self.assertEqual(samples[-1]['p_mw'], '5900')
+        elapsed = int(samples[-1]['t_ms']) - int(samples[0]['t_ms'])
+        delta = int(samples[-1]['e_uwh']) - int(samples[0]['e_uwh'])
+        self.assertLessEqual(abs(delta - 5900 * elapsed / 3600), 2)
+        m.registers[1] = -1250 & 0xFFFF
+        m.tick(120)
+        reverse = [row for row in m.records() if row['p_mw'] == '-2950']
+        self.assertTrue(reverse)
+        m.tick(100)
+        self.assertEqual(reverse[0]['e_uwh'], m.records()[-1]['e_uwh'])
+        m.registers[2] |= 1  # INA219 overflow
+        m.tick(110)
+        self.assertFalse(m.output)
+        self.assertIn('GAP', [event['cause'] for event in m.events()])
+        self.assertTrue(any(row['cause'] == 'SENSOR' and row['valid'] == '1' and
+                            row['vout_mv'] == '' for row in m.events()))
+
+    def test_oled_nack_warns_and_ina219_remains_active(self):
+        m = self.running()
+        m.devices.remove(0x3C)
+        m.store(GPIOA + 0x10, 0)
+        m.tick(30)
+        m.store(GPIOA + 0x10, MENU)
+        m.tick(100)
+        self.assertTrue(m.output)
+        self.assertIn('OLED_LOST', [event['cause'] for event in m.events()])
+        m.devices.remove(0x40)
+        m.tick(25)
+        self.assertFalse(m.output)
+        self.assertIn('SENSOR', [event['cause'] for event in m.events()])

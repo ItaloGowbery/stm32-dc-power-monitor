@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from unicorn import UC_ARCH_ARM, UC_HOOK_CODE, UC_HOOK_MEM_WRITE, UC_MODE_MCLASS, UC_MODE_THUMB, Uc
-from unicorn.arm_const import UC_ARM_REG_SP, UC_ARM_REG_XPSR
+from unicorn.arm_const import UC_ARM_REG_SP, UC_ARM_REG_XPSR, UC_CPU_ARM_CORTEX_M4
 
 
 FLASH = 0x08000000
@@ -23,6 +23,7 @@ class BootModel:
 
     def __init__(self, binary, flags=0, hsi_ready=True, latch_high=False):
         self.cpu = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
+        self.cpu.ctl_set_cpu_model(UC_CPU_ARM_CORTEX_M4)
         self.cpu.mem_map(FLASH, 0x80000)
         self.cpu.mem_map(RAM, 0x20000)
         self.cpu.mem_map(0x40000000, 0x24000)
@@ -36,7 +37,7 @@ class BootModel:
         self.writes = []
         self.transmitted = bytearray()
         self.idle = False
-        self.cpu.hook_add(UC_HOOK_MEM_WRITE, self.record_write)
+        self.cpu.hook_add(UC_HOOK_MEM_WRITE, self.record_write, begin=0x40000000, end=0x40023FFF)
         self.cpu.hook_add(UC_HOOK_CODE, self.stop_at_idle)
 
     def store(self, addr, value):

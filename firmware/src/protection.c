@@ -1,12 +1,12 @@
 #include "protection.h"
 
 enum {
-    DEBOUNCE_MS = 25, OFF_DWELL_MS = 50, VIN_QUALIFY_MS = 30, START_WINDOW_MS = 60,
-    MAX_SAMPLE_AGE_MS = 8, VIN_TRIP_MV = 10800, VIN_REARM_MV = 11400, VIN_MAX_MV = 13200,
+    OFF_DWELL_MS = 50, VIN_QUALIFY_MS = 30, START_WINDOW_MS = 60,
+    VIN_TRIP_MV = 10800, VIN_REARM_MV = 11400, VIN_MAX_MV = 13200,
     LIMIT_LOW_UA = 500000, LIMIT_HIGH_UA = 1500000
 };
 
-static bool debounce(debounced_input *input, bool raw, uint32_t now)
+bool protection_debounce(debounced_input *input, bool raw, uint32_t now)
 {
     if (!input->seen || input->candidate != raw) {
         input->seen = true;
@@ -77,8 +77,8 @@ static trip_reason active_fault(const protection *p, uint32_t now, const power_r
 void protection_tick(protection *p, uint32_t now, const power_reading *reading,
                      bool pg, bool rearm_pressed, bool select_low, bool oled_present)
 {
-    const bool rearm_changed = debounce(&p->rearm, rearm_pressed, now);
-    (void)debounce(&p->selector, select_low, now);
+    const bool rearm_changed = protection_debounce(&p->rearm, rearm_pressed, now);
+    (void)protection_debounce(&p->selector, select_low, now);
     const int32_t selected_limit = p->selector.stable ? LIMIT_LOW_UA : LIMIT_HIGH_UA;
 
     if (protection_load_enabled(p)) {

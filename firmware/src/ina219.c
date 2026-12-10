@@ -80,11 +80,18 @@ static acq_status read_shunt(int32_t *current_ua)
     return ACQ_OK;
 }
 
-acq_status ina219_poll_current(int32_t *current_ua)
+static uint32_t bus_voltage_mv(uint16_t bus)
+{
+    return ((uint32_t)bus >> 3) * 4U;
+}
+
+acq_status ina219_poll(uint32_t *vout_mv, int32_t *current_ua)
 {
     uint16_t bus;
     const acq_status status = conversion_status(&bus);
-    return status == ACQ_OK ? read_shunt(current_ua) : status;
+    if (status != ACQ_OK) return status;
+    *vout_mv = bus_voltage_mv(bus);
+    return read_shunt(current_ua);
 }
 
 acq_status ina219_read(ina_sample *sample)
@@ -107,7 +114,7 @@ acq_status ina219_read(ina_sample *sample)
     if ((board_millis() - start) >= 8U) return ACQ_TIMEOUT;
     if (cal != CALIBRATION) return ACQ_INVALID;
 
-    sample->vout_mv = ((uint32_t)bus >> 3) * 4U;
+    sample->vout_mv = bus_voltage_mv(bus);
     sample->shunt_ua = shunt_ua;
     sample->register_ua = signed_count(current) * 100;
     return ACQ_OK;

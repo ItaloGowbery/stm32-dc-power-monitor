@@ -44,7 +44,7 @@ class AcquisitionModel(BootModel):
         self.count_poll_ticks = True
         self.cpu.mem_map(VREF_CAL & ~0xFFF, 0x1000)
         self.cpu.mem_write(VREF_CAL, struct.pack('<H', 1500))
-        self.cpu.hook_add(UC_HOOK_MEM_READ, self.read_mmio)
+        self.cpu.hook_add(UC_HOOK_MEM_READ, self.read_mmio, begin=0x40000000, end=0x40023FFF)
 
     def read_mmio(self, cpu, access, address, size, value, user_data):
         if address == CR1:

@@ -28,6 +28,12 @@ Use sonda diferencial ou instrumento isolado para medir diretamente entre os ter
 3. **Meça com o módulo e o cabo finais.** Use pontas de osciloscópio em 10× com aterramento curto. Capture SCL em TP5 e SDA em TP6 durante uma leitura do INA219 e uma escrita no OLED. Confira também os dois sinais no conector do módulo. Em uma alimentação de 3,3 V, meça de 0,99 V a 2,31 V na subida e no sentido inverso na descida. Confira os limites de 300 ns e nível baixo de até 0,4 V, incluindo o ACK de cada dispositivo. Entre ajustes dos resistores, retire a alimentação. Registre as formas de onda e os valores montados. [Valores de referência](Pinagem_e_Estados.md#barramento-compartilhado-entre-ina219-e-oled)
 4. **Confira o desarme com tráfego no display.** No ensaio com carga controlada, alterne as informações do OLED e aplique o degrau de corrente durante uma escrita no display. Capture a corrente, SCL, `LOAD_EN` e `VOUT`, repetindo a medição em diferentes momentos da atualização. Compare o maior atraso entre a corrente cruzar o limite e `LOAD_EN` baixar com os 10 ms do Documento Mestre. Registre também quando `VOUT` cai. Se o corte atrasar, reduza as escritas do OLED e confira a prioridade das leituras e o tempo limite do barramento com o responsável pelo firmware.
 
+## Como conferir a interface e a energia
+
+1. **Verifique as telas só com USB.** Confirme a resolução do módulo e grave a variante correspondente do perfil M4. Aguarde a inicialização e use SW1 para alternar entre as duas telas. A saída deve permanecer desligada sem alimentação em J1. Capture o boot e os eventos na UART. [Perfis e CSV](../../firmware/README.md#display-e-energia)
+2. **Compare energia em carga estável.** Com o motor desconectado, use uma carga de teste já conferida e registre a potência de referência. Capture o CSV durante 10 minutos em `ON`, sem reset. Calcule a diferença do campo `e_uwh`, divida por 1.000.000 para obter Wh e compare com a potência média de referência em W multiplicada por 10/60 h. A meta inicial de T04 é ±5%. Confira a sequência de registros e a presença de lacunas antes de aceitar a comparação.
+3. **Confira os estados durante a falha.** Valide LED vermelho, causa de falha no topo do OLED e registro `EVENT` no CSV. Após rearme manual, confirme que o total de energia foi preservado. Reinicie o STM32 e confira que a nova sessão começa com energia zero.
+
 ## Como conferir a precisão das leituras
 
 1. **Confira a entrada antes de habilitar a carga.** Alimente a Black Pill por USB. Com a saída desabilitada, ajuste a fonte e meça TP1 em relação ao GND. Use dois pontos separados, como 10,0 V e 13,0 V em TP1, para ajustar ganho e offset de PA2. Mantenha `VIN_SENSE_EN` alto durante a leitura e aguarde pelo menos 4 ms desde a habilitação. Confira o ajuste em 10,8 V, 11,4 V e 12,0 V. Registre a referência estimada do ADC e as leituras brutas e corrigidas.
@@ -58,6 +64,8 @@ Anote a revisão do projeto, a fonte e o seu limite de corrente, a carga, o mode
 | TP1 e tensão lida em 10,8 V, 11,4 V e 12,0 V | |
 | Tensão em J2 e corrente de referência, leituras INA219/PA0 e erros em cada ponto a frio e após aquecimento | |
 | Desarme em 0,5 A e 1,5 A, tempo até `LOAD_EN` baixar | |
+| Energia em 10 minutos, erro frente à referência e amostra do CSV | |
+| Alternância das telas e desarme com escrita do OLED e UART ativa | |
 | Subtensão, condição antes do rearme e resultado do comando | |
 | Limite de corrente de U2, tempo até corte, estado da fonte | |
 | Sobretensão em TP1 e tensão de recuperação | |

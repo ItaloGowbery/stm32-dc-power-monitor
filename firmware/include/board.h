@@ -5,8 +5,8 @@
 #include <stdint.h>
 
 #ifdef EFUSE_CONTROL
-#define EFUSE_FIRMWARE_VERSION "0.3.0"
-#define EFUSE_PHASE "M3-BENCH"
+#define EFUSE_FIRMWARE_VERSION "0.4.0"
+#define EFUSE_PHASE "M4-BENCH"
 #else
 #define EFUSE_FIRMWARE_VERSION "0.2.0"
 #define EFUSE_PHASE "M2"
