@@ -44,9 +44,9 @@ O ELF padrão fica em `firmware/build/monitor-100-0-64/monitor.elf`. A configura
 
 ## Barramento I²C
 
-O I²C1 opera a **100 kHz nominais**. Na bancada, o INA219 respondeu em `0x40` e o OLED em `0x3C`, ambos endereços de 7 bits. As capturas devem identificar `START`, endereço e bit R/W, `ACK/NACK`, dados e `STOP`. Na leitura do INA219, registre a seleção do registrador e os dois bytes recebidos. Para o OLED, identifique o byte de controle que distingue comando de dados. [Especificação I²C](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)
+O I²C1 está configurado para **50 kHz** (`PCLK1=16 MHz`, `CCR=160`), com período de SCL esperado de 20 µs. A busca automática do INA219 percorre `0x40`–`0x4F`; na última bancada o sensor respondeu em `0x41`. O OLED respondeu em `0x3C`. As capturas devem identificar `START`, endereço e bit R/W, `ACK/NACK`, dados e `STOP`. Na leitura do INA219, registre a seleção do registrador e os dois bytes recebidos. Para o OLED, identifique o byte de controle que distingue comando de dados. [Especificação I²C](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)
 
-Verifique os pull-ups dos módulos antes de adicionar resistores. Em cada linha, use a resistência equivalente `R_eq` e estime a subida por `tᵣ ≈ 0,8473 × R_eq × C`. Com 4,7 kΩ, o limite de **300 ns** do OLED corresponde a cerca de 75 pF. Confirme os tempos de subida de SDA e SCL com o osciloscópio e registre o período de SCL, esperado em torno de 10 µs. [Cálculo de pull-ups](https://www.ti.com/lit/pdf/slva689) · [Temporização do SSD1306](https://www.digikey.com/htmldatasheets/production/2097726/0/0/1/ssd1306.pdf#page=54)
+Verifique os pull-ups dos módulos antes de adicionar resistores. Em cada linha, use a resistência equivalente `R_eq` e estime a subida por `tᵣ ≈ 0,8473 × R_eq × C`. Com 4,7 kΩ, o limite de **300 ns** do OLED corresponde a cerca de 75 pF. Confirme os tempos de subida de SDA e SCL com o osciloscópio e registre o período de SCL, esperado em torno de 20 µs. [Cálculo de pull-ups](https://www.ti.com/lit/pdf/slva689) · [Temporização do SSD1306](https://www.digikey.com/htmldatasheets/production/2097726/0/0/1/ssd1306.pdf#page=54)
 
 ## Validação e relatório
 

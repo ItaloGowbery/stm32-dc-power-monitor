@@ -15,7 +15,10 @@ int main(void)
             scan_result[address] = (uint8_t)i2c_write(address, NULL, 0);
         }
         ++scans_completed;
-        const bool ina_present = scan_result[0x40] == I2C_ACK;
+        bool ina_present = false;
+        for (uint8_t address = 0x40U; address <= 0x4FU; ++address) {
+            ina_present = ina_present || scan_result[address] == I2C_ACK;
+        }
         const bool oled_present = scan_result[0x3C] == I2C_ACK || scan_result[0x3D] == I2C_ACK;
         gpio_set_alert(!ina_present || !oled_present);
 

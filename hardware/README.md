@@ -7,7 +7,7 @@ A [lista de ligações](schematic/ligacoes.csv) descreve as redes da montagem at
 | Referência | Componente ou conexão |
 | --- | --- |
 | U1 | Black Pill STM32F411CEU6. Use os pinos da lista de ligações. |
-| U2 | Módulo INA219 com shunt `R100` e endereço `0x40` confirmado na bancada. |
+| U2 | Módulo INA219 com shunt `R100`; na última bancada respondeu em `0x41`. O firmware procura endereços de `0x40` a `0x4F`. |
 | U3 | Módulo OLED SSD1306 I²C com endereço `0x3C` confirmado na bancada. |
 | J1 / J2 | Entrada da fonte de 12 V e saída para o motor DC `FK-180SH-09450`, identificado pela marcação da carcaça. |
 | J3 / J4 | Alimentação lógica de 3,3 V e conector SWD. `VTREF` informa a tensão da placa ao programador quando o programador tem essa entrada. |

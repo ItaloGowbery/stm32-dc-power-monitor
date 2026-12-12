@@ -17,10 +17,10 @@ O protótipo usa uma Black Pill STM32F411CEU6, um sensor INA219 com shunt `R100`
 | SWD e Flash | Reconhecimento do STM32 e Flash igual ao binário. | Cortex-M4 reconhecido pelo OpenOCD. A Flash do monitor R100, com 4.728 bytes de imagem, conferiu byte a byte. |
 | GPIO dos LEDs | PA0 e PA1 alternam, com intervalo nominal de 500 ms. | Em quatro breakpoints consecutivos, `active_led`, `GPIOA_ODR` e `GPIOA_IDR` alternaram entre `0x1` e `0x2`. O intervalo ainda precisa ser medido. |
 | Botão PA2 | Em repouso, `IDR2=1`. Ao GND, `IDR2=0`. Cada toque ou pressão longa aumenta somente o contador correspondente. | Modo de entrada e pull-up interno confirmados (`MODER2=0`, `PUPDR2=1`). No reteste inicial, `IDR2=0` e os contadores estavam zerados. Ítalo confirmou posteriormente a troca de tela na bancada. Falta registrar a zeragem com energia acumulada. |
-| Endereços I²C | ACK do INA219 e do OLED. | ACK em `0x40` e `0x3C`, respectivamente. `CR2=16`, `CCR=80` e `TRISE=17` foram lidos no alvo. |
-| Temporização I²C | Período de SCL em torno de 10 µs e tempo de subida de SDA e SCL de até 300 ns com o OLED conectado. | Capturas no osciloscópio pendentes. |
+| Endereços I²C | ACK do INA219 e do OLED. | SWD confirmou que o INA219 responde em `0x41` e o OLED em `0x3C`. O firmware busca o INA219 em `0x40`–`0x4F` e seleciona o endereço que responde. O barramento está configurado com `CR2=16`, `CCR=160` e `TRISE=17`, para aproximadamente 50 kHz. |
+| Temporização I²C | Período de SCL em torno de 20 µs e tempo de subida de SDA e SCL de até 300 ns com o OLED conectado. | Capturas no osciloscópio pendentes. |
 | Leitura do INA219 | Obter amostra válida e comparar com a referência na carga. | Sem carga, o monitor recebeu `INA219_OK`. Uma amostra registrou 816 mV no barramento e −10 µV no shunt, com corrente e potência arredondadas a zero. Falta comparar com instrumentos de referência. |
-| Motor com fonte em 5 V | Com o negativo da fonte ligado ao GND comum, a tela deve indicar aproximadamente a tensão medida em `VIN−`. | A captura inicial, feita antes de ligar o negativo da fonte ao GND comum, registrou 0,788–0,856 V; esses dados são preservados como diagnóstico, não como validação de potência. Após unir os GNDs, o usuário confirmou que a indicação de tensão passou a corresponder ao multímetro. O multímetro mediu 17 mA em série; falta comparar simultaneamente a corrente indicada pelo firmware. |
+| Motor com fonte em 5 V | Com o negativo da fonte ligado ao GND comum, a tela deve indicar aproximadamente a tensão medida em `VIN−`. | A captura inicial, feita antes de ligar o negativo da fonte ao GND comum, registrou 0,788–0,856 V; esses dados são preservados como diagnóstico, não como validação de potência. Após unir os GNDs, o usuário confirmou que a tensão passou a corresponder ao multímetro. Após corrigir o endereço I²C, quatro amostras SWD válidas ficaram entre 4,992 e 5,040 V e entre 10 e 40 mA. O multímetro mediu 17 mA em série; ainda falta comparar leituras simultâneas. |
 | Indicação de corrente alta | Verde abaixo do limiar e vermelho acima dele. | No STM32, amostras injetadas pelo GDB de 100 mA e 500 mA acionaram PA0 e PA1 com limiar de teste de 300 mA. O limiar de bancada e a validação com carga estão pendentes. |
 | Energia | Uma carga de 6 W por 3,6 s fornece 0,006 Wh. | Resultado reproduzido em software. Medição de energia com carga estável pendente. |
 
@@ -32,7 +32,7 @@ Ligue os canais do osciloscópio a PB6 (SCL) e PB7 (SDA), com referência no GND
 
 | Captura | Arquivo | Medição |
 | --- | --- | --- |
-| Transação do INA219, endereço `0x40` | Pendente | Período e frequência de SCL |
+| Transação do INA219, endereço `0x41` | Pendente | Período e frequência de SCL |
 | Transação do OLED, endereço `0x3C` | Pendente | Período e frequência de SCL |
 | Bordas de subida | Pendente | Tempo de subida de SDA e de SCL |
 

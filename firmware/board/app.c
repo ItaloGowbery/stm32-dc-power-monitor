@@ -1,5 +1,6 @@
 #include "button.h"
 #include "gpio.h"
+#include "i2c.h"
 #include "monitor.h"
 #include "oled_text.h"
 #include "timebase.h"
@@ -19,6 +20,8 @@ static monitor_t monitor;
 static ina219_sample_t measurement;
 static ina219_status_t sensor_status;
 static uint8_t oled_address;
+static uint8_t detected_ina_address;
+static bool ina_address_scan_done;
 
 static void button_on_tick(void)
 {
@@ -32,6 +35,16 @@ static void button_on_tick(void)
 static bool over_limit(void)
 {
     return monitor.valid && ALERT_MA != 0 && monitor.current_ma > ALERT_MA;
+}
+
+static ina219_status_t sample_sensor(void)
+{
+    const ina219_status_t status = ina219_sample(&measurement);
+    if (status == INA219_BUS || status == INA219_TIMEOUT) {
+        /* Recover now; the next scheduled sample retries without hiding this failure. */
+        i2c_init();
+    }
+    return status;
 }
 
 static i2c_result_t show_line(uint8_t row, const char *text)
@@ -80,6 +93,66 @@ static bool display_initialize(void)
            oled_clear(oled_address, OLED_ROWS) == I2C_ACK;
 }
 
+static const char *i2c_failure_text(void)
+{
+    switch ((i2c_result_t)ina219_last_i2c_result) {
+    case I2C_NACK: return "I2C NACK";
+    case I2C_TIMEOUT: return "I2C TIMEOUT";
+    case I2C_ERROR: return "I2C ERROR";
+    case I2C_ACK: return "ADC TIMEOUT";
+    default: return "ERRO DESCONH.";
+    }
+}
+
+static const char *ina219_stage_text(void)
+{
+    switch (ina219_last_i2c_stage) {
+    case 1: return "CONFIG WRITE";
+    case 2: return "BUS POINTER";
+    case 3: return "BUS READ";
+    case 4: return "SHUNT POINTER";
+    case 5: return "SHUNT READ";
+    default: return "CONVERSAO";
+    }
+}
+
+static const char *i2c_phase_text(void)
+{
+    switch ((i2c_phase_t)ina219_last_i2c_phase) {
+    case I2C_PHASE_ADDRESS: return "PHASE ADDRESS";
+    case I2C_PHASE_WRITE_DATA: return "PHASE TX DATA";
+    case I2C_PHASE_READ_DATA: return "PHASE RX DATA";
+    case I2C_PHASE_NONE: return "PHASE UNKNOWN";
+    default: return "PHASE UNKNOWN";
+    }
+}
+
+static void scan_ina_addresses(void)
+{
+    detected_ina_address = 0;
+    for (uint8_t address = 0x40U; address <= 0x4FU; ++address) {
+        if (i2c_write(address, NULL, 0) == I2C_ACK) {
+            detected_ina_address = address;
+            ina219_set_address(address);
+            break;
+        }
+    }
+    ina_address_scan_done = true;
+}
+
+static const char *ina_scan_text(void)
+{
+    if (detected_ina_address == 0U) {
+        return "NO ACK 0x40-4F";
+    }
+    static char line[] = "ACK INA 0x40";
+    line[11] = (char)('0' + (detected_ina_address & 0x0FU));
+    if ((detected_ina_address & 0x0FU) > 9U) {
+        line[11] = (char)('A' + (detected_ina_address & 0x0FU) - 10U);
+    }
+    return line;
+}
+
 static bool show_energy_hint(void)
 {
     const uint8_t page = OLED_ROWS == 64 ? 6U : 3U;
@@ -93,10 +166,13 @@ static bool show_energy_hint(void)
 static bool display_measurements(bool energy_page)
 {
     if (sensor_status != INA219_OK) {
+        const char *cause = sensor_status == INA219_RANGE ? "INA FORA FAIXA" :
+                            sensor_status == INA219_TIMEOUT ? "ADC TIMEOUT" :
+                            i2c_failure_text();
         return show_line(0, "FALHA INA219") == I2C_ACK &&
-               show_line(1, "V ---") == I2C_ACK &&
-               show_line(2, "I ---") == I2C_ACK &&
-               show_line(3, "P ---") == I2C_ACK;
+               show_line(1, cause) == I2C_ACK &&
+               show_line(2, ina219_stage_text()) == I2C_ACK &&
+               show_line(3, ina_address_scan_done ? ina_scan_text() : i2c_phase_text()) == I2C_ACK;
     }
     if (!monitor.valid) {
         return show_line(0, "CONFIGURE SHUNT") == I2C_ACK &&
@@ -138,11 +214,18 @@ int main(void)
         }
         if (now - sampled_at >= SAMPLE_MS) {
             sampled_at = now;
-            sensor_status = ina219_sample(&measurement);
+            sensor_status = sample_sensor();
             if (sensor_status == INA219_OK) {
+                ina_address_scan_done = false;
+                detected_ina_address = 0;
                 monitor_update(&monitor, &measurement, board_millis(), SHUNT_MOHM);
             } else {
                 monitor.valid = false;
+                if (!ina_address_scan_done && sensor_status == INA219_BUS &&
+                    ina219_last_i2c_result == I2C_NACK &&
+                    ina219_last_i2c_phase == I2C_PHASE_ADDRESS) {
+                    scan_ina_addresses();
+                }
             }
             gpio_set_alert(sensor_status != INA219_OK || over_limit());
         }

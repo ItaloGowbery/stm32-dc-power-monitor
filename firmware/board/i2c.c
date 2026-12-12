@@ -46,9 +46,12 @@ enum {
     SR2_MSL = 1U << 0,
     SR2_BUSY = 1U << 1,
     PCLK1_MHZ = 16,
-    STANDARD_CCR = 80,
+    /* Standard mode: 16 MHz / (2 * CCR 160) = 50 kHz. */
+    STANDARD_CCR = 160,
     TIMEOUT_MS = 10
 };
+
+volatile uint32_t i2c_last_failure_phase;
 
 static void configure_i2c(void)
 {
@@ -153,6 +156,7 @@ static i2c_result_t wait_flag(uint32_t flag, uint32_t start)
 
 static i2c_result_t start_transfer(uint32_t address_byte, uint32_t start)
 {
+    i2c_last_failure_phase = I2C_PHASE_ADDRESS;
     if (!wait_idle(start)) {
         return I2C_TIMEOUT;
     }
@@ -181,6 +185,9 @@ static i2c_result_t finish(i2c_result_t result, uint32_t start)
         return I2C_TIMEOUT;
     }
     I2C1_CR1 &= ~(uint32_t)CR1_POS;
+    if (result == I2C_ACK) {
+        i2c_last_failure_phase = I2C_PHASE_NONE;
+    }
     return result;
 }
 
@@ -191,8 +198,12 @@ i2c_result_t i2c_write(uint8_t address, const uint8_t *data, size_t length)
     if (result == I2C_ACK) {
         clear_addr();
         for (size_t i = 0; i < length && result == I2C_ACK; ++i) {
+            if (i == 0U) {
+                i2c_last_failure_phase = I2C_PHASE_WRITE_DATA;
+            }
             result = wait_flag(SR1_TXE, start);
             if (result == I2C_ACK) {
+                i2c_last_failure_phase = I2C_PHASE_WRITE_DATA;
                 I2C1_DR = data[i];
             }
         }
@@ -215,6 +226,7 @@ i2c_result_t i2c_read_word(uint8_t address, uint16_t *word)
         /* ACK stays clear. With POS set, the NACK applies to byte two. */
         I2C1_CR1 |= CR1_POS;
         clear_addr();
+        i2c_last_failure_phase = I2C_PHASE_READ_DATA;
         result = wait_flag(SR1_BTF, start);
         if (result == I2C_ACK) {
             I2C1_CR1 |= CR1_STOP;
