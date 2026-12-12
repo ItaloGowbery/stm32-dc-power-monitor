@@ -29,6 +29,8 @@ INA219 e OLED ── I²C1 ── STM32F411 ── SWD ── ST-Link V2
 
 A lógica usa 3,3 V e terra comum com a fonte de 12 V. Faça os ensaios de GPIO e I²C com o motor e a fonte de 12 V desconectados.
 
+A [lista de ligações e o roteiro do KiCad](hardware/README.md) documentam a montagem para o esquemático e o layout.
+
 ## Compilação e gravação
 
 Use o GNU Make, a toolchain `arm-none-eabi`, o OpenOCD e o ST-Link V2.
@@ -51,9 +53,9 @@ Verifique os pull-ups dos módulos antes de adicionar resistores. Em cada linha,
 | Ensaio | Critério e estado |
 | --- | --- |
 | SWD, GPIO e GDB | Flash verificada e breakpoint atingido. O GDB confirmou a alternância de PA0/PA1 e a configuração de I²C1. A demonstração ao vivo deve incluir o breakpoint, os registradores e as variáveis da aplicação. |
-| Botão | Um toque curto deve trocar de tela uma vez, e uma pressão de cerca de 2 s deve zerar a energia uma vez. O debounce foi testado em software. Falta confirmar os acionamentos físicos. |
+| Botão | Um toque curto deve trocar de tela uma vez, e uma pressão de cerca de 2 s deve zerar a energia uma vez. A troca de tela foi observada na bancada e o debounce passou em software. Falta registrar a pressão longa com energia acumulada. |
 | Barramento real | ACK confirmado nos dois dispositivos. Falta anexar ao relatório capturas de SDA/SCL com quadros, período de SCL e tempos de subida. |
 | Integração | O INA219 forneceu leituras sem carga e o OLED exibiu o estado do monitor. A saída GPIO foi conferida com correntes simuladas pelo GDB. Falta demonstrar a mudança de LED com corrente real e comparar as medições com instrumentos de referência. |
 | Calibração e energia | Comparar tensão e corrente em três pontos. Metas iniciais: `±(2% + 20 mV)` para tensão, `±(5% + 10 mA)` para corrente e `±10%` para energia em carga estável. O cálculo em software passou para 12 V e 500 mA durante 3,6 s, com resultado de 0,006 Wh. |
 
-A sequência de trabalho é GPIO e SWD, depois captura I²C, integração com carga e revisão final. O relatório deve incluir esquemático, layout e exportações do Altium, capturas, comparação entre resultado esperado e medido, conclusões e um parágrafo sobre a contribuição de cada integrante.
+A sequência de trabalho é GPIO e SWD, depois captura I²C, integração com carga e revisão final. O relatório deve incluir esquemático, layout e exportações do KiCad, capturas, comparação entre resultado esperado e medido, conclusões e um parágrafo sobre a contribuição de cada integrante.

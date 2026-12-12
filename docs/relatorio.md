@@ -2,13 +2,13 @@
 
 **Universidade Federal de Uberlândia — Sistemas Embarcados**
 
-**Estado:** validação da protoboard em andamento. Firmware de referência `4a6b07f`.
+**Estado:** validação da protoboard em andamento. Ensaios iniciais com firmware `4a6b07f`. Revisão de tela bicolor em `2d64ef6`.
 
 ## Montagem e objetivo
 
 O protótipo usa uma Black Pill STM32F411CEU6, um sensor INA219 com shunt `R100` (100 mΩ nominais) e um OLED SSD1306. O STM32 lê o sensor por I²C1 em PB6/PB7, calcula potência e acumula energia. PA0 e PA1 comandam os LEDs, e PA2 recebe o botão. Os primeiros ensaios foram feitos com o motor e a fonte de 12 V desconectados. O [diagrama de blocos e a pinagem](../README.md#hardware-e-firmware) identificam as conexões da protoboard.
 
-**Entregáveis de hardware a inserir:** esquemático Altium revisado, imagem do layout com versões identificadas e exportações exigidas pela seção 3.3 do enunciado.
+**Entregáveis de hardware a inserir:** esquemático KiCad revisado, imagem do layout com versões identificadas e exportações exigidas pela seção 3.3 do enunciado. A [lista de ligações](../hardware/schematic/ligacoes.csv) é a referência para o novo esquemático.
 
 ## Resultados
 
@@ -16,7 +16,7 @@ O protótipo usa uma Black Pill STM32F411CEU6, um sensor INA219 com shunt `R100`
 | --- | --- | --- |
 | SWD e Flash | Reconhecimento do STM32 e Flash igual ao binário. | Cortex-M4 reconhecido pelo OpenOCD. A Flash do monitor R100, com 4.728 bytes de imagem, conferiu byte a byte. |
 | GPIO dos LEDs | PA0 e PA1 alternam, com intervalo nominal de 500 ms. | Em quatro breakpoints consecutivos, `active_led`, `GPIOA_ODR` e `GPIOA_IDR` alternaram entre `0x1` e `0x2`. O intervalo ainda precisa ser medido. |
-| Botão PA2 | Em repouso, `IDR2=1`. Ao GND, `IDR2=0`. Cada toque ou pressão longa aumenta somente o contador correspondente. | Modo de entrada e pull-up interno confirmados (`MODER2=0`, `PUPDR2=1`). Em três leituras consecutivas no reteste, `IDR2=0` e os contadores estavam zerados. Falta conferir a tensão no pino A2 e se o jumper do botão estava retirado durante o reteste. |
+| Botão PA2 | Em repouso, `IDR2=1`. Ao GND, `IDR2=0`. Cada toque ou pressão longa aumenta somente o contador correspondente. | Modo de entrada e pull-up interno confirmados (`MODER2=0`, `PUPDR2=1`). No reteste inicial, `IDR2=0` e os contadores estavam zerados. Ítalo confirmou posteriormente a troca de tela na bancada. Falta registrar a zeragem com energia acumulada. |
 | Endereços I²C | ACK do INA219 e do OLED. | ACK em `0x40` e `0x3C`, respectivamente. `CR2=16`, `CCR=80` e `TRISE=17` foram lidos no alvo. |
 | Temporização I²C | Período de SCL em torno de 10 µs e tempo de subida de SDA e SCL de até 300 ns com o OLED conectado. | Capturas no osciloscópio pendentes. |
 | Leitura do INA219 | Obter amostra válida e comparar com a referência na carga. | Sem carga, o monitor recebeu `INA219_OK`. Uma amostra registrou 816 mV no barramento e −10 µV no shunt, com corrente e potência arredondadas a zero. Falta comparar com instrumentos de referência. |
