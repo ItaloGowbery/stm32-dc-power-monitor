@@ -20,10 +20,11 @@ O protótipo usa uma Black Pill STM32F411CEU6, um sensor INA219 com shunt `R100`
 | Endereços I²C | ACK do INA219 e do OLED. | ACK em `0x40` e `0x3C`, respectivamente. `CR2=16`, `CCR=80` e `TRISE=17` foram lidos no alvo. |
 | Temporização I²C | Período de SCL em torno de 10 µs e tempo de subida de SDA e SCL de até 300 ns com o OLED conectado. | Capturas no osciloscópio pendentes. |
 | Leitura do INA219 | Obter amostra válida e comparar com a referência na carga. | Sem carga, o monitor recebeu `INA219_OK`. Uma amostra registrou 816 mV no barramento e −10 µV no shunt, com corrente e potência arredondadas a zero. Falta comparar com instrumentos de referência. |
+| Motor com fonte em 5 V | Com o negativo da fonte ligado ao GND comum, a tela deve indicar aproximadamente a tensão medida em `VIN−`. | A captura inicial, feita antes de ligar o negativo da fonte ao GND comum, registrou 0,788–0,856 V; esses dados são preservados como diagnóstico, não como validação de potência. Após unir os GNDs, o usuário confirmou que a indicação de tensão passou a corresponder ao multímetro. O multímetro mediu 17 mA em série; falta comparar simultaneamente a corrente indicada pelo firmware. |
 | Indicação de corrente alta | Verde abaixo do limiar e vermelho acima dele. | No STM32, amostras injetadas pelo GDB de 100 mA e 500 mA acionaram PA0 e PA1 com limiar de teste de 300 mA. O limiar de bancada e a validação com carga estão pendentes. |
 | Energia | Uma carga de 6 W por 3,6 s fornece 0,006 Wh. | Resultado reproduzido em software. Medição de energia com carga estável pendente. |
 
-[Evidências do GDB e do teste de energia](evidencias/gdb-bancada.txt)
+[Evidências do GDB e do teste de energia](evidencias/gdb-bancada.txt) · [Captura bruta da etapa inicial de diagnóstico com fonte em 5 V](evidencias/motor-fonte-5v.csv)
 
 ## Capturas de SDA e SCL
 
@@ -37,7 +38,7 @@ Ligue os canais do osciloscópio a PB6 (SCL) e PB7 (SDA), com referência no GND
 
 ## Validação com carga
 
-Antes do motor, use uma carga resistiva compatível com a fonte limitada, o shunt e a potência dissipada. Anote a revisão da montagem, a resistência do shunt, os instrumentos e as condições de cada ponto. Compare primeiro com o multímetro e, em um ponto estável, compare a energia acumulada em cinco minutos com `V_ref × I_ref × 300 / 3600` em Wh. Defina o limiar a partir dos ensaios e verifique a indicação dos LEDs em ambos os lados do limite.
+Antes do motor, use uma carga resistiva compatível com a fonte limitada, o shunt e a potência dissipada. Anote a revisão da montagem, a resistência do shunt, os instrumentos e as condições de cada ponto. Compare primeiro com o multímetro e, em um ponto estável, compare a energia acumulada em cinco minutos com `V_ref × I_ref × 300 / 3600` em Wh. Defina o limiar a partir dos ensaios e verifique a indicação dos LEDs em ambos os lados do limite. Para o motor `FK-180SH-09450`, o catálogo indica 21 mA sem carga a 12 V. A leitura com o exemplar ainda precisa ser registrada. [Catálogo Mabuchi](https://www.quartz1.com/price/PIC/240N0014520.pdf#page=55)
 
 | Ponto | V de referência | V no OLED | I de referência | I no OLED | Potência esperada | Potência no OLED |
 | --- | --- | --- | --- | --- | --- | --- |
