@@ -34,7 +34,14 @@ static bool over_limit(void)
     return monitor.valid && ALERT_MA != 0 && monitor.current_ma > ALERT_MA;
 }
 
-static i2c_result_t show_value(uint8_t page, char label, int64_t milli, const char *unit)
+static i2c_result_t show_line(uint8_t row, const char *text)
+{
+    /* On the 64-row yellow/blue module, pages 0 and 1 form the yellow header. */
+    const bool large = OLED_ROWS == 64;
+    return oled_line(oled_address, (uint8_t)(row * (large ? 2U : 1U)), text, large);
+}
+
+static i2c_result_t show_value(uint8_t row, char label, int64_t milli, const char *unit)
 {
     char line[28];
     char *out = line;
@@ -63,7 +70,7 @@ static i2c_result_t show_value(uint8_t page, char label, int64_t milli, const ch
         *out++ = *unit++;
     }
     *out = '\0';
-    return oled_line(oled_address, page, line);
+    return show_line(row, line);
 }
 
 static bool display_initialize(void)
@@ -73,28 +80,38 @@ static bool display_initialize(void)
            oled_clear(oled_address, OLED_ROWS) == I2C_ACK;
 }
 
+static bool show_energy_hint(void)
+{
+    const uint8_t page = OLED_ROWS == 64 ? 6U : 3U;
+    if (oled_line(oled_address, page, "ZERAR - SEGURE 2 S", false) != I2C_ACK) {
+        return false;
+    }
+    /* Clear the lower half of the previous screen's large last line. */
+    return OLED_ROWS == 32 || oled_line(oled_address, 7, "", false) == I2C_ACK;
+}
+
 static bool display_measurements(bool energy_page)
 {
     if (sensor_status != INA219_OK) {
-        return oled_line(oled_address, 0, "FALHA INA219") == I2C_ACK &&
-               oled_line(oled_address, 1, "V ---") == I2C_ACK &&
-               oled_line(oled_address, 2, "I ---") == I2C_ACK &&
-               oled_line(oled_address, 3, "P ---") == I2C_ACK;
+        return show_line(0, "FALHA INA219") == I2C_ACK &&
+               show_line(1, "V ---") == I2C_ACK &&
+               show_line(2, "I ---") == I2C_ACK &&
+               show_line(3, "P ---") == I2C_ACK;
     }
     if (!monitor.valid) {
-        return oled_line(oled_address, 0, "CONFIGURE SHUNT") == I2C_ACK &&
+        return show_line(0, "CONFIGURE SHUNT") == I2C_ACK &&
                show_value(1, 'V', measurement.bus_mv, "V") == I2C_ACK &&
                show_value(2, 'S', measurement.shunt_uv, "MV") == I2C_ACK &&
-               oled_line(oled_address, 3, "I E P INDISPONIVEIS") == I2C_ACK;
+               show_line(3, "I E P INDISPONIVEIS") == I2C_ACK;
     }
     const char *status = over_limit() ? "CORRENTE ALTA" : (ALERT_MA != 0 ? "NORMAL" : "SEM LIMIAR");
-    if (oled_line(oled_address, 0, status) != I2C_ACK) {
+    if (show_line(0, status) != I2C_ACK) {
         return false;
     }
     if (energy_page) {
         return show_value(1, 'E', (int64_t)(monitor.energy_uwh / 1000U), "WH") == I2C_ACK &&
                show_value(2, 'L', ALERT_MA, "A") == I2C_ACK &&
-               oled_line(oled_address, 3, "SEGURE PARA ZERAR") == I2C_ACK;
+               show_energy_hint();
     }
     return show_value(1, 'V', measurement.bus_mv, "V") == I2C_ACK &&
            show_value(2, 'I', monitor.current_ma, "A") == I2C_ACK &&

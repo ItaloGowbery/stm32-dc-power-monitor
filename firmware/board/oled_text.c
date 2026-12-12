@@ -42,20 +42,44 @@ i2c_result_t oled_clear(uint8_t address, uint8_t rows)
     return I2C_ACK;
 }
 
-i2c_result_t oled_line(uint8_t address, uint8_t page, const char *text)
+i2c_result_t oled_line(uint8_t address, uint8_t page, const char *text, bool large)
 {
+    static const uint8_t double_pixels[] = {
+        0x00, 0x03, 0x0c, 0x0f, 0x30, 0x33, 0x3c, 0x3f,
+        0xc0, 0xc3, 0xcc, 0xcf, 0xf0, 0xf3, 0xfc, 0xff
+    };
+    enum { DISPLAY_WIDTH = 128, GLYPH_SPACING = 6, WIDE_TEXT_MAX = DISPLAY_WIDTH / (2 * GLYPH_SPACING) };
+    const uint8_t pages = large ? 2U : 1U;
+    if (page >= 8U || pages > 8U - page) {
+        return I2C_ERROR;
+    }
+
+    /* Long labels keep their original width so that they fit on the display. */
+    unsigned length = 0;
+    while (length <= WIDE_TEXT_MAX && text[length] != '\0') {
+        ++length;
+    }
+    const unsigned scale = large && length <= WIDE_TEXT_MAX ? 2U : 1U;
     uint8_t chunk[SSD1306_CHUNK];
-    for (uint8_t col = 0; col < 128U; col += SSD1306_CHUNK) {
-        for (unsigned i = 0; i < sizeof(chunk); ++i) {
-            const unsigned glyph_column = (col + i) % 6U;
-            chunk[i] = glyph_column < 5U ? pixels(*text, glyph_column) : 0U;
-            if (glyph_column == 5U && *text != '\0') {
-                ++text;
+    for (uint8_t offset = 0; offset < pages; ++offset) {
+        const char *character = text;
+        unsigned glyph_pixel = 0;
+        for (uint8_t col = 0; col < DISPLAY_WIDTH; col += SSD1306_CHUNK) {
+            for (unsigned i = 0; i < sizeof(chunk); ++i) {
+                const unsigned glyph_column = glyph_pixel / scale;
+                const uint8_t glyph = glyph_column < 5U ? pixels(*character, glyph_column) : 0U;
+                chunk[i] = large ? double_pixels[(glyph >> (offset * 4U)) & 15U] : glyph;
+                if (++glyph_pixel == GLYPH_SPACING * scale) {
+                    glyph_pixel = 0;
+                    if (*character != '\0') {
+                        ++character;
+                    }
+                }
             }
-        }
-        const i2c_result_t result = ssd1306_write(address, page, col, chunk, sizeof(chunk));
-        if (result != I2C_ACK) {
-            return result;
+            const i2c_result_t result = ssd1306_write(address, (uint8_t)(page + offset), col, chunk, sizeof(chunk));
+            if (result != I2C_ACK) {
+                return result;
+            }
         }
     }
     return I2C_ACK;

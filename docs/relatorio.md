@@ -1,0 +1,56 @@
+# Monitor de Energia DC — relatório de validação
+
+**Universidade Federal de Uberlândia — Sistemas Embarcados**
+
+**Estado:** validação da protoboard em andamento. Firmware de referência `4a6b07f`.
+
+## Montagem e objetivo
+
+O protótipo usa uma Black Pill STM32F411CEU6, um sensor INA219 com shunt `R100` (100 mΩ nominais) e um OLED SSD1306. O STM32 lê o sensor por I²C1 em PB6/PB7, calcula potência e acumula energia. PA0 e PA1 comandam os LEDs, e PA2 recebe o botão. Os primeiros ensaios foram feitos com o motor e a fonte de 12 V desconectados. O [diagrama de blocos e a pinagem](../README.md#hardware-e-firmware) identificam as conexões da protoboard.
+
+**Entregáveis de hardware a inserir:** esquemático Altium revisado, imagem do layout com versões identificadas e exportações exigidas pela seção 3.3 do enunciado.
+
+## Resultados
+
+| Ensaio | Resultado esperado | Resultado observado |
+| --- | --- | --- |
+| SWD e Flash | Reconhecimento do STM32 e Flash igual ao binário. | Cortex-M4 reconhecido pelo OpenOCD. A Flash do monitor R100, com 4.728 bytes de imagem, conferiu byte a byte. |
+| GPIO dos LEDs | PA0 e PA1 alternam, com intervalo nominal de 500 ms. | Em quatro breakpoints consecutivos, `active_led`, `GPIOA_ODR` e `GPIOA_IDR` alternaram entre `0x1` e `0x2`. O intervalo ainda precisa ser medido. |
+| Botão PA2 | Em repouso, `IDR2=1`. Ao GND, `IDR2=0`. Cada toque ou pressão longa aumenta somente o contador correspondente. | Modo de entrada e pull-up interno confirmados (`MODER2=0`, `PUPDR2=1`). Em três leituras consecutivas no reteste, `IDR2=0` e os contadores estavam zerados. Falta conferir a tensão no pino A2 e se o jumper do botão estava retirado durante o reteste. |
+| Endereços I²C | ACK do INA219 e do OLED. | ACK em `0x40` e `0x3C`, respectivamente. `CR2=16`, `CCR=80` e `TRISE=17` foram lidos no alvo. |
+| Temporização I²C | Período de SCL em torno de 10 µs e tempo de subida de SDA e SCL de até 300 ns com o OLED conectado. | Capturas no osciloscópio pendentes. |
+| Leitura do INA219 | Obter amostra válida e comparar com a referência na carga. | Sem carga, o monitor recebeu `INA219_OK`. Uma amostra registrou 816 mV no barramento e −10 µV no shunt, com corrente e potência arredondadas a zero. Falta comparar com instrumentos de referência. |
+| Indicação de corrente alta | Verde abaixo do limiar e vermelho acima dele. | No STM32, amostras injetadas pelo GDB de 100 mA e 500 mA acionaram PA0 e PA1 com limiar de teste de 300 mA. O limiar de bancada e a validação com carga estão pendentes. |
+| Energia | Uma carga de 6 W por 3,6 s fornece 0,006 Wh. | Resultado reproduzido em software. Medição de energia com carga estável pendente. |
+
+[Evidências do GDB e do teste de energia](evidencias/gdb-bancada.txt)
+
+## Capturas de SDA e SCL
+
+Ligue os canais do osciloscópio a PB6 (SCL) e PB7 (SDA), com referência no GND comum. Capture uma transação do INA219 e outra do OLED com o monitor rodando sem motor. Identifique START, endereço de 7 bits, R/W, ACK/NACK, dados e STOP. Faça uma captura ampliada da borda de subida, com cursores e escalas visíveis.
+
+| Captura | Arquivo | Medição |
+| --- | --- | --- |
+| Transação do INA219, endereço `0x40` | Pendente | Período e frequência de SCL |
+| Transação do OLED, endereço `0x3C` | Pendente | Período e frequência de SCL |
+| Bordas de subida | Pendente | Tempo de subida de SDA e de SCL |
+
+## Validação com carga
+
+Antes do motor, use uma carga resistiva compatível com a fonte limitada, o shunt e a potência dissipada. Anote a revisão da montagem, a resistência do shunt, os instrumentos e as condições de cada ponto. Compare primeiro com o multímetro e, em um ponto estável, compare a energia acumulada em cinco minutos com `V_ref × I_ref × 300 / 3600` em Wh. Defina o limiar a partir dos ensaios e verifique a indicação dos LEDs em ambos os lados do limite.
+
+| Ponto | V de referência | V no OLED | I de referência | I no OLED | Potência esperada | Potência no OLED |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Pendente | Pendente | Pendente | Pendente | Pendente | Pendente |
+| 2 | Pendente | Pendente | Pendente | Pendente | Pendente | Pendente |
+| 3 | Pendente | Pendente | Pendente | Pendente | Pendente | Pendente |
+
+Critérios iniciais: tensão dentro de ±(2% da referência + 20 mV), corrente dentro de ±(5% da referência + 10 mA) e energia dentro de ±10% em um ponto de carga estável. Calcule os erros após registrar as leituras. Para o ensaio com o motor, confirme o dimensionamento do shunt, da proteção contra transientes e da alimentação para a corrente de partida.
+
+## Conclusão parcial e contribuições
+
+A bancada confirmou a comunicação SWD, a execução do firmware no STM32 e os endereços dos periféricos I²C. O cálculo de energia foi verificado em software. A coerência das medições com uma referência, a resposta a uma corrente real acima do limiar e a temporização elétrica do I²C ainda precisam ser demonstradas.
+
+- **Paulo Antônio Deoterônio Mesquita — 12221EAU012.** Responsável por hardware, esquemático e layout. Registrar aqui as revisões e os arquivos entregues pelo integrante.
+- **Ítalo Gowbery Mota Vieira — 12311EAU013.** Responsável por firmware e depuração. Registrar aqui as mudanças e as demonstrações individuais.
+- **Júlio Cézar Benetti Andrade Ortelan — 12311EAU016.** Responsável pela validação e documentação. Registrar aqui as capturas e as medições realizadas pelo integrante.
