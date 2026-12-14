@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Ilhas")(type "KiCad")(uri "${KIPRJMOD}/Ilhas.pretty")(options "")(descr "Ilhas para montagem de uma face"))
+  (lib (name "Modulos")(type "KiCad")(uri "${KIPRJMOD}/Modulos.pretty")(options "")(descr "Footprints para encaixe direto dos módulos"))
+)

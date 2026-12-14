@@ -23,6 +23,18 @@ static uint8_t pixels(char value, unsigned col)
 {
     if (value >= '0' && value <= '9') return digits[value - '0'][col];
     if (value >= 'A' && value <= 'Z') return letters[value - 'A'][col];
+    if (value == 'm') {
+        static const uint8_t lowercase_m[5] = {0x7c,0x08,0x04,0x08,0x70};
+        return lowercase_m[col];
+    }
+    if (value == 'u') {
+        static const uint8_t lowercase_u[5] = {0x3c,0x40,0x40,0x20,0x7c};
+        return lowercase_u[col];
+    }
+    if (value == 'h') {
+        static const uint8_t lowercase_h[5] = {0x7f,0x08,0x04,0x04,0x78};
+        return lowercase_h[col];
+    }
     if (value == '.') return col == 2U ? 0x60 : 0;
     if (value == '-' || value == '_') return value == '-' ? 0x08 : 0x40;
     return 0;

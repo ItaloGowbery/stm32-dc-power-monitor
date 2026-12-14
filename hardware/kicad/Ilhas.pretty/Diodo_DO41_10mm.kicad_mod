@@ -1,0 +1,91 @@
+(footprint "Diodo_DO41_10mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 -4.2 0)
+		(layer "F.SilkS")
+		(uuid "e264e7a6-6fc0-4243-a681-5ac7a734d437")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Diodo_DO41_10mm"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "05c87bb1-43db-470a-a332-1e30647c77f4")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f7ecbbf8-b04b-433d-93c2-16cc2fe9c00f")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e5446cc2-bc8b-4520-87c8-c7f9491b8011")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_text user "K"
+		(at 0 2.4 0)
+		(layer "F.SilkS")
+		(uuid "db0ea117-c213-4771-9c54-2fd1a67446a2")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.13)
+			)
+		)
+	)
+	(fp_text user "A"
+		(at 10.16 2.4 0)
+		(layer "F.SilkS")
+		(uuid "9111319d-689a-4d89-a00f-b3c09575683f")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.13)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 3.2 3.2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "c91addbf-a5bd-451f-9665-6c9e5d6b4bf2")
+	)
+	(pad "2" thru_hole circle
+		(at 10.16 0)
+		(size 3.2 3.2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "244c57bb-e4b7-4c47-ad41-1ee0bc9cbb8a")
+	)
+	(embedded_fonts no)
+)

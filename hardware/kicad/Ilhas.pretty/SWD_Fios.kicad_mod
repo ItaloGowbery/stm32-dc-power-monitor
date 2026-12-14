@@ -1,0 +1,129 @@
+(footprint "SWD_Fios"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 -4.2 0)
+		(layer "F.SilkS")
+		(uuid "9df44063-6cf2-44cc-88a0-263928cb0ca3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SWD_Fios"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "71bace0b-753f-46bd-b19c-a8ca1901c290")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "68a9e42f-fc29-404a-9de0-218f072882cf")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7a62f4e6-c807-437f-bb39-d46581965865")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_text user "VTREF"
+		(at 3.7 0 0)
+		(layer "F.SilkS")
+		(uuid "7088743d-61a8-4431-a820-607fc0907a34")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.13)
+			)
+		)
+	)
+	(fp_text user "SWDIO"
+		(at 3.7 5.08 0)
+		(layer "F.SilkS")
+		(uuid "3231ec1e-a573-48e5-81f4-61f4c0e8e11d")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.13)
+			)
+		)
+	)
+	(fp_text user "SWCLK"
+		(at 3.7 10.16 0)
+		(layer "F.SilkS")
+		(uuid "e5340978-947c-4952-b32a-f5fd74c10e2f")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.13)
+			)
+		)
+	)
+	(fp_text user "GND"
+		(at 3.7 15.24 0)
+		(layer "F.SilkS")
+		(uuid "c40336af-c42c-4791-bcba-10db19ac809e")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.13)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 2.6 2.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "0bb0aa2f-216f-4d88-bbf8-28520bb96874")
+	)
+	(pad "2" thru_hole circle
+		(at 0 5.08)
+		(size 2.6 2.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "fc520cf8-3697-473d-b10f-c4a858024ad9")
+	)
+	(pad "3" thru_hole circle
+		(at 0 10.16)
+		(size 2.6 2.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "893ca96e-cea8-430a-be08-f312e952e772")
+	)
+	(pad "4" thru_hole circle
+		(at 0 15.24)
+		(size 3.2 3.2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "761ec14b-930a-4123-a559-8d17e2134243")
+	)
+	(embedded_fonts no)
+)

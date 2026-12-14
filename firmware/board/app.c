@@ -86,6 +86,30 @@ static i2c_result_t show_value(uint8_t row, char label, int64_t milli, const cha
     return show_line(row, line);
 }
 
+static i2c_result_t show_energy(uint64_t energy_uwh)
+{
+    char line[32];
+    char reversed[20];
+    char *out = line;
+    unsigned digits = 0;
+    uint64_t value = energy_uwh;
+    *out++ = 'E';
+    *out++ = ' ';
+    do {
+        reversed[digits++] = (char)('0' + value % 10U);
+        value /= 10U;
+    } while (value != 0U);
+    while (digits != 0U) {
+        *out++ = reversed[--digits];
+    }
+    *out++ = ' ';
+    *out++ = 'u';
+    *out++ = 'W';
+    *out++ = 'h';
+    *out = '\0';
+    return show_line(1, line);
+}
+
 static bool display_initialize(void)
 {
     oled_address = i2c_write(0x3C, NULL, 0) == I2C_ACK ? 0x3C : 0x3D;
@@ -185,7 +209,7 @@ static bool display_measurements(bool energy_page)
         return false;
     }
     if (energy_page) {
-        return show_value(1, 'E', (int64_t)(monitor.energy_uwh / 1000U), "WH") == I2C_ACK &&
+        return show_energy(monitor.energy_uwh) == I2C_ACK &&
                show_value(2, 'L', ALERT_MA, "A") == I2C_ACK &&
                show_energy_hint();
     }

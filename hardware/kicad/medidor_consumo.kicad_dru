@@ -1,0 +1,22 @@
+(version 1)
+
+(rule "Separação de cobre para corrosão"
+  (constraint clearance (min 0.50mm)))
+
+(rule "Largura mínima de trilha"
+  (constraint track_width (min 0.70mm)))
+
+(rule "Sem trilhas no lado dos componentes"
+  (layer "F.Cu")
+  (constraint disallow track))
+
+(rule "Sem vias"
+  (constraint disallow via))
+
+(rule "Separação de GND das outras redes"
+  (condition "A.NetName == '/GND' || B.NetName == '/GND'")
+  (constraint clearance (min 0.70mm)))
+
+(rule "Separação dos terminais da Black Pill"
+  (condition "(A.Type == 'Pad' && A.memberOfFootprint('U1')) || (B.Type == 'Pad' && B.memberOfFootprint('U1'))")
+  (constraint clearance (min 0.70mm)))
