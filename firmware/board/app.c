@@ -213,9 +213,10 @@ static bool display_measurements(bool energy_page)
                show_value(2, 'L', ALERT_MA, "A") == I2C_ACK &&
                show_energy_hint();
     }
-    return show_value(1, 'V', measurement.bus_mv, "V") == I2C_ACK &&
-           show_value(2, 'I', monitor.current_ma, "A") == I2C_ACK &&
-           show_value(3, 'P', monitor.power_mw, "W") == I2C_ACK;
+    const monitor_reading_t average = monitor_average(&monitor);
+    return show_value(1, 'V', average.bus_mv, "V") == I2C_ACK &&
+           show_value(2, 'I', average.current_ma, "A") == I2C_ACK &&
+           show_value(3, 'P', average.power_mw, "W") == I2C_ACK;
 }
 
 int main(void)

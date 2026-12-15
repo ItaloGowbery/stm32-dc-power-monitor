@@ -40,7 +40,7 @@ make -C firmware monitor
 make -C firmware flash-monitor
 ```
 
-O ELF padrão fica em `firmware/build/monitor-100-320-64/monitor.elf`. A configuração usa o shunt `R100` de 100 mΩ, um OLED de 64 linhas e limiar de alerta padrão de 320 mA. Esse valor corresponde à corrente de rotor bloqueado informada para o motor FK-180SH-09450 a 12 V; o LED vermelho apenas sinaliza a corrente acima do limite e não desliga o motor. Ajuste com `make -C firmware ALERT_MA=<mA>`. Para testes isolados, o Makefile oferece `led-test`, `button-test`, `i2c-scan` e `peripheral-test`.
+O ELF padrão fica em `firmware/build/monitor-100-100-64/monitor.elf`. A configuração usa o shunt `R100` de 100 mΩ, um OLED de 64 linhas e limiar de alerta padrão de 100 mA. O LED vermelho sinaliza corrente acima do limite ou falha do INA219, sem desligar o motor. Ajuste com `make -C firmware ALERT_MA=<mA>`. Para testes isolados, o Makefile oferece `led-test`, `button-test`, `i2c-scan` e `peripheral-test`.
 
 ## Barramento I²C
 

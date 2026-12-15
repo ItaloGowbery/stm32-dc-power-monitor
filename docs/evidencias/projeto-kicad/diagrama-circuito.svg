@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="174mm" height="192mm" viewBox="0 0 900 993" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Diagrama de ligação do monitor de energia DC</title>
+  <desc id="descricao">O INA219 mede a corrente em série entre a fonte de 12 V e o motor. A Black Pill alimenta o INA219 e o SSD1306 em 3,3 V e comunica-se com ambos pelo I²C. Os LEDs e o botão são ligados a PA0, PA1 e PA2, com retorno pelo GND comum.</desc>
+  <style>
+    text { font-family: "DejaVu Sans", sans-serif; fill: #173247; }
+    .heading { font-size: 24px; font-weight: 700; }
+    .device { font-size: 21px; font-weight: 700; }
+    .label { font-size: 17px; }
+    .small { font-size: 14px; }
+    .center { text-anchor: middle; }
+    .right { text-anchor: end; }
+    .wire { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .power { stroke: #b52a33; }
+    .ground { stroke: #3e4f60; }
+    .clock { stroke: #156ba8; }
+    .data { stroke: #99620d; }
+    .signal { stroke: #273f52; }
+    .bridge { stroke: #fff; stroke-width: 10; }
+  </style>
+  <rect x="19" y="18" width="862" height="279" rx="18" fill="#f6f8fa" stroke="#a5b7c4" stroke-width="2" stroke-dasharray="9 7"/>
+  <text x="42" y="56" class="heading">Circuito de potência · 12 V</text>
+
+  <rect x="52" y="100" width="161" height="116" rx="12" fill="#fff" stroke="#7891a3" stroke-width="2"/>
+  <text x="132" y="133" class="device center">Fonte DC</text>
+  <text x="132" y="161" class="label center">12 V · J1</text>
+  <text x="194" y="198" class="label right">−</text>
+  <path class="wire power" d="M213 143 H323"/>
+  <text x="266" y="132" class="small center" style="fill:#a3232d">+12 V</text>
+  <path class="wire ground" d="M213 192 H251 V237 m-12 0 h24 m-20 7 h16 m-12 7 h8"/>
+
+  <rect x="323" y="77" width="342" height="189" rx="13" fill="#eef7f3" stroke="#286954" stroke-width="2.4"/>
+  <text x="494" y="113" class="device center">INA219 · 0x41</text>
+  <path class="wire power" d="M323 143 H445 l8 -10 14 20 14 -20 14 20 14 -20 8 10 H782 V151"/>
+  <text x="350" y="173" class="label">VIN+</text>
+  <text x="641" y="173" class="label right">VIN−</text>
+  <text x="483" y="178" class="small center">Shunt R100 · 0,1 Ω</text>
+  <text x="355" y="250" class="label center">VCC</text>
+  <text x="428" y="250" class="label center">GND</text>
+  <text x="505" y="250" class="label center">SCL</text>
+  <text x="589" y="250" class="label center">SDA</text>
+
+  <text x="782" y="111" class="device center">Motor DC</text>
+  <text x="824" y="151" class="label">+</text>
+  <circle cx="782" cy="182" r="31" fill="#fff" stroke="#273f52" stroke-width="2.6"/>
+  <text x="782" y="191" class="heading center">M</text>
+  <text x="824" y="218" class="label">−</text>
+  <path class="wire ground" d="M782 213 V237 m-12 0 h24 m-20 7 h16 m-12 7 h8"/>
+  <text x="782" y="278" class="small center">Saída J2</text>
+
+  <text x="42" y="353" class="heading">Controle e leitura</text>
+  <rect x="42" y="389" width="246" height="479" rx="15" fill="#f6f8fa" stroke="#44657c" stroke-width="2.4"/>
+  <text x="64" y="418" class="device">STM32F411CEU6</text>
+  <text x="64" y="441" class="small">Black Pill</text>
+  <g class="label right">
+    <text x="271" y="464">3V3</text>
+    <text x="271" y="514">GND</text>
+    <text x="271" y="564">PB6 / SCL</text>
+    <text x="271" y="614">PB7 / SDA</text>
+    <text x="271" y="681">PA0</text>
+    <text x="271" y="741">PA1</text>
+    <text x="271" y="801">PA2</text>
+  </g>
+  <path d="M61 817 H269" stroke="#b0c0cc" stroke-width="1.5"/>
+  <text x="64" y="840" class="small">SWD: PA13 / SWDIO</text>
+  <text x="64" y="858" class="small">PA14 / SWCLK</text>
+
+  <path class="wire power" d="M355 266 V458 H288"/>
+  <path class="wire ground" d="M428 266 V508 H288"/>
+  <path class="wire ground" d="M428 508 V526 m-10 0 h20 m-16 6 h12 m-9 6 h6"/>
+  <circle cx="428" cy="508" r="4.7" fill="#3e4f60"/>
+  <path class="wire clock" d="M505 266 V558 H288"/>
+  <path class="wire data" d="M589 266 V608 H288"/>
+  <path class="wire bridge" d="M355 405 H648 M428 444 H648 M505 483 H648"/>
+  <path class="wire power" d="M355 405 H648"/>
+  <path class="wire ground" d="M428 444 H648"/>
+  <path class="wire clock" d="M505 483 H648"/>
+  <path class="wire data" d="M589 522 H648"/>
+  <circle cx="355" cy="405" r="4.7" fill="#b52a33"/>
+  <circle cx="428" cy="444" r="4.7" fill="#3e4f60"/>
+  <circle cx="505" cy="483" r="4.7" fill="#156ba8"/>
+  <circle cx="589" cy="522" r="4.7" fill="#99620d"/>
+
+  <rect x="648" y="355" width="211" height="203" rx="14" fill="#edf5fa" stroke="#356e96" stroke-width="2.4"/>
+  <text x="753" y="384" class="device center">OLED SSD1306</text>
+  <text x="661" y="411" class="small">VDD</text>
+  <text x="661" y="450" class="small">GND</text>
+  <text x="661" y="489" class="small">SCK</text>
+  <text x="661" y="528" class="small">SDA</text>
+  <rect x="713" y="418" width="125" height="78" rx="8" fill="#193951"/>
+  <text x="775" y="451" class="label center" style="fill:#d1eaf5">V · I</text>
+  <text x="775" y="477" class="label center" style="fill:#d1eaf5">P · Wh</text>
+  <text x="753" y="541" class="small center">0x3C</text>
+
+  <path class="wire clock" d="M505 527 H549"/>
+  <circle cx="505" cy="527" r="4.7" fill="#156ba8"/>
+  <circle cx="549" cy="527" r="5" fill="#fff" stroke="#156ba8" stroke-width="2.6"/>
+  <text x="549" y="513" class="small center">TP1</text>
+  <path class="wire data" d="M589 578 H635"/>
+  <circle cx="589" cy="578" r="4.7" fill="#99620d"/>
+  <circle cx="635" cy="578" r="5" fill="#fff" stroke="#99620d" stroke-width="2.6"/>
+  <text x="635" y="602" class="small center">TP2</text>
+
+  <path class="wire signal" d="M288 675 H382 l8 -10 14 20 14 -20 14 20 14 -20 8 10 H555 M288 735 H382 l8 -10 14 20 14 -20 14 20 14 -20 8 10 H555"/>
+  <text x="418" y="653" class="small center">R1 · 330 Ω</text>
+  <text x="418" y="713" class="small center">R2 · 330 Ω</text>
+  <g fill="none" stroke="#21704c" stroke-width="2.7" stroke-linejoin="round">
+    <circle cx="581" cy="675" r="26" fill="#eef7f3"/>
+    <path d="M555 675 H570 M570 664 L588 675 L570 686 Z M588 663 V687 M588 675 H607 M591 663 L599 655 M596 655 H599 V658 M585 660 L592 653 M589 653 H592 V656"/>
+  </g>
+  <g fill="none" stroke="#b52a33" stroke-width="2.7" stroke-linejoin="round">
+    <circle cx="581" cy="735" r="26" fill="#fdf0f0"/>
+    <path d="M555 735 H570 M570 724 L588 735 L570 746 Z M588 723 V747 M588 735 H607 M591 723 L599 715 M596 715 H599 V718 M585 720 L592 713 M589 713 H592 V716"/>
+  </g>
+  <text x="617" y="665" class="small" style="fill:#21704c">D2 · Verde</text>
+  <text x="617" y="725" class="small" style="fill:#a3232d">D3 · Vermelho</text>
+  <path class="wire signal" d="M288 795 H543 M543 795 l56 -23 M613 795 H799"/>
+  <circle cx="543" cy="795" r="4.6" fill="#fff" stroke="#273f52" stroke-width="2.4"/>
+  <circle cx="613" cy="795" r="4.6" fill="#fff" stroke="#273f52" stroke-width="2.4"/>
+  <text x="578" y="823" class="small center">SW1 · Botão</text>
+  <path class="wire ground" d="M607 675 H799 V835 m-12 0 h24 m-20 7 h16 m-12 7 h8 M607 735 H799"/>
+  <circle cx="799" cy="735" r="4.7" fill="#3e4f60"/>
+  <circle cx="799" cy="795" r="4.7" fill="#3e4f60"/>
+
+  <path d="M42 900 H859" stroke="#bdcbd5" stroke-width="1.5"/>
+  <g class="small">
+    <path class="wire power" d="M44 928 h24"/><text x="76" y="933">Alimentação</text>
+    <path class="wire clock" d="M244 928 h24"/><text x="276" y="933">SCL</text>
+    <path class="wire data" d="M364 928 h24"/><text x="396" y="933">SDA</text>
+    <path class="wire ground" d="M484 928 h24"/><text x="516" y="933">GND comum</text>
+    <text x="42" y="967">Os módulos usam 3,3 V e seus próprios pull-ups de I²C. Pontos preenchidos indicam junções.</text>
+  </g>
+</svg>

@@ -1,7 +1,7 @@
 CROSS_COMPILE ?= arm-none-eabi-
 OPENOCD ?= openocd
 SHUNT_MOHM ?= 100
-ALERT_MA ?= 320
+ALERT_MA ?= 100
 OLED_ROWS ?= 64
 
 CC := $(CROSS_COMPILE)gcc
