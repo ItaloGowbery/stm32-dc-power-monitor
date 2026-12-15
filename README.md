@@ -4,7 +4,6 @@ Projeto de sistemas embarcados da UFU para medir tensão, corrente, potência e 
 
 ## Equipe
 
-- **Paulo Antônio Deoterônio Mesquita — 12221EAU012:** hardware, esquemático e PCB.
 - **Ítalo Gowbery Mota Vieira — 12311EAU013:** firmware e depuração.
 - **Júlio Cézar Benetti Andrade Ortelan — 12311EAU016:** validação e documentação.
 
